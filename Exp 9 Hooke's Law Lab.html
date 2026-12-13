@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exp 9 Hooke's Law Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient lab instructor — plain words, practical, encouraging, exact about numbers
+   IDEA: the student's own lab manual, highlighted in yellow, lying open on a black epoxy lab bench
+   PICTURE: the working instruments themselves — vernier caliper, micrometer, ruler, wooden disk — large, with magnified scales
+   COLOUR and TYPE: white paper, bench black #1b1f22, highlighter yellow #ffe14a, brushed steel; Source Sans 3 / IBM Plex Sans Arabic + IBM Plex Mono for readings
+   LAYOUT: bench band with mode tabs; instrument stage + data tables/procedure side column; stacks below 960px; full RTL in Arabic */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15181b,#e8eaec);--mut:light-dark(#596068,#9ba3ab);--line:light-dark(#dde1e5,#2c3136);--card:light-dark(#f3f4f5,#1a1d20);--bench:#1b1f22;--hi:#ffe14a;--ok:light-dark(#137a43,#57c98c);--no:light-dark(#c42d1e,#ff8070)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html[lang=ar] [data-l=en],html:not([lang=ar]) [data-l=ar]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Sans 3","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--bench);color:#eef0f2;padding:clamp(22px,3.5vw,44px) max(5vw,16px) 0}
+.top .in{max-width:1320px;margin:0 auto}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.kick{font-size:14px;color:#aab2b9;margin:0}
+.langb{background:var(--hi);color:#15181b;border:0;font-weight:700;border-radius:999px;padding:8px 18px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h1 mark{background:linear-gradient(transparent 14%,var(--hi) 14%,var(--hi) 90%,transparent 90%);color:#15181b;padding:0 .12em}
+.aim{max-width:68ch;color:#cdd3d8;margin:0 0 12px;font-size:17px}
+.badge{display:inline-block;font-size:13px;border:1px solid #4a5258;border-radius:999px;padding:3px 12px;color:#dde2e6}
+.tabs{display:flex;gap:4px;margin-top:22px;overflow-x:auto}
+.tabs button{background:transparent;color:#cfd5da;border:0;border-radius:12px 12px 0 0;padding:12px 18px;font-weight:700;font-size:16px;min-height:46px;cursor:pointer;flex:none}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+main{padding:clamp(18px,3vw,36px) max(5vw,16px) 64px;max-width:1320px;margin:0 auto}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:28px 0 10px;text-wrap:balance}
+h2.st{margin-top:6px}
+h3{font-size:19px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--mut)}
+button:disabled{opacity:.45;cursor:default}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+input,select{font:16px "IBM Plex Mono",monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+input[inputmode]{direction:ltr;text-align:left}
+input[type=range]{direction:ltr;padding:0}
+select{font-family:"Source Sans 3","IBM Plex Sans Arabic",sans-serif}
+input:disabled{background:var(--card)}
+svg{direction:ltr}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;margin:12px 0}
+.fields label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.fields label.tb input{background:color-mix(in srgb,var(--hi) 35%,var(--bg))}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+@media(max-width:960px){.lab{grid-template-columns:minmax(0,1fr)}}
+.side{display:grid;gap:18px}
+@media(min-width:961px){.side{position:sticky;top:12px}}
+.mb{background:var(--card);border-radius:14px;padding:14px 16px;border-inline-start:6px solid var(--hi)}
+.mb.exam{border-inline-start-color:var(--ink)}
+.tag{font-size:13px;font-weight:700;color:var(--mut);margin:0 0 4px}
+.say{font-size:17px;margin:0}
+.hint{margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--hi) 28%,var(--bg))}
+#fb{margin:12px 0;min-height:10px}
+#fb p{display:flex;gap:10px;align-items:flex-start;margin:0 0 6px;padding:8px 12px;border-radius:10px;background:var(--card)}
+#fb p span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+#fb p.ok span{background:var(--ok)}#fb p.no span{background:var(--no)}#fb p.nt span{background:var(--mut)}
+#fb p.no{outline:1px solid color-mix(in srgb,var(--no) 45%,transparent)}
+figure.inst{margin:0 0 10px;background:var(--card);border-radius:14px;padding:10px}
+figure.inst svg{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+svg.drag{touch-action:none}
+.svgt{fill:var(--ink);font-family:"Source Sans 3","IBM Plex Sans Arabic",sans-serif}
+.hl{filter:drop-shadow(0 0 5px #ffe14a) drop-shadow(0 0 2px #ffe14a)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{text-align:start;padding:12px 14px}
+.opt.good{border:2px solid var(--ok)}.opt.bad{border:2px solid var(--no)}.opt.pick{border:2px solid var(--ink)}
+.choice,.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.pick{display:grid;gap:4px;justify-items:center;text-align:center;font-weight:600;padding:10px}
+.pick .pic svg{width:120px;height:70px}
+.pick.on{border:2px solid var(--ink);background:color-mix(in srgb,var(--hi) 40%,var(--card))}
+.idc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.idc .card{background:var(--card);border-radius:14px;padding:12px;display:grid;gap:8px}
+.idc svg{width:100%;height:90px}
+.errs label{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--card);margin-bottom:6px;min-height:44px;cursor:pointer}
+.errs input{width:22px;height:22px;min-height:0;flex:none}
+.sl{margin:0;padding-inline-start:22px;font-size:14px}
+.sl li{padding:2px 0;color:var(--mut)}
+.sl li.d{color:var(--ok)}
+.sl li.c{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--hi) 45%,transparent);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:start;font-weight:700;margin-bottom:6px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:start}
+th{background:var(--card);font-size:14px}
+td.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap;direction:ltr}
+td.act{background:var(--hi);color:#15181b}
+tr.off td{opacity:.35}
+tr.mean td{font-weight:700}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.q{font-weight:700;font-size:17px}
+.rec{font-weight:600}
+#rep{position:fixed;inset:0;background:rgba(10,12,14,.62);display:grid;place-items:center;padding:16px;z-index:9}
+#rep[hidden]{display:none}
+.rc{background:var(--bg);border-radius:18px;max-width:820px;width:100%;max-height:92vh;overflow:auto;padding:clamp(18px,3vw,32px)}
+.score{font:800 clamp(52px,9vw,84px)/1 "Source Sans 3",sans-serif;direction:ltr;text-align:start}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.bar .t{height:10px;background:var(--card);border-radius:5px;overflow:hidden;margin-top:3px}
+.bar .t i{display:block;height:100%;background:var(--ink)}
+.bar b{text-align:end;font-family:"IBM Plex Mono",monospace;font-size:14px;direction:ltr}
+.verdict{padding:12px 14px;border-radius:12px;font-weight:700;margin:14px 0}
+.good-l li{color:var(--ok)}.bad-l li{color:var(--no)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lgrid .card{background:var(--card);border-radius:14px;padding:12px}
+.lgrid svg{width:100%;height:100px}
+.lgrid h4{margin:6px 0 2px;font-size:17px}
+.f{font-family:"IBM Plex Mono",monospace;font-size:15px;direction:ltr;unicode-bidi:isolate}
+.note{border-inline-start:6px solid var(--hi);background:var(--card);padding:12px 14px;border-radius:10px;margin:12px 0}
+.walk{padding-inline-start:22px}.walk li{margin-bottom:8px}
+.scroll{overflow-x:auto}
+.defs{display:grid;gap:6px;margin:0 0 12px}.def{margin:0;padding:8px 12px;border-radius:10px;background:var(--card);font-size:15px}
+.erow{background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px;border:2px solid transparent}.erow p{margin:0 0 8px}.erow.okr{border-color:var(--ok)}.erow.nor{border-color:var(--no)}
+.seg3{display:flex;flex-wrap:wrap;gap:6px}.seg3 button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tri .mi{font-size:16px;text-align:start}.tri ul{margin:6px 0 0;padding-inline-start:18px;font-weight:400;font-size:15px}
+
+#lesson{max-width:1120px}
+.lhead{display:flex;align-items:center;gap:12px;margin-bottom:8px}.lhead .tag{margin:0;white-space:nowrap}
+.pbar{flex:1;height:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--hi);transition:width .3s}
+#lesson .pbar{background:var(--card)}
+.ldots{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.dot{width:22px;height:22px;min-height:0;padding:0;border-radius:50%;background:var(--line);border:0}.dot.d{background:var(--ok)}.dot.on{background:var(--hi);outline:2px solid var(--ink)}
+.lcard{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,32px);border-inline-start:8px solid var(--hi)}
+.lcard h2{margin-top:0}
+.l2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:start}
+@media(max-width:820px){.l2{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:19px;line-height:1.85}.big li{margin-bottom:8px}
+.key{font:600 19px/1.5 "IBM Plex Mono",monospace;background:color-mix(in srgb,var(--hi) 45%,var(--bg));color:var(--ink);display:table;padding:6px 14px;border-radius:10px;margin:6px 0;unicode-bidi:plaintext}
+.warn{background:color-mix(in srgb,var(--no) 14%,var(--bg));padding:10px 14px;border-radius:10px;font-weight:600}
+.lvis svg{width:100%;height:auto;display:block}
+.lvis figure.inst,.lvis .mi{background:var(--bg)}
+.mission{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.mi{border-radius:14px;padding:12px;text-align:center;font-size:20px;font-weight:700}.mi svg{height:80px}
+.cl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.okc{color:var(--ok);font-weight:700;text-align:center}.noc{color:var(--no);font-weight:700;text-align:center}
+.rv{font:17px/1.9 "IBM Plex Mono",monospace;padding-inline-start:24px}.rv li{unicode-bidi:plaintext;margin-bottom:4px}
+.quiz,.prac{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.okb{border:2px solid var(--ok)!important}.nob{border:2px solid var(--no)!important}
+.okt{color:var(--ok);font-weight:700}.not{color:var(--no);font-weight:700}
+.ref{margin-top:40px;border-top:1px solid var(--line);padding-top:8px}
+.ref summary{font-weight:700;font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.lnav{margin-top:16px}.lnav button{min-width:130px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:14px;padding:4px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.chip.d{color:var(--ok);border-color:var(--ok)}.chip.c{background:var(--hi);color:#15181b;border-color:var(--hi);font-weight:700}
+.mb .say{font-size:19px;font-weight:600}
+.whyb{background:transparent;border:1px dashed var(--mut);min-height:36px;padding:4px 12px;font-size:14px}
+.why{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--bg)}
+.glow{outline:3px solid var(--hi)!important;outline-offset:3px;box-shadow:0 0 0 8px color-mix(in srgb,var(--hi) 35%,transparent)!important;border-radius:10px}
+@media(prefers-reduced-motion:no-preference){.glow{animation:glw 1.3s ease-in-out infinite}@keyframes glw{50%{box-shadow:0 0 0 2px color-mix(in srgb,var(--hi) 20%,transparent)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa2a9"/><stop offset=".5" stop-color="#eef1f3"/><stop offset="1" stop-color="#9aa2a9"/></linearGradient>
+<linearGradient id="rl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6e7b8"/><stop offset="1" stop-color="#e9d38f"/></linearGradient>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker>
+</defs></svg>
+
+<header class="top"><div class="in">
+<div class="toprow"><p class="kick">Experimental Lab Physics 281 · <span data-l="en">Practical exam trainer</span><span data-l="ar">مدرّب الامتحان العملي</span></p>
+<button class="langb" data-a="lang" lang="ar"><span data-l="en">العربية</span><span data-l="ar">English</span></button></div>
+<h1 dir="ltr" style="text-align:start">Experiment # 9 · <mark>Hooke's Law</mark></h1>
+<p class="aim"><b><span data-l="en">Purpose:</span><span data-l="ar">الهدف (Purpose):</span></b> <span dir="ltr">to study the behavior of springs in static situations, and determine the spring constant, k, for an individual spring using Hooke's Law.</span></p>
+<span class="badge"><span data-l="en">All readings here are simulated — they are not real laboratory readings</span><span data-l="ar">جميع القراءات هنا محاكاة — وليست قراءات مختبر حقيقية</span></span>
+<nav class="tabs" role="tablist">
+<button role="tab" data-a="tab" data-v="learn" aria-selected="true"><span data-l="en">1 · Start here</span><span data-l="ar">1 · ابدأ هنا (الشرح)</span></button>
+<button role="tab" data-a="tab" data-v="demo" aria-selected="false"><span data-l="en">2 · Demonstration</span><span data-l="ar">2 · عرض توضيحي</span></button>
+<button role="tab" data-a="tab" data-v="guided" aria-selected="false"><span data-l="en">3 · Guided practice</span><span data-l="ar">3 · تدريب موجّه</span></button>
+<button role="tab" data-a="tab" data-v="exam" aria-selected="false"><span data-l="en">4 · Practical exam</span><span data-l="ar">4 · الامتحان العملي</span></button>
+</nav></div></header>
+
+<main>
+<section id="learn"><div id="lesson"></div>
+<details class="ref"><summary><span data-l="en">Full reference — formulas and the manual's answer sheet</span><span data-l="ar">المرجع الكامل — القوانين وورقة الإجابة في الدليل</span></summary>
+<div class="scroll"><table>
+<thead><tr><th><span data-l="en">Quantity</span><span data-l="ar">الكمية</span></th><th><span data-l="en">Formula</span><span data-l="ar">القانون</span></th><th><span data-l="en">Unit</span><span data-l="ar">الوحدة</span></th></tr></thead>
+<tbody>
+<tr><td><span data-l="en">Hooke's law (eq. 9.1)</span><span data-l="ar">قانون هوك (معادلة 9.1)</span></td><td class="f">Fs = − k x</td><td>N</td></tr>
+<tr><td><span data-l="en">At equilibrium (eq. 9.2)</span><span data-l="ar">عند الاتزان (معادلة 9.2)</span></td><td class="f">Fs = m g</td><td>N</td></tr>
+<tr><td><span data-l="en">Displacement (eq. 9.3)</span><span data-l="ar">الإزاحة (معادلة 9.3)</span></td><td class="f">Fs = − k Δx ,  Δx = x − x0</td><td>cm</td></tr>
+<tr><td><span data-l="en">Spring constant</span><span data-l="ar">ثابت النابض</span></td><td class="f">k = (m / Δx) g</td><td>dyne/cm  or  N/m</td></tr>
+<tr><td><span data-l="en">From the graph (eq. 9.4)</span><span data-l="ar">من الرسم (معادلة 9.4)</span></td><td class="f">slope = Δx / m ,  k = g / slope</td><td>g = 980 cm/s² → dyne/cm</td></tr>
+</tbody></table></div>
+<div class="note"><span data-l="en">With the slope in cm/g, use g = 980 cm/s² → k in dyne/cm. To get N/m divide by 1000 (1 N/m = 1000 dyne/cm).</span><span data-l="ar">لما يكون الميل بوحدة cm/g، استخدم g = 980 cm/s² ← k بوحدة dyne/cm. وعشان تحوّلها إلى N/m اقسم على 1000 (1 N/m = 1000 dyne/cm).</span></div>
+<h3><span data-l="en">Answer sheet questions (manual p. 36)</span><span data-l="ar">أسئلة ورقة الإجابة (الدليل ص 36)</span></h3>
+<ol class="walk" dir="ltr" style="text-align:start"><li>The aim.</li><li>Fill the table (m = 20, 35, 50, 60 g and Δx).</li><li>Plot Δx versus m and find the slope.</li><li>What is the kind of the relation between m and Δx?</li><li>Find the force constant of spring k.</li><li>What are the sources of error?</li></ol>
+</details>
+</section>
+
+<section id="lab" hidden>
+<div class="lab">
+<div>
+<div id="modebar"></div>
+<div id="fb" aria-live="polite"></div>
+<div id="stage" class="panel"></div>
+</div>
+<aside class="side">
+<div id="tables" class="panel"></div>
+<div id="steps" class="panel"></div>
+</aside>
+</div>
+</section>
+</main>
+<div id="rep" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rd=(x,n)=>Math.round(x*10**n)/10**n;
+const num=v=>{v=String(v??'').trim().replace(',','.').replace('−','-').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));return v===''?NaN:Number(v)};
+const near=(a,b,t)=>Number.isFinite(a)&&Math.abs(a-b)<=t+1e-9;
+const rel=(a,b,r,abs=0)=>Number.isFinite(a)&&Math.abs(a-b)<=Math.max(Math.abs(b)*r,abs)+1e-9;
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F=s=>'⁦'+s+'⁩';
+let LANG='en';
+try{const l=localStorage.getItem('labLang')||localStorage.getItem('exp1lang');if(l==='ar')LANG='ar'}catch(e){}
+
+const TX={
+act:['Action recorded.','تم تسجيل الإجراء.'],cont:['Continue ▶','متابعة ◀'],choose:['— choose —','— اختر —'],check:['Check','تحقّق'],
+demoGuard:['This is the demonstration — press “Next step” to watch. Use Guided practice to do it yourself.','هذا عرض توضيحي — اضغط «الخطوة التالية» للمشاهدة. استخدم التدريب الموجّه لتنفّذها بنفسك.'],
+demoIntro:['Press “Start demonstration”. Each press does one real step and explains it.','اضغط «ابدأ العرض». كل ضغطة تنفّذ خطوة حقيقية وتشرحها.'],
+t_aim:['Purpose','الهدف (Purpose)'],t_ident:['Identify the apparatus','تعرّف على الأدوات'],t_select:['Select the apparatus','اختر الأدوات'],t_setup:['Set up (step a)','التركيب (خطوة a)'],t_zero:['Read the starting position x0','اقرأ موضع البداية x0'],t_trial:['Trial {0} · m = {1} g','المحاولة {0} · m = {1} g'],t_graph:['Graph Δx against m','ارسم Δx مقابل m'],t_k:['Relation and k','نوع العلاقة و k'],t_errors:['Sources of error (question 6)','مصادر الخطأ (سؤال 6)'],t_submit:['Submit','التسليم'],
+aimQ:['What is the purpose of this experiment?','ما هو هدف هذه التجربة؟'],aimOk:['Correct: study a spring in static situations and find its spring constant k (Hooke’s Law).','صحيح: دراسة النابض في الحالة الساكنة وإيجاد ثابت النابض k (قانون هوك).'],aimBad:['Not this one. Think: masses hang on a spring and it stretches.','ليس هذا. فكّر: أثقال تتعلّق في نابض وتمطّه.'],
+identQ:['Name each piece of apparatus and choose what it does.','اختر اسم كل أداة ووظيفتها.'],pic:['Picture {0}','الصورة {0}'],name:['Name','الاسم'],fnL:['What it does','وظيفتها'],
+idOk:['Picture {0}: {1} ✓','الصورة {0}: {1} ✓'],idBad:['Picture {0}: wrong name. {1}','الصورة {0}: الاسم غلط. {1}'],fOk:['Picture {0}: function ✓','الصورة {0}: الوظيفة ✓'],fBad:['Picture {0}: wrong function.','الصورة {0}: الوظيفة غلط.'],
+hn_spring:['It is the coiled wire.','هو السلك الملفوف.'],hn_stand:['It is the tall rod with a heavy base and an arm.','هو العمود الطويل اللي له قاعدة ثقيلة وذراع.'],hn_pan:['It is the small plate that hangs and carries the slotted masses.','هو الصحن الصغير اللي يتعلّق ويشيل الأثقال.'],hn_ruler:['It is the long strip with cm marks.','هي الشريحة الطويلة اللي عليها علامات cm.'],
+fn_spring:['Stretches when a force pulls it','يتمطّط لما قوة تسحبه'],fn_stand:['Holds the spring up','يشيل النابض فوق'],fn_pan:['Carries the masses m under the spring','يشيل الأثقال m تحت النابض'],fn_ruler:['Measures the position of the pointer','تقيس موضع المؤشر'],
+selQ:['Click every item this experiment needs, then put them on the bench.','اضغط على كل أداة تحتاجها التجربة، ثم ضعها على الطاولة.'],avail:['Available apparatus. ','الأدوات المتوفرة. '],bench:['Put on bench','ضعها على الطاولة'],
+benchOk:['All 6 items are correct (manual 9.3).','الأدوات الست صحيحة (الدليل 9.3).'],benchMiss:['You are missing {0} item(s).','ينقصك {0} من الأدوات.'],benchExtra:['Not used in this experiment: {0}.','غير مستخدمة في هذه التجربة: {0}.'],
+setQ:['Build the setup in a sensible order. Watch the picture change.','ركّب الأدوات بترتيب منطقي. شوف الصورة كيف تتغيّر.'],
+su_stand:['Place the support stand','حط الحامل (support stand)'],su_spring:['Hang the spring on the hook','علّق النابض على الخطّاف'],su_pan:['Hang the mass pan on the spring','علّق صحن الأثقال على النابض'],su_ruler:['Clamp the ruler beside the spring','ثبّت المسطرة جنب النابض'],su_vert:['Make the ruler vertical','خلّ المسطرة رأسية'],
+o_stand:['Place the support stand first — the spring needs something to hang from.','حط الحامل أول — النابض يحتاج شي يتعلّق فيه.'],o_spring:['Hang the spring first.','علّق النابض أول.'],o_ruler:['The ruler is clamped to the stand — place the stand first.','المسطرة تتثبّت على الحامل — حط الحامل أول.'],o_vert:['Clamp the ruler first.','ثبّت المسطرة أول.'],
+order_ok:['Setup built in a sensible order ✓','ركّبت بترتيب منطقي ✓'],order_bad:['Setup order: stand → spring on hook → mass pan; ruler on the stand.','ترتيب التركيب: الحامل ← النابض على الخطّاف ← الصحن؛ والمسطرة على الحامل.'],
+vert_ok:['Ruler vertical, parallel to the spring ✓','المسطرة رأسية وموازية للنابض ✓'],vert_bad:['The ruler was tilted — it must be vertical and parallel to the spring.','المسطرة كانت مايلة — لازم تكون رأسية وموازية للنابض.'],tilted:['Look: the ruler is tilted. Make it vertical first.','شوف: المسطرة مايلة. خلّها رأسية أول.'],notDone:['Finish the setup first.','كمّل التركيب أول.'],
+sceneCap:['Side view. The red pointer at the bottom of the spring shows the position x on the ruler (0 at the top).','منظر جانبي. المؤشر الأحمر تحت النابض يبيّن الموضع x على المسطرة (الصفر فوق).'],zoomCap:['Zoom on the pointer (mm marks). Read where the red line crosses the ruler.','تكبير عند المؤشر (علامات mm). اقرأ وين الخط الأحمر يقطع المسطرة.'],
+x0L:['x0 — pointer position with the empty pan (cm)','x0 — موضع المؤشر والصحن فاضي (cm)'],recB:['Record','سجّل'],fill1:['Type the value first.','اكتب القيمة أول.'],
+x0_ok:['x0 = {0} cm ✓','x0 = {0} cm ✓'],x0_bad:['Read again where the red pointer line crosses the ruler (to 0.1 cm).','اقرأ مرة ثانية وين خط المؤشر الأحمر يقطع المسطرة (لأقرب 0.1 cm).'],
+addL:['Add slotted masses to the pan:','أضف أثقال على الصحن:'],rmLast:['Remove last mass','شِل آخر ثقل'],onPan:['Masses on the pan: {0} g','الأثقال على الصحن: {0} g'],moving:['The spring is still bouncing… wait.','النابض لسى يهتز… انتظر.'],still:['The spring is still now.','النابض وقف الحين.'],
+xL:['x — pointer position now (cm)','x — موضع المؤشر الحين (cm)'],dxL:['Δx = x − x0 (cm)','Δx = x − x0 (cm)'],fill2:['Fill in x and Δx first.','املأ x و Δx أول.'],
+m_ok:['m = {0} g on the pan ✓','m = {0} g على الصحن ✓'],m_bad:['The table needs m = {0} g, but the pan has {1} g.','الجدول يبي m = {0} g، بس على الصحن {1} g.'],
+st_ok:['Read after the spring stopped ✓','قرأت بعد ما وقف النابض ✓'],st_bad:['You read while the spring was still bouncing.','قرأت والنابض لسى يهتز.'],
+x_ok:['x = {0} cm ✓','x = {0} cm ✓'],x_bad:['Read again where the red line crosses the ruler.','اقرأ مرة ثانية وين الخط الأحمر يقطع المسطرة.'],
+dx_ok:['Δx = x − x0 ✓','Δx = x − x0 ✓'],dx_pos:['That is the position x, not the change. Δx = x − x0.','هذا الموضع x، مو التغيّر. Δx = x − x0.'],dx_bad:['Δx = x − x0 = your x minus your recorded x0.','Δx = x − x0 = قراءتك x ناقص x0 اللي سجّلته.'],
+grCap:['Graph of Δx (cm) against m (g). Drag the two round handles to lay your best straight line.','رسم Δx (cm) مقابل m (g). اسحب الدائرتين عشان تحط أفضل خط مستقيم.'],slopeL:['Slope of your line = (Δx2 − Δx1) ÷ (m2 − m1) in cm/g','ميل خطّك = (Δx2 − Δx1) ÷ (m2 − m1) بوحدة cm/g'],lineB:['Check line + slope','افحص الخط + الميل'],fillS:['Type the slope first.','اكتب الميل أول.'],
+line_ok:['Your line follows the points ✓','خطّك يمشي مع النقاط ✓'],line_bad:['Your line does not follow the points. Move the handles so it passes through the middle of the points.','خطّك ما يمشي مع النقاط. حرّك الدوائر لين يمر من وسط النقاط.'],slope_ok:['Slope from two points on your line ✓','الميل من نقطتين على خطّك ✓'],slope_bad:['Slope = (Δx2 − Δx1) ÷ (m2 − m1) using the two handle points on YOUR line.','الميل = (Δx2 − Δx1) ÷ (m2 − m1) باستخدام نقطتي الدوائر على خطّك.'],slope_inv:['You divided the wrong way: slope = change in Δx ÷ change in m (y ÷ x).','قسمت بالعكس: الميل = التغيّر في Δx ÷ التغيّر في m (y ÷ x).'],
+relQ:['Question 4: what kind of relation is there between m and Δx?','سؤال 4: وش نوع العلاقة بين m و Δx؟'],rel_lin:['Linear — Δx is directly proportional to m','خطية — Δx تتناسب طردياً مع m'],rel_inv:['Inverse — Δx gets smaller when m gets bigger','عكسية — Δx تصغر لما m تكبر'],rel_sq:['Δx is proportional to m²','Δx تتناسب مع m²'],rel_none:['No relation','ما فيه علاقة'],
+kL:['k = g ÷ slope','k = g ÷ الميل'],kU:['Unit of k','وحدة k'],kB:['Check','تحقّق'],fillK:['Answer the relation, k and its unit first.','جاوب نوع العلاقة و k ووحدتها أول.'],
+rel_ok:['Linear (direct proportion) ✓ — the points lie on a straight line.','خطية (تناسب طردي) ✓ — النقاط على خط مستقيم.'],rel_bad:['Look at the graph: the points lie on a straight line → linear, direct proportion.','شوف الرسم: النقاط على خط مستقيم ← خطية، تناسب طردي.'],
+k_ok:['k = g ÷ slope ✓','k = g ÷ الميل ✓'],k_g:['Units do not match: slope is in cm/g, so use g = 980 cm/s² (→ dyne/cm), or convert to N/m.','الوحدات ما تتوافق: الميل بوحدة cm/g، فاستخدم g = 980 cm/s² (← dyne/cm)، أو حوّل إلى N/m.'],k_inv:['That is g × slope. k = g ÷ slope (eq. 9.4).','هذا g × الميل. k = g ÷ الميل (معادلة 9.4).'],k_bad:['k = g ÷ slope (eq. 9.4) with g = 980 cm/s².','k = g ÷ الميل (معادلة 9.4) مع g = 980 cm/s².'],
+ku_ok:['Unit of k ✓','وحدة k ✓'],ku_bad:['k is force ÷ length: dyne/cm (with g = 980 cm/s²) or N/m.','k = قوة ÷ طول: dyne/cm (مع g = 980 cm/s²) أو N/m.'],kq_ok:['Your k is close to the true value ✓','قيمة k قريبة من الحقيقية ✓'],kq_bad:['Your k is far from the true value — check your readings and graph.','قيمة k بعيدة عن الحقيقية — راجع قراءاتك ورسمك.'],
+errQ:['Put each source of error in the right group.','حط كل مصدر خطأ في مجموعته الصحيحة.'],def_P:['Personal error — comes from the person: careless reading, recording or calculating.','Personal error (شخصي) — سببه الشخص نفسه: قراءة أو تسجيل أو حساب بإهمال.'],def_S:['Systematic error — comes from the instrument or the method: it pushes every result the same way.','Systematic error (منتظم) — سببه الأداة أو الطريقة: يزيح كل النتائج بنفس الاتجاه.'],def_R:['Random error — unpredictable: sometimes too big, sometimes too small. Repeating and averaging reduces it.','Random error (عشوائي) — ما تقدر تتوقعه: مرة أكبر ومرة أصغر. التكرار وأخذ المتوسط يقلّله.'],
+errWrong:['Not this group. Ask: is it the person? the instrument/method (always the same way)? or unpredictable?','مو هذي المجموعة. اسأل نفسك: سببه الشخص؟ ولا الأداة/الطريقة (دائماً بنفس الاتجاه)؟ ولا شي ما تتوقعه؟'],errAll:['Choose a group for every item first.','اختر مجموعة لكل عنصر أول.'],
+er_ok3:['All sources of error classified correctly ✓','صنّفت كل مصادر الخطأ صح ✓'],er_some:['{0} item(s) are in the wrong group — fix the red ones.','{0} في المجموعة الغلط — صحّح اللي بالأحمر.'],er_rep:['{0} of {1} sources of error were put in the wrong group (Personal / Systematic / Random).','{0} من {1} مصادر خطأ انحطّت في المجموعة الغلط (Personal / Systematic / Random).'],
+submitB:['Submit','تسليم'],s_demo:['The demonstration is complete. Open Guided practice to do it yourself.','انتهى العرض التوضيحي. افتح «التدريب الموجّه» لتنفّذها بنفسك.'],s_done:['You have finished every part. Submit to get your score out of 100 and a full report.','أنهيت جميع الأجزاء. سلّم لتحصل على درجتك من 100 وتقرير كامل.'],subExp:['Submit experiment','سلّم التجربة'],
+simNote:['Simulated readings — they change every time you restart.','قراءات محاكاة — تتغيّر في كل مرة تعيد فيها التجربة.'],sumT:['Results table (manual p. 36)','جدول النتائج (الدليل ص 36)'],
+examProg:['Exam progress','تقدّم الامتحان'],proc:['Procedure','خطوات العمل'],progress:['Progress {0}/{1} · mistakes so far: {2}','التقدّم {0}/{1} · الأخطاء حتى الآن: {2}'],restartB:['Restart experiment','أعد التجربة من البداية'],
+demoStep:['Demonstration · step {0} of {1}','العرض التوضيحي · الخطوة {0} من {1}'],startDemo:['Start demonstration ▶','ابدأ العرض ◀'],finished:['Finished','انتهى'],nextStep:['Next step ▶','الخطوة التالية ◀'],restartDemo:['Restart demo','أعد العرض'],
+examTag:['Practical exam','الامتحان العملي'],examTxt:['Work on your own: no hints and no right/wrong marks until you submit. Every action is recorded.','اعمل بمفردك: لا تلميحات ولا علامات صح/خطأ حتى تسلّم. كل إجراء يُسجَّل.'],
+stepOf:['Step {0} of {1}','الخطوة {0} من {1}'],nowDo:['Do this now','سوِّ هذا الحين'],glowNote:['The yellow glow shows what to touch next.','اللي يلمع بالأصفر هو اللي تلمسه الحين.'],whyQ:['Why?','ليش؟'],hintL:['Hint:','تلميح:'],showHint:['Show a hint','أظهر تلميحاً'],
+ss_mass:['Masses = {0} g','الأثقال = {0} g'],ss_wait:['Wait until still','انتظر لين يوقف'],ss_x:['Read x','اقرأ x'],ss_dx:['Δx = x − x0','Δx = x − x0'],ss_rec:['Record','سجّل'],
+i_aim:['Choose the correct purpose of this experiment.','اختر الهدف الصحيح لهذه التجربة.'],i_ident:['Choose the name and the job of each picture, then press Check.','اختر اسم ووظيفة كل صورة، ثم اضغط «تحقّق».'],i_sel:['Click the 6 items this experiment needs, then press “Put on bench”.','اضغط على الأدوات الست اللي تحتاجها التجربة، ثم «ضعها على الطاولة».'],
+i_set:['Press the setup buttons in order: stand → spring → pan → ruler → vertical.','اضغط أزرار التركيب بالترتيب: الحامل ← النابض ← الصحن ← المسطرة ← رأسية.'],i_setc:['Setup complete. Press Continue.','التركيب جاهز. اضغط «متابعة».'],
+i_zero:['Read x0: where the red pointer line crosses the ruler in the zoom. Type it to 0.1 cm.','اقرأ x0: وين خط المؤشر الأحمر يقطع المسطرة في التكبير. اكتبه لأقرب 0.1 cm.'],
+i_add:['Add masses until the pan has exactly {0} g.','أضف أثقال لين يصير على الصحن {0} g بالضبط.'],i_over:['Too much: the pan has {1} g but this row needs {0} g. Remove the last mass.','كثير: على الصحن {1} g وهذا الصف يبي {0} g. شِل آخر ثقل.'],i_wait:['Wait — the spring is bouncing. Read only when it is still.','انتظر — النابض يهتز. اقرأ بس لما يوقف.'],i_read:['Read x in the zoom, then Δx = x − x0 ({0} cm). Press Record.','اقرأ x في التكبير، بعدين Δx = x − x0 ({0} cm). واضغط «سجّل».'],
+i_graph:['Drag the two handles so your line goes through the middle of the points. Slope = change in Δx ÷ change in m.','اسحب الدائرتين لين يمر خطّك من وسط النقاط. الميل = التغيّر في Δx ÷ التغيّر في m.'],i_k:['Choose the relation, then k = 980 ÷ slope (dyne/cm).','اختر نوع العلاقة، بعدين k = 980 ÷ الميل (dyne/cm).'],i_err:['Put each source of error in its group: Personal, Systematic or Random. Then press Check.','حط كل مصدر خطأ في مجموعته: Personal أو Systematic أو Random. بعدين اضغط «تحقّق».'],i_sub:['Submit to get your score and report.','سلّم التجربة لتحصل على درجتك وتقريرك.'],
+w_set:['The ruler must be vertical: a tilted ruler does not measure the straight-down stretch.','لازم المسطرة تكون رأسية: المسطرة المايلة ما تقيس التمطّط لتحت بشكل صحيح.'],w_zero:['Δx is the CHANGE from the start, so you need the start position x0 first.','Δx هي التغيّر من البداية، فتحتاج موضع البداية x0 أول.'],w_wait:['Fs = m g only at equilibrium (no motion). While it bounces the position keeps changing.','Fs = m g بس عند الاتزان (بدون حركة). وهو يهتز الموضع يتغيّر.'],w_graph:['Δx = (g ÷ k) m is a straight line; its slope = g ÷ k, so k = g ÷ slope.','Δx = (g ÷ k) m خط مستقيم؛ ميله = g ÷ k، فـ k = g ÷ الميل.'],
+h_aim:['Masses hang on a spring and stretch it — find k.','أثقال تتعلّق في نابض وتمطّه — أوجد k.'],h_ident:['Spring = coil. Stand = rod with base. Pan = small hanging plate. Ruler = cm strip.','النابض = سلك ملفوف. الحامل = عمود بقاعدة. الصحن = صحن صغير معلّق. المسطرة = شريحة cm.'],h_sel:['Check 9.3 Equipments: spring, support stand, hook, mass pan, slotted masses, metric ruler.','راجع 9.3 Equipments: النابض، الحامل، الخطّاف، الصحن، الأثقال، المسطرة.'],h_set:['Something must hold the spring before you hang it; the ruler stands beside it, straight up.','لازم شي يشيل النابض قبل ما تعلّقه؛ والمسطرة جنبه وواقفة رأسية.'],h_zero:['Count the big numbers (cm), then the small marks (each = 1 mm = 0.1 cm).','عدّ الأرقام الكبيرة (cm)، بعدين العلامات الصغيرة (كل وحدة = 1 mm = 0.1 cm).'],
+h_trial:['20 g = 20. 35 g = 20 + 10 + 5. 50 g = 35 + 10 + 5. 60 g = 50 + 10. Never remove masses between rows (step b).','20 g = 20. و 35 g = 20 + 10 + 5. و 50 g = 35 + 10 + 5. و 60 g = 50 + 10. لا تشيل أثقال بين الصفوف (خطوة b).'],h_graph:['Read the two handle coordinates (shown next to them). slope = (y2 − y1) ÷ (x2 − x1).','اقرأ إحداثيات الدائرتين (مكتوبة جنبهم). الميل = (y2 − y1) ÷ (x2 − x1).'],h_k:['Example: slope = 0.080 cm/g → k = 980 ÷ 0.080 = 12250 dyne/cm (= 12.25 N/m).','مثال: الميل = 0.080 cm/g ← k = 980 ÷ 0.080 = 12250 dyne/cm (= 12.25 N/m).'],h_err:['From the person → Personal. From the instrument/method, always the same way → Systematic. Unpredictable → Random.','من الشخص ← Personal. من الأداة/الطريقة ودائماً بنفس الاتجاه ← Systematic. ما تتوقعه ← Random.'],
+r_exam:['Practical exam','الامتحان العملي'],r_guided:['Guided practice','التدريب الموجّه'],r_sim:['simulated readings','قراءات محاكاة'],ready:['Ready — you can perform this experiment independently in the real lab.','جاهز — يمكنك إجراء هذه التجربة بمفردك في المختبر الحقيقي.'],almost:['Almost ready — repeat the steps listed below, then try the exam mode again.','جاهز تقريباً — كرّر الخطوات المذكورة أدناه، ثم جرّب الامتحان مرة أخرى.'],notready:['Not ready yet — go through Guided practice again, then retake the exam.','لست جاهزاً بعد — أعد التدريب الموجّه، ثم أعد الامتحان.'],
+r_good:['What you did correctly','ما فعلته بشكل صحيح'],r_none:['Nothing correct on the first try yet.','لا شيء صحيح من المحاولة الأولى بعد.'],r_bad:['What you did incorrectly','ما فعلته بشكل خاطئ'],r_nobad:['No mistakes — excellent.','لا أخطاء — ممتاز.'],r_rep:['Practical steps to repeat','الخطوات العملية التي يجب تكرارها'],r_norep:['None — you are confident on every part.','لا شيء — أنت متمكّن من كل الأجزاء.'],retry:['Corrected after a retry — ','صُحّح بعد إعادة المحاولة — '],r_take:['Take the practical exam','ادخل الامتحان العملي'],r_close:['Close','إغلاق'],
+c_name:['Experiment name & purpose','اسم التجربة والهدف'],c_ident:['Apparatus identification','التعرّف على الأدوات'],c_select:['Equipment selection','اختيار الأدوات'],c_setup:['Experimental setup','تجهيز التجربة'],c_proc:['Correct procedure','الإجراء الصحيح'],c_read:['Instrument readings','قراءة الأدوات'],c_rec:['Data recording','تسجيل البيانات'],c_calc:['Formulas & calculations','القوانين والحسابات'],c_final:['Final results & units','النتائج النهائية والوحدات'],
+R_name:['Learn the purpose: Hooke’s law and the spring constant k.','تعلّم الهدف: قانون هوك وثابت النابض k.'],R_ident:['Revise what each piece of apparatus looks like and does.','راجع شكل ووظيفة كل أداة.'],R_select:['Practise picking the 6 items from 9.3 Equipments.','تدرّب على اختيار الأدوات الست من 9.3 Equipments.'],R_setup:['Repeat the setup: stand → spring → pan, ruler vertical beside the spring.','كرّر التركيب: الحامل ← النابض ← الصحن، والمسطرة رأسية جنب النابض.'],R_proc:['Repeat: add masses gradually (20, 35, 50, 60 g) and read only when the spring is still.','كرّر: أضف الأثقال تدريجياً (20، 35، 50، 60 g) واقرأ بس لما يوقف النابض.'],R_read:['Practise reading the ruler at the pointer to 0.1 cm.','تدرّب على قراءة المسطرة عند المؤشر لأقرب 0.1 cm.'],R_rec:['Practise Δx = x − x0 (the change, not the position).','تدرّب على Δx = x − x0 (التغيّر، مو الموضع).'],R_calc:['Practise the best-fit line, slope = change in Δx ÷ change in m, and k = g ÷ slope.','تدرّب على خط أفضل ملاءمة، والميل = التغيّر في Δx ÷ التغيّر في m، و k = g ÷ الميل.'],R_final:['Revise the units of k (dyne/cm or N/m), the linear relation and the three error types.','راجع وحدة k (dyne/cm أو N/m)، والعلاقة الخطية، وأنواع الأخطاء الثلاثة.'],
+lcount:['Card {0} of {1}','بطاقة {0} من {1}'],lback:['◀ Back','السابق ▶'],lnext:['Next ▶','التالي ◀'],ldemo:['Watch the demonstration','شاهد العرض التوضيحي'],lguided:['Start guided practice','ابدأ التدريب الموجّه'],reveal:['Show next line','أظهر السطر اللي بعده'],qcheck:['Quick check','سؤال سريع'],tryagain:['Not this one — try again.','مو هذي — جرّب مرة ثانية.']
+};
+function t(k,...a){const e=TX[k];let s=e?(LANG==='ar'?e[1]:e[0]):k;s=s.replace(/\{(\d)\}/g,(m,i)=>a[i]);if(LANG==='ar')s=s.replace(/(−?-?\d+(?:\.\d+)?\s?°)/g,'⁦$1⁩');return s}
+const L2=a=>LANG==='ar'?a[1]:a[0];
+const M_=m=>Array.isArray(m)?t(...m):m;
+
+const coil=(x,y1,y2,w,n)=>{let d=`M${x} ${y1}`;const h=(y2-y1)/(n*2);for(let i=0;i<n*2;i++)d+=` L${x+(i%2?-w:w)} ${y1+h*(i+.5)}`;return d+` L${x} ${y2}`};
+const PIC={
+spring:`<svg viewBox="0 0 120 90"><path d="${coil(60,6,84,14,9)}" fill="none" stroke="#59636b" stroke-width="2.5"/></svg>`,
+stand:`<svg viewBox="0 0 120 90"><rect x="20" y="78" width="70" height="9" rx="2" fill="#3b4248"/><rect x="34" y="6" width="6" height="74" fill="url(#st)" stroke="#59636b"/><rect x="34" y="8" width="66" height="5" fill="#8d959c"/><path d="M96 13v6a3 3 0 1 0 3 3" fill="none" stroke="#333" stroke-width="2"/></svg>`,
+hook:`<svg viewBox="0 0 120 90"><path d="M60 10a8 8 0 1 1 0 16v20a10 10 0 1 1-10 10" fill="none" stroke="#59636b" stroke-width="4"/></svg>`,
+pan:`<svg viewBox="0 0 120 90"><path d="M60 8v8a4 4 0 1 1-4 4" fill="none" stroke="#59636b" stroke-width="2"/><line x1="60" y1="20" x2="60" y2="64" stroke="#59636b" stroke-width="3"/><rect x="34" y="64" width="52" height="7" rx="2" fill="#8d959c"/></svg>`,
+masses:`<svg viewBox="0 0 120 90"><rect x="34" y="62" width="52" height="12" rx="3" fill="#b08d57" stroke="#7a5f35"/><rect x="38" y="50" width="44" height="12" rx="3" fill="#c7a36a" stroke="#7a5f35"/><rect x="42" y="40" width="36" height="10" rx="3" fill="#d6b67f" stroke="#7a5f35"/><rect x="58" y="34" width="4" height="40" fill="#fff" opacity=".6"/></svg>`,
+ruler:`<svg viewBox="0 0 120 90"><rect x="46" y="4" width="28" height="82" fill="url(#rl)" stroke="#8a7330"/>${Array.from({length:17},(_,i)=>`<line x1="46" y1="${6+i*5}" x2="${i%2?54:60}" y2="${6+i*5}" stroke="#333"/>`).join('')}</svg>`,
+balance:`<svg viewBox="0 0 120 90"><rect x="20" y="50" width="80" height="24" rx="4" fill="#dfe3e6" stroke="#59636b"/><rect x="32" y="56" width="34" height="11" fill="#1d2b1d"/><rect x="30" y="44" width="60" height="6" rx="2" fill="#9aa2a9"/></svg>`,
+watch:`<svg viewBox="0 0 120 90"><rect x="56" y="8" width="8" height="8" rx="1" fill="#59636b"/><circle cx="60" cy="46" r="26" fill="#fff" stroke="#3b4248" stroke-width="4"/><line x1="60" y1="46" x2="60" y2="28" stroke="#c42d1e" stroke-width="2"/></svg>`,
+pulley:`<svg viewBox="0 0 120 90"><rect x="22" y="50" width="44" height="10" rx="2" fill="#59636b"/><rect x="58" y="40" width="8" height="30" fill="#59636b"/><circle cx="80" cy="36" r="15" fill="#c3c9ce" stroke="#59636b" stroke-width="3"/></svg>`,
+block:`<svg viewBox="0 0 120 90"><rect x="30" y="40" width="60" height="30" fill="#c98f52" stroke="#7a4f24"/></svg>`,
+prot:`<svg viewBox="0 0 120 90"><path d="M16 70A44 44 0 0 1 104 70Z" fill="rgba(140,190,240,.35)" stroke="#4d7fae"/></svg>`};
+const APP=[{id:'spring',name:'Helical spring',need:1},{id:'stand',name:'Support stand',need:1},{id:'hook',name:'Hook',need:1},{id:'pan',name:'Mass pan',need:1},{id:'masses',name:'Slotted masses',need:1},{id:'ruler',name:'Metric ruler',need:1},{id:'balance',name:'Balance',need:0},{id:'watch',name:'Stopwatch',need:0},{id:'pulley',name:'Pulley',need:0},{id:'block',name:'Wooden block',need:0},{id:'prot',name:'Protractor',need:0}];
+const IDS={spring:'Helical spring',stand:'Support stand',pan:'Mass pan',ruler:'Metric ruler'};
+const AIMS=[{t:'To study the behavior of springs in static situations and determine the spring constant k using Hooke’s Law.',ok:1},{t:'To measure the period of a mass oscillating on a spring.',ok:0},{t:'To determine the acceleration due to gravity with a simple pendulum.',ok:0},{t:'To measure the coefficient of friction of a spring.',ok:0}];
+const ERRS=[
+{c:'P',s:['Parallax','زاوية النظر'],t:['Reading the ruler with the eye above or below the pointer (parallax)','قراءة المسطرة والعين فوق أو تحت مستوى المؤشر (parallax)'],w:['It depends on how the person looks at the scale.','يعتمد على طريقة نظر الشخص للمسطرة.']},
+{c:'P',s:['Reading while bouncing','القراءة وهو يهتز'],t:['Reading before the spring has stopped moving','القراءة قبل ما يوقف النابض'],w:['A careless step by the person.','خطوة بإهمال من الشخص.']},
+{c:'P',s:['Wrong Δx','Δx غلط'],t:['Writing the position x instead of Δx = x − x0','كتابة الموضع x بدل Δx = x − x0'],w:['A recording mistake by the person.','خطأ تسجيل من الشخص.']},
+{c:'P',s:['Careless graph','رسم بإهمال'],t:['Drawing the best-fit line carelessly','رسم خط أفضل ملاءمة بإهمال'],w:['A drawing mistake by the person.','خطأ رسم من الشخص.']},
+{c:'S',s:['Ruler not vertical','المسطرة مو رأسية'],t:['The ruler is not vertical / not parallel to the spring','المسطرة مو رأسية / مو موازية للنابض'],w:['Every reading is off the same way.','كل القراءات تنزاح بنفس الاتجاه.']},
+{c:'S',s:['Masses not exact','الأثقال مو دقيقة'],t:['Slotted masses that are not exactly their marked value','أثقال قيمتها الحقيقية مو نفس المكتوب عليها'],w:['The instrument is off the same way every time.','الأداة منحرفة بنفس الاتجاه كل مرة.']},
+{c:'S',s:['Over-stretched spring','نابض متمطّط زيادة'],t:['A spring that was stretched past its elastic limit before','نابض انمطّ قبل كذا فوق حد المرونة'],w:['It changes k for every reading the same way.','يغيّر k لكل القراءات بنفس الاتجاه.']},
+{c:'R',s:['Air currents','تيارات هواء'],t:['Air currents and vibrations moving the pan','تيارات هواء واهتزازات تحرّك الصحن'],w:['Unpredictable — the manual’s example of random error.','ما تتوقعها — مثال الدليل على Random error.']},
+{c:'R',s:['Estimating mm','تقدير الـ mm'],t:['Estimating the pointer between two mm marks','تقدير مكان المؤشر بين علامتين mm'],w:['Sometimes a bit up, sometimes a bit down.','مرة فوق شوي ومرة تحت شوي.']}];
+const CATL={P:['Personal','Personal (شخصي)'],S:['Systematic','Systematic (منتظم)'],R:['Random','Random (عشوائي)']};
+const CATS=[['name',10],['ident',10],['select',10],['setup',15],['proc',15],['read',15],['rec',10],['calc',10],['final',5]];
+const STAGES=['aim','ident','select','setup','zero','trial0','trial1','trial2','trial3','graph','k','errors','submit'];
+const TGT=[20,35,50,60],MS=[5,10,20],MSET={5:['#d9bf86',5],10:['#c9a96c',7],20:['#b99556',9]};
+
+let S,DEMO=[],busy=false,moving=false,anim=null;
+function newRun(mode){const kd=Math.round(9000+Math.random()*6000);
+ S={mode,st:'aim',sim:{kd,x0:rd(12+Math.random()*3,2),pre:rd(0.6+Math.random()*0.4,2),nz:[0,1,2,3].map(()=>(Math.random()-.5)*0.08)},
+  set:{stand:false,spring:false,pan:false,ruler:false,vert:false,bad:false},pan:[],pos:null,still:true,rows:[{},{},{},{}],rec:{},gl:{h:[[5,0.5],[65,3]]},
+  aimOpts:shuffle(AIMS),aimPick:-1,aimDone:false,identDone:false,benchDone:false,identOrder:shuffle(['spring','stand','pan','ruler']),errOrder:shuffle(ERRS.map((e,i)=>i)),errRes:null,bench:new Set(),checks:{},inp:{},fails:0,hint:false,why:false,hl:'',demoI:0,say:null,fb:null};
+ if(anim){clearTimeout(anim);anim=null}moving=false;
+ $('#rep').hidden=true;if(mode==='demo'){DEMO=buildDemo();S.say=['demoIntro']}render()}
+const tk=()=>/^trial\d$/.test(S.st)?+S.st[5]:-1;
+const ex=()=>S.mode==='exam';
+const V=k=>esc(S.inp[k]??'');
+const mPan=st=>(st||S).pan.reduce((a,b)=>a+b,0);
+const eqPos=st=>{st=st||S;const s=st.set,sm=st.sim;if(!s.spring)return null;if(!s.pan)return sm.x0-sm.pre;const m=mPan(st),k=TGT.indexOf(m);return sm.x0+m*980/sm.kd+(k>=0?sm.nz[k]:0)*(m>0?1:0)};
+const curPos=st=>{st=st||S;return st.pos??eqPos(st)};
+function title(s){if(/^trial\d$/.test(s)){const k=+s[5];return t('t_trial',k+1,TGT[k])}return t('t_'+s)}
+
+/* ---------- scoring & feedback ---------- */
+function chk(cat,key,ok,good,bad){const c=S.checks[key];if(!c)S.checks[key]={cat,ok,credit:ok?1:0,good,bad,retry:false};else if(!ex()&&!c.ok&&ok){c.ok=true;c.credit=.5;c.retry=true}if(!ok)S.fails++;return ok}
+function ck(cat,key,ok,good,bad){chk(cat,key,ok,good,bad);return [ok,ok?good:bad]}
+function fbl(list){S.fb=ex()?{x:1}:{l:list};drawFb()}
+function info(m){S.fb={i:m};drawFb()}
+function drawFb(){const f=S&&S.fb,el=$('#fb');if(!f){el.innerHTML='';return}if(f.x){el.innerHTML=`<p class="nt"><span>✎</span>${esc(t('act'))}</p>`;return}if(f.i){el.innerHTML=`<p class="nt"><span>i</span>${esc(M_(f.i))}</p>`;return}el.innerHTML=f.l.map(([ok,m])=>`<p class="${ok?'ok':'no'}"><span>${ok?'✓':'✗'}</span>${esc(M_(m))}</p>`).join('')}
+
+
+/* ---------- drawings ---------- */
+const RX=300,Y=c=>40+c*15;
+function sceneSVG(st){st=st||S;const s=st.set;let o=`<rect x="0" y="0" width="520" height="560" fill="none"/>`;
+ if(s.stand)o+=`<rect x="30" y="528" width="180" height="20" rx="4" fill="#3b4248"/><rect x="74" y="16" width="12" height="514" fill="url(#st)" stroke="#59636b"/><rect x="74" y="18" width="190" height="9" fill="#8d959c" stroke="#59636b"/><path d="M250 27v6a4 4 0 1 0 4 4" fill="none" stroke="#333" stroke-width="2.5"/>`;
+ if(s.ruler){const tf=s.vert?'':`transform="rotate(5 ${RX+20} 40)"`;o+=`<g ${tf} class="${st.hl==='ruler'?'hl':''}"><rect x="86" y="${Y(28.5)-4}" width="${RX-86}" height="8" fill="#8d959c"/><rect x="${RX}" y="${Y(0)-6}" width="44" height="${Y(30)-Y(0)+12}" fill="url(#rl)" stroke="#8a7330"/>`;
+  for(let c=0;c<=60;c++){const y=Y(c/2),big=c%2===0;o+=`<line x1="${RX}" y1="${y}" x2="${RX+(big?14:8)}" y2="${y}" stroke="#222"/>`+(big?`<text x="${RX+30}" y="${y+4}" font-size="11" text-anchor="middle" fill="#222">${c/2}</text>`:'')}o+='</g>'}
+ const p=curPos(st);if(s.spring&&p!=null){const yb=Y(p);o+=`<path d="${coil(250,37,yb-6,13,14)}" fill="none" stroke="#59636b" stroke-width="2.5"/><line x1="250" y1="${yb-6}" x2="250" y2="${yb}" stroke="#59636b" stroke-width="2.5"/>`;
+  o+=`<line x1="244" y1="${yb}" x2="${RX}" y2="${yb}" stroke="#c42d1e" stroke-width="2.5"/>`;
+  if(s.pan){const py=yb+46;let y=py;const d=[];st.pan.forEach(m=>{const [c,h]=MSET[m];y-=h;d.push(`<rect x="226" y="${y}" width="48" height="${h}" rx="2" fill="${c}" stroke="#5e4620"/>`)});
+   o+=`<g class="${st.hl==='pan'?'hl':''}"><line x1="250" y1="${yb}" x2="250" y2="${py}" stroke="#59636b" stroke-width="2.5"/>${d.join('')}<rect x="220" y="${py}" width="60" height="6" rx="2" fill="#8d959c"/>${st.pan.length?`<text x="200" y="${py}" font-size="14" font-weight="700" text-anchor="end" class="svgt">m = ${mPan(st)} g</text>`:''}</g>`}}
+ return o}
+function zoomSVG(st){st=st||S;const e=eqPos(st),p=curPos(st);if(e==null||!st.set.ruler)return'';const ctr=e,Yz=c=>150+(c-ctr)*60;let o=`<rect x="0" y="0" width="260" height="300" fill="#f4f6f8"/><rect x="120" y="0" width="110" height="300" fill="url(#rl)" stroke="#8a7330"/>`;
+ for(let mm=Math.floor((ctr-2.6)*10);mm<=Math.ceil((ctr+2.6)*10);mm++){const c=mm/10,y=Yz(c);if(y<0||y>300)continue;const big=mm%10===0,half=mm%5===0;o+=`<line x1="120" y1="${y}" x2="${120+(big?36:half?24:14)}" y2="${y}" stroke="#222" stroke-width="${big?1.6:1}"/>`+(big?`<text x="${180}" y="${y+7}" font-size="20" font-weight="700" fill="#222">${mm/10}</text>`:'')}
+ const y=Yz(p);o+=`<line x1="0" y1="${y}" x2="128" y2="${y}" stroke="#c42d1e" stroke-width="2.5"/><path d="M0 ${y-8}L14 ${y}L0 ${y+8}Z" fill="#c42d1e"/><text x="6" y="${y-12}" font-size="13" fill="#c42d1e" font-weight="700">pointer</text>`;return o}
+const GX=m=>70+m*7,GY=v=>360-v*40;
+function pts(st){st=st||S;return st.rows.map((r,i)=>[TGT[i],num(r.dx)]).filter(p=>Number.isFinite(p[1]))}
+function lsq(P){const mx=avg(P.map(p=>p[0])),my=avg(P.map(p=>p[1]));let sxy=0,sxx=0;P.forEach(([x,y])=>{sxy+=(x-mx)*(y-my);sxx+=(x-mx)**2});const b=sxx?sxy/sxx:0;return {b,a0:my-b*mx}}
+function graphSVG(st){st=st||S;let s=`<rect x="0" y="0" width="600" height="400" fill="#fff"/>`;
+ for(let m=0;m<=70;m+=2)s+=`<line x1="${GX(m)}" y1="${GY(0)}" x2="${GX(m)}" y2="${GY(8)}" stroke="${m%10?'#eef3f8':'#cbdcec'}"/>`+(m%10?'':`<text x="${GX(m)}" y="${GY(0)+18}" font-size="12" text-anchor="middle" fill="#333">${m}</text>`);
+ for(let v=0;v<=80;v+=2)s+=`<line x1="${GX(0)}" y1="${GY(v/10)}" x2="${GX(70)}" y2="${GY(v/10)}" stroke="${v%10?'#eef3f8':'#cbdcec'}"/>`+(v%10?'':`<text x="${GX(0)-8}" y="${GY(v/10)+4}" font-size="12" text-anchor="end" fill="#333">${v/10}</text>`);
+ s+=`<line x1="${GX(0)}" y1="${GY(0)}" x2="${GX(70)}" y2="${GY(0)}" stroke="#333"/><line x1="${GX(0)}" y1="${GY(0)}" x2="${GX(0)}" y2="${GY(8)}" stroke="#333"/><text x="${GX(70)}" y="${GY(0)-6}" font-size="13" text-anchor="end" fill="#333">m (g)</text><text x="${GX(0)+6}" y="${GY(8)+12}" font-size="13" fill="#333">Δx (cm)</text>`;
+ pts(st).forEach(([m,v])=>{s+=`<circle cx="${GX(m)}" cy="${GY(v)}" r="5" fill="#1d5fa8"/>`});
+ const [h0,h1]=st.gl.h,sl=(h1[1]-h0[1])/(h1[0]-h0[0]),y=m=>h0[1]+sl*(m-h0[0]);
+ s+=`<line x1="${GX(0)}" y1="${GY(y(0))}" x2="${GX(70)}" y2="${GY(y(70))}" stroke="#c42d1e" stroke-width="2"/>`;
+ [h0,h1].forEach((h,i)=>{s+=`<g data-drag="h${i}" style="cursor:grab"><circle cx="${GX(h[0])}" cy="${GY(h[1])}" r="11" fill="#ffe14a" stroke="#c42d1e" stroke-width="2"/><text x="${GX(h[0])+(i?-14:14)}" y="${GY(h[1])-14}" font-size="13" font-weight="700" text-anchor="${i?'end':'start'}" fill="#c42d1e">(${rd(h[0],1)}, ${rd(h[1],2)})</text></g>`});return s}
+
+/* ---------- stage views ---------- */
+const nextBtn=()=>`<div class="btns"><button class="go" data-a="next">${t('cont')}</button></div>`;
+const rigHTML=()=>`<div class="pair"><figure class="inst"><svg id="scn" viewBox="0 0 520 560" role="img" aria-label="Spring on a stand with ruler"></svg><figcaption>${esc(t('sceneCap'))}</figcaption></figure><div>${S.set.ruler&&S.set.spring?`<figure class="inst"><svg id="zm" viewBox="0 0 260 300" role="img" aria-label="Zoom on pointer"></svg><figcaption>${esc(t('zoomCap'))}</figcaption></figure>`:''}<div id="side2"></div></div></div>`;
+function stAim(){return `<p>${ex()?'<b dir="ltr">Experiment # 9 — Hooke\'s Law.</b> ':''}${esc(t('aimQ'))}</p><div class="opts">${S.aimOpts.map((o,i)=>`<button dir="ltr" class="opt ${S.aimPick===i?(ex()?'pick':(o.ok?'good':'bad')):''}" data-a="aim" data-v="${i}" ${S.aimDone?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>${S.aimDone?nextBtn():''}`}
+function stIdent(){const names=['',...Object.values(IDS),'Spring balance','Pulley'],fns=['','fn_spring','fn_stand','fn_pan','fn_ruler'];
+ const sel=(k,o,lab)=>`<select data-k="${k}" ${S.identDone?'disabled':''}>${o.map(x=>`<option ${S.inp[k]===x?'selected':''} value="${x}">${x?(lab?esc(t(x)):x):t('choose')}</option>`).join('')}</select>`;
+ return `<p>${esc(t('identQ'))}</p><div class="idc">${S.identOrder.map((id,i)=>`<div class="card"><b>${esc(t('pic',i+1))}</b>${PIC[id]}<label class="mut">${esc(t('name'))} ${sel('id_'+id,names)}</label><label class="mut">${esc(t('fnL'))} ${sel('fn_'+id,fns,1)}</label></div>`).join('')}</div>${S.identDone?nextBtn():`<div class="btns"><button class="go" data-a="ident">${t('check')}</button></div>`}`}
+function stSel(){return `<p>${ex()?esc(t('avail')):''}${esc(t('selQ'))}</p><div class="shelf">${APP.map(a=>`<button class="pick ${S.bench.has(a.id)?'on':''}" data-a="shelf" data-v="${a.id}" ${S.benchDone?'disabled':''} aria-pressed="${S.bench.has(a.id)}"><span class="pic">${PIC[a.id]}</span>${a.name}</button>`).join('')}</div>${S.benchDone?nextBtn():`<div class="btns"><button class="go" data-a="bench">${t('bench')}</button></div>`}`}
+const SU=['stand','spring','pan','ruler','vert'];
+function stSetup(){const s=S.set,all=SU.slice(0,4).every(k=>s[k]);return `<p>${esc(t('setQ'))}</p>${rigHTML()}<div class="btns">${shuffleOnce().map(k=>`<button data-a="su" data-v="${k}" ${s[k]?'disabled':''}>${s[k]?'✓ ':''}${esc(t('su_'+k))}</button>`).join('')}</div>${all?nextBtn():''}`}
+const shuffleOnce=()=>{if(!S.suOrd)S.suOrd=shuffle(SU);return S.suOrd};
+function stZero(){return `${rigHTML()}<div class="fields"><label class="tb">${esc(t('x0L'))}<input data-k="x0" inputmode="decimal" value="${V('x0')}"></label><button class="go" data-a="zrec">${esc(t('recB'))}</button></div>`}
+function stTrial(){const k=tk();return `${rigHTML()}<p class="mut" style="margin:6px 0 0">${esc(t('addL'))}</p><div class="btns" dir="ltr">${MS.map(m=>`<button data-a="add" data-v="${m}">+${m} g</button>`).join('')}<button data-a="rm">${esc(t('rmLast'))}</button></div>
+ <p class="key" id="panline">${esc(t('onPan',mPan()))} · ${esc(t(moving?'moving':'still'))}</p>
+ <div class="fields"><label class="tb">${esc(t('xL'))}<input data-k="x${k}" inputmode="decimal" value="${V('x'+k)}"></label><label class="tb">${esc(t('dxL'))}<input data-k="dx${k}" inputmode="decimal" value="${V('dx'+k)}"></label><button class="go" data-a="trec">${esc(t('recB'))}</button></div>`}
+function stGraph(){return `<figure class="inst"><svg id="gr" class="drag" viewBox="0 0 600 400" role="img" aria-label="Graph of delta x versus m"></svg><figcaption>${esc(t('grCap'))}</figcaption></figure><div class="fields"><label class="tb">${esc(t('slopeL'))}<input data-k="slope" inputmode="decimal" value="${V('slope')}"></label><button class="go" data-a="gline">${esc(t('lineB'))}</button></div>`}
+function stK(){return `<p class="q">${esc(t('relQ'))}</p><div class="seg3">${['rel_lin','rel_inv','rel_sq','rel_none'].map(r=>`<button class="${S.inp.rel===r?'on':''}" data-a="relp" data-v="${r}" aria-pressed="${S.inp.rel===r}">${esc(t(r))}</button>`).join('')}</div>
+ <div class="fields"><label class="tb">${esc(t('kL'))}<input data-k="k" inputmode="decimal" value="${V('k')}"></label><label>${esc(t('kU'))}<select data-k="ku">${['','dyne/cm','N/m','cm/g','g/cm','N'].map(u=>`<option ${S.inp.ku===u?'selected':''} value="${u}">${u||t('choose')}</option>`).join('')}</select></label><button class="go" data-a="kcheck">${esc(t('kB'))}</button></div>`}
+function stErr(){const e=ex(),Rr=S.errRes;return `<p class="q">${esc(t('errQ'))}</p>${e?'':`<div class="defs">${['P','S','R'].map(c=>`<p class="def">${esc(t('def_'+c))}</p>`).join('')}</div>`}
+ ${S.errOrder.map(i=>{const x=ERRS[i],pk=S.inp['e'+i],r=Rr&&!e?Rr[i]:null;return `<div class="erow ${r===true?'okr':r===false?'nor':''}" data-i="${i}"><p>${esc(L2(x.t))}</p><div class="seg3">${['P','S','R'].map(c=>`<button class="${pk===c?'on':''}" data-a="epick" data-v="${i}:${c}" aria-pressed="${pk===c}">${esc(L2(CATL[c]))}</button>`).join('')}</div>${r===false?`<p class="not" style="margin:8px 0 0">✗ ${esc(t('errWrong'))}</p>`:r===true?`<p class="okt" style="margin:8px 0 0">✓ ${esc(L2(x.w))}</p>`:''}</div>`}).join('')}
+ <div class="btns"><button class="go" data-a="errs">${esc(t(e?'submitB':'check'))}</button></div>`}
+function stSub(){return `<p>${esc(t(S.mode==='demo'?'s_demo':'s_done'))}</p>${S.mode==='demo'?'':`<div class="btns"><button class="go" data-a="submit">${esc(t('subExp'))}</button></div>`}`}
+function stageHTML(){const s=S.st,b=/^trial\d$/.test(s)?stTrial():{aim:stAim,ident:stIdent,select:stSel,setup:stSetup,zero:stZero,graph:stGraph,k:stK,errors:stErr,submit:stSub}[s]();return `<h2 class="st">${esc(title(s))}</h2>${b}`}
+function tablesHTML(){const k=tk(),r=S.rec;return `<h3 style="margin-top:0">${esc(t('sumT'))}</h3><p dir="ltr" class="f">x0 = ${esc(r.x0??'……')} cm</p><div class="scroll" dir="ltr"><table><thead><tr><th>m (g)</th><th>Δx (cm)</th></tr></thead><tbody>${S.rows.map((row,i)=>`<tr><td class="num">${TGT[i]}</td><td class="num ${i===k?'act':''}">${esc(row.dx??(i===k?(S.inp['dx'+i]||''):''))}</td></tr>`).join('')}</tbody></table></div>
+ <p dir="ltr" class="f" style="margin-top:8px">slope = ${esc(r.slope??'……')} cm/g · k = ${esc(r.k??'……')} ${esc(r.ku??'')}</p><p class="mut">${esc(t('simNote'))}</p>`}
+function stepsHTML(){const i=STAGES.indexOf(S.st),cs=Object.values(S.checks),mis=cs.filter(c=>!c.ok||c.retry).length;
+ return `<h3 style="margin-top:0">${esc(t(ex()?'examProg':'proc'))}</h3><ol class="sl">${STAGES.map((s,j)=>`<li class="${j<i?'d':j===i?'c':''}">${j<i?'✓ ':''}${esc(title(s))}</li>`).join('')}</ol>${S.mode==='guided'?`<p class="mut" style="margin-top:8px">${esc(t('progress',i,STAGES.length,mis))}</p>`:''}<div class="btns"><button data-a="restart">${esc(t('restartB'))}</button></div>`}
+
+/* ---------- guidance ---------- */
+function instrKey(){const s=S.st,k=tk();if(s==='aim')return['i_aim'];if(s==='ident')return['i_ident'];if(s==='select')return['i_sel'];
+ if(s==='setup')return SU.every(x=>S.set[x])?['i_setc']:['i_set'];if(s==='zero')return['i_zero'];
+ if(k>=0){const m=mPan(),T=TGT[k];if(m>T)return['i_over',T,m];if(m<T)return['i_add',T];if(moving)return['i_wait'];return['i_read',S.rec.x0]}
+ if(s==='graph')return['i_graph'];if(s==='k')return['i_k'];if(s==='errors')return['i_err'];return['i_sub']}
+const WHY={i_set:'w_set',i_zero:'w_zero',i_add:'w_wait',i_wait:'w_wait',i_read:'w_zero',i_graph:'w_graph',i_k:'w_graph'};
+function hint(){const s=S.st;if(tk()>=0)return t('h_trial');return t({aim:'h_aim',ident:'h_ident',select:'h_sel',setup:'h_set',zero:'h_zero',graph:'h_graph',k:'h_k',errors:'h_err'}[s]||'i_sub')}
+function subsHTML(){const k=tk();if(k<0)return'';const T=TGT[k],a=[[t('ss_mass',T),mPan()===T],[t('ss_wait'),mPan()===T&&!moving],[t('ss_x'),!!S.inp['x'+k]],[t('ss_dx'),!!S.inp['dx'+k]],[t('ss_rec'),false]];
+ const cur=a.findIndex(x=>!x[1]);return `<div class="chips">${a.map((x,j)=>`<span class="chip ${x[1]?'d':j===cur?'c':''}">${x[1]?'✓ ':''}${esc(x[0])}</span>`).join('')}</div>`}
+function nextTarget(){const s=S.st,k=tk();
+ if(s==='aim')return S.aimDone?['[data-a=next]']:['.opts'];if(s==='ident')return S.identDone?['[data-a=next]']:['select[data-k]','[data-a=ident]'];if(s==='select')return S.benchDone?['[data-a=next]']:[S.bench.size?'[data-a=bench]':'.shelf'];
+ if(s==='setup'){const n=SU.find(x=>!S.set[x]);return n?[`[data-a=su][data-v=${n}]`]:['[data-a=next]']}
+ if(s==='zero')return['#zm','[data-k=x0]','[data-a=zrec]'];
+ if(k>=0){const m=mPan(),T=TGT[k];if(m>T)return['[data-a=rm]'];if(m<T){const d=T-m;return[`[data-a=add][data-v="${d>=20?20:d>=10?10:5}"]`]}if(moving)return['#panline'];return['#zm','[data-k=x'+k+']','[data-k=dx'+k+']','[data-a=trec]']}
+ if(s==='graph')return['#gr','[data-k=slope]','[data-a=gline]'];if(s==='k')return[S.inp.rel?'[data-k=k]':'.seg3','[data-k=k]','[data-k=ku]','[data-a=kcheck]'];
+ if(s==='errors'){const u=S.errOrder.find(i=>!S.inp['e'+i]||(S.errRes&&S.errRes[i]===false));return u!=null?[`.erow[data-i="${u}"] .seg3`]:['[data-a=errs]']}return['[data-a=submit]']}
+function applyGlow(){document.querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'));if(!S||S.mode!=='guided'||$('#lab').hidden)return;const root=$('#stage');
+ for(const sel of nextTarget()){let stop=false;for(let e of root.querySelectorAll(sel)){const fill=(e.tagName==='INPUT'&&e.type!=='range'&&e.type!=='checkbox')||e.tagName==='SELECT';
+  if(fill){if(!e.disabled&&!e.value){e.classList.add('glow');stop=true;break}}else{if(e.tagName.toLowerCase()==='svg')e=e.parentElement;e.classList.add('glow')}}if(stop)break}}
+function modeBar(){if(S.mode==='demo'){const n=DEMO.length,i=S.demoI;return `<div class="mb"><div class="lhead"><span class="tag">${esc(t('demoStep',i,n))}</span><div class="pbar"><i style="width:${i/n*100}%"></i></div></div>${subsHTML()}<p class="say">${esc(M_(S.say))}</p><div class="btns"><button class="go" data-a="dnext" ${i>=n||busy?'disabled':''}>${esc(t(i===0?'startDemo':i>=n?'finished':'nextStep'))}</button><button data-a="restart">${esc(t('restartDemo'))}</button></div></div>`}
+ if(ex())return `<div class="mb exam"><p class="tag">${esc(t('examTag'))}</p><p class="say">${esc(t('examTxt'))}</p></div>`;
+ const si=STAGES.indexOf(S.st),k=instrKey(),w=WHY[k[0]],h=S.hint||S.fails>=2;
+ return `<div class="mb"><div class="lhead"><span class="tag">${esc(t('stepOf',si+1,STAGES.length))}</span><div class="pbar"><i style="width:${si/STAGES.length*100}%"></i></div></div>${subsHTML()}
+ <p class="tag">${esc(t('nowDo'))}</p><p class="say">${esc(t(...k))}</p><p class="mut">${esc(t('glowNote'))}</p>
+ <div class="btns">${w?`<button class="whyb" data-a="why">${esc(t('whyQ'))}</button>`:''}${h?'':`<button class="whyb" data-a="hint">${esc(t('showHint'))}</button>`}</div>${w&&S.why?`<p class="why">${esc(t(w))}</p>`:''}${h?`<p class="hint"><b>${esc(t('hintL'))}</b> ${esc(hint())}</p>`:''}</div>`}
+function drawInst(){const g=id=>document.getElementById(id);if(g('scn'))g('scn').innerHTML=sceneSVG();if(g('zm'))g('zm').innerHTML=zoomSVG();if(g('gr'))g('gr').innerHTML=graphSVG();
+ if(g('panline'))g('panline').textContent=t('onPan',mPan())+' · '+t(moving?'moving':'still');
+ if(S.mode!=='exam'&&!$('#lab').hidden){$('#modebar').innerHTML=modeBar();applyGlow()}}
+function render(){$('#modebar').innerHTML=modeBar();$('#stage').innerHTML=stageHTML();$('#tables').innerHTML=tablesHTML();$('#steps').innerHTML=stepsHTML();drawFb();drawInst();applyGlow()}
+function bounce(from,done){const to=eqPos();if(anim)clearTimeout(anim);if(REDUCE||from==null||to==null){S.pos=null;moving=false;drawInst();done&&done();return}
+ moving=true;const A0=from-to,t0=performance.now();const step=()=>{const tt=(performance.now()-t0)/1000;if(tt>=2.4){S.pos=null;moving=false;anim=null;drawInst();done&&done();return}S.pos=to+A0*Math.exp(-tt/0.55)*Math.cos(2*Math.PI*tt/0.42);drawInst();anim=setTimeout(step,40)};step()}
+
+/* ---------- actions ---------- */
+const A={
+lang(){LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('labLang',LANG)}catch(e){}applyLang();if(S&&!$('#lab').hidden)render();if(!$('#rep').hidden)showReport()},
+tab(v){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));const isL=v==='learn';$('#learn').hidden=!isL;$('#lab').hidden=isL;if(!isL)newRun(v);window.scrollTo({top:0})},
+restart(){newRun(S.mode)},hint(){S.hint=true;render()},why(){S.why=!S.why;$('#modebar').innerHTML=modeBar();applyGlow()},
+next(){if(S.st==='setup'){if(!S.set.vert){if(!ex()){info(['tilted']);return}chk('setup','vert',false,['vert_ok'],['vert_bad'])}else chk('setup','vert',true,['vert_ok'],['vert_bad']);chk('setup','order',!S.set.bad,['order_ok'],['order_bad'])}
+ S.st=STAGES[STAGES.indexOf(S.st)+1];S.fails=0;S.hint=false;S.why=false;S.hl='';render()},
+aim(i){i=+i;if(S.aimDone)return;S.aimPick=i;const o=S.aimOpts[i];fbl([ck('name','aim',!!o.ok,['aimOk'],['aimBad'])]);if(o.ok||ex())S.aimDone=true;render()},
+ident(){const r=[];S.identOrder.forEach((id,i)=>{r.push(ck('ident','id_'+id,S.inp['id_'+id]===IDS[id],['idOk',i+1,IDS[id]],['idBad',i+1,t('hn_'+id)]));r.push(ck('ident','fn_'+id,S.inp['fn_'+id]==='fn_'+id,['fOk',i+1],['fBad',i+1]))});fbl(r);if(r.every(x=>x[0])||ex())S.identDone=true;render()},
+shelf(id){if(S.benchDone)return;S.bench.has(id)?S.bench.delete(id):S.bench.add(id);render()},
+bench(){const miss=APP.filter(a=>a.need&&!S.bench.has(a.id)).length,extra=APP.filter(a=>!a.need&&S.bench.has(a.id)).map(a=>a.name),ok=!miss&&!extra.length;
+ fbl([ck('select','bench',ok,['benchOk'],[miss?t('benchMiss',miss):'',extra.length?t('benchExtra',extra.join(', ')):''].join(' ').trim())]);if(ok||ex())S.benchDone=true;render()},
+su(k){const s=S.set,need={spring:'stand',pan:'spring',ruler:'stand',vert:'ruler'}[k];if(need&&!s[need]){s.bad=true;S.fails++;if(!ex()){fbl([[false,['o_'+(k==='vert'?'vert':k==='ruler'?'ruler':k==='pan'?'spring':'stand')]]]);return}info(['act']);return}
+ s[k]=true;if(k==='ruler')s.vert=false;S.fb=null;render()},
+zrec(){const x=num(S.inp.x0);if(!Number.isFinite(x)){info(['fill1']);return}const tr=eqPos(),r=[ck('read','x0',near(x,tr,0.1),['x0_ok',rd(tr,1).toFixed(1)],['x0_bad'])];fbl(r);if(r[0][0]||ex()){S.rec.x0=S.inp.x0;A.next()}else render()},
+add(m){if(mPan()+(+m)>100){return}const from=curPos();S.pan.push(+m);bounce(from);render()},
+rm(){if(!S.pan.length)return;const from=curPos();S.pan.pop();bounce(from);render()},
+trec(){const k=tk(),x=num(S.inp['x'+k]),dx=num(S.inp['dx'+k]),T=TGT[k],m=mPan();if(!Number.isFinite(x)||!Number.isFinite(dx)){info(['fill2']);return}
+ if(m!==T&&!ex()){fbl([ck('proc','m'+k,false,['m_ok',T],['m_bad',T,m])]);render();return}
+ if(moving&&!ex()){fbl([ck('proc','st'+k,false,['st_ok'],['st_bad'])]);render();return}
+ const x0=num(S.rec.x0),tr=curPos(),r=[ck('proc','m'+k,m===T,['m_ok',T],['m_bad',T,m]),ck('proc','st'+k,!moving,['st_ok'],['st_bad']),ck('read','x'+k,near(x,tr,0.1),['x_ok',rd(tr,1).toFixed(1)],['x_bad']),ck('rec','dx'+k,near(dx,x-x0,0.051),['dx_ok'],near(dx,x,0.051)?['dx_pos']:['dx_bad'])];
+ fbl(r);if(r.every(z=>z[0])||ex()){S.rows[k]={dx:S.inp['dx'+k]};A.next()}else render()},
+gline(){const s=num(S.inp.slope);if(!Number.isFinite(s)){info(['fillS']);return}const P=pts(),L=lsq(P),[h0,h1]=S.gl.h,ls=(h1[1]-h0[1])/(h1[0]-h0[0]),li=h0[1]-ls*h0[0];
+ const rms=Math.sqrt(avg(P.map(([x,y])=>(y-(li+ls*x))**2))),good=P.length>=2&&rms<=0.15&&rel(ls,L.b,0.08);
+ const r=[ck('calc','line',good,['line_ok'],['line_bad']),ck('calc','slope',rel(s,ls,0.03,0.0008),['slope_ok'],rel(s,1/ls,0.04)?['slope_inv']:['slope_bad'])];fbl(r);if(r.every(z=>z[0])||ex()){S.rec.slope=S.inp.slope;A.next()}else render()},
+relp(v){S.inp.rel=v;render()},
+kcheck(){const k=num(S.inp.k),u=S.inp.ku||'',rl=S.inp.rel;if(!Number.isFinite(k)||!u||!rl){info(['fillK']);return}const sl=num(S.rec.slope),kd=u==='N/m'?k*1000:k;
+ const okv=rel(kd,980/sl,0.02),r=[ck('final','rel',rl==='rel_lin',['rel_ok'],['rel_bad']),ck('calc','k',okv,['k_ok'],rel(k,9.8/sl,0.03)||rel(k,0.0098/sl,0.03)||rel(k,98/sl,0.03)?['k_g']:rel(k,980*sl,0.05)||rel(k,0.98*sl,0.05)?['k_inv']:['k_bad']),ck('final','ku',u==='dyne/cm'||u==='N/m',['ku_ok'],['ku_bad']),ck('final','kq',okv&&(u==='dyne/cm'||u==='N/m')&&rel(kd,S.sim.kd,0.06),['kq_ok'],['kq_bad'])];
+ fbl(r);if(r.slice(0,3).every(z=>z[0])||ex()){S.rec.k=S.inp.k;S.rec.ku=u;A.next()}else render()},
+epick(v){const [i,c]=v.split(':');S.inp['e'+i]=c;if(S.errRes)S.errRes[i]=null;render()},
+errs(){const n=ERRS.length;if(S.errOrder.some(i=>!S.inp['e'+i])){info(['errAll']);return}const res={};let right=0;ERRS.forEach((x,i)=>{res[i]=S.inp['e'+i]===x.c;if(res[i])right++});const all=right===n,c=S.checks.sources;
+ if(!c)S.checks.sources={cat:'final',ok:all,credit:right/n,good:['er_ok3'],bad:['er_rep',n-right,n],retry:false};else if(!ex()&&!c.ok&&all){c.ok=true;c.credit=Math.max(c.credit,.5);c.retry=true}
+ if(!all)S.fails++;S.errRes=res;fbl([[all,all?['er_ok3']:['er_some',n-right]]]);if(all||ex())A.next();else render()},
+submit(){showReport()},close(){$('#rep').hidden=true},
+async dnext(){if(busy||S.demoI>=DEMO.length)return;busy=true;const d=DEMO[S.demoI];S.say=d.say;render();try{await d.run()}catch(err){console.error(err)}S.demoI++;busy=false;render()}
+};
+
+/* ---------- report ---------- */
+function showReport(){const cs=Object.values(S.checks);const cats=CATS.map(([k,w])=>{const c=cs.filter(x=>x.cat===k),f=c.length?avg(c.map(x=>x.credit)):0;return {k,w,f,s:rd(w*f,1)}});
+ const tot=Math.round(cats.reduce((a,c)=>a+c.s,0)),group=a=>{const m=new Map;a.forEach(x=>m.set(x,(m.get(x)||0)+1));return [...m].map(([x,n])=>`<li>${esc(x)}${n>1?` (×${n})`:''}</li>`).join('')};
+ const good=group(cs.filter(c=>c.ok&&!c.retry&&c.good).map(c=>M_(c.good))),bad=group(cs.filter(c=>(!c.ok||c.retry)&&c.bad).map(c=>(c.retry?t('retry'):'')+M_(c.bad)));
+ const weak=cats.filter(c=>c.f<0.8),ready=tot>=85&&cats.every(c=>c.f>=0.6),verdict=t(ready?'ready':tot>=70?'almost':'notready');
+ $('#rep').innerHTML=`<div class="rc" role="dialog" aria-label="Report"><p class="tag">${esc(t(ex()?'r_exam':'r_guided'))} · <span dir="ltr">Experiment # 9 Hooke's Law</span> · ${esc(t('r_sim'))}</p><div class="score">${tot}<span style="font-size:.4em"> / 100</span></div>
+ <p class="verdict" style="background:${ready?'color-mix(in srgb,var(--ok) 18%,var(--bg))':'color-mix(in srgb,var(--hi) 40%,var(--bg))'}">${esc(verdict)}</p>
+ ${cats.map(c=>`<div class="bar"><div>${esc(t('c_'+c.k))}<div class="t"><i style="width:${c.f*100}%"></i></div></div><b>${c.s} / ${c.w}</b></div>`).join('')}
+ <h3>${esc(t('r_good'))}</h3><ul class="good-l">${good||`<li>${esc(t('r_none'))}</li>`}</ul><h3>${esc(t('r_bad'))}</h3><ul class="bad-l">${bad||`<li>${esc(t('r_nobad'))}</li>`}</ul>
+ <h3>${esc(t('r_rep'))}</h3><ul>${weak.length?weak.map(c=>`<li>${esc(t('R_'+c.k))}</li>`).join(''):`<li>${esc(t('r_norep'))}</li>`}</ul>
+ <div class="btns"><button class="go" data-a="restart">${esc(t('restartB'))}</button>${!ex()?`<button data-a="tab" data-v="exam">${esc(t('r_take'))}</button>`:''}<button data-a="close">${esc(t('r_close'))}</button></div></div>`;$('#rep').hidden=false}
+
+
+/* ---------- demo ---------- */
+Object.assign(TX,{
+d1:['Purpose: study a spring in static situations and find its spring constant k using Hooke’s Law.','الهدف: دراسة النابض في الحالة الساكنة وإيجاد ثابته k باستخدام قانون هوك.'],
+d2:['Identify: helical spring (stretches), support stand (holds it), mass pan (carries the masses), metric ruler (measures the pointer position).','تعرّف: النابض (يتمطّط)، الحامل (يشيله)، الصحن (يشيل الأثقال)، المسطرة (تقيس موضع المؤشر).'],
+d3:['Select the 6 items from 9.3: helical spring, support stand, hook, mass pan, slotted masses, metric ruler.','اختر الأدوات الست من 9.3: النابض، الحامل، الخطّاف، الصحن، الأثقال، المسطرة.'],
+d4:['Step a: stand → spring on the hook → mass pan → ruler beside the spring, made vertical.','خطوة a: الحامل ← النابض على الخطّاف ← الصحن ← المسطرة جنب النابض وتكون رأسية.'],
+d5:['Read x0 where the red pointer crosses the ruler (empty pan): x0 = {0} cm.','اقرأ x0 وين المؤشر الأحمر يقطع المسطرة (والصحن فاضي): x0 = {0} cm.'],
+d6:['Trial {0}: add masses to make m = {1} g. Wait until the spring is still, read x = {2} cm, so Δx = {2} − {3} = {4} cm.','المحاولة {0}: أضف أثقال لين m = {1} g. انتظر لين يوقف النابض، اقرأ x = {2} cm، يعني ⁦Δx = {2} − {3} = {4} cm⁩.'],
+d8:['Graph Δx (y) against m (x): a straight line. Two points on the line → slope = {0} cm/g.','ارسم Δx (y) مقابل m (x): خط مستقيم. نقطتين على الخط ← الميل = {0} cm/g.'],
+d9:['Q4: linear relation (direct proportion). k = g ÷ slope = 980 ÷ {0} = {1} dyne/cm.','سؤال 4: علاقة خطية (تناسب طردي). ⁦k = g ÷ slope = 980 ÷ {0} = {1} dyne/cm⁩.'],
+d10:['Sources of error (Q6) in 3 groups. Personal: parallax, reading while bouncing, writing x instead of Δx, careless graph. Systematic: ruler not vertical, masses not exact, over-stretched spring. Random: air currents, estimating between mm marks.','مصادر الخطأ (سؤال 6) 3 مجموعات. Personal: زاوية النظر، القراءة وهو يهتز، كتابة x بدل Δx، رسم بإهمال. Systematic: المسطرة مو رأسية، الأثقال مو دقيقة، نابض متمطّط. Random: تيارات هواء، تقدير الـ mm.'],
+d11:['Demonstration complete. Your turn: open Guided practice — the next thing to touch will glow yellow.','انتهى العرض. دورك الحين: افتح التدريب الموجّه — الشي اللي تلمسه بعدين راح يلمع بالأصفر.']});
+function buildDemo(){const D=[],P=(say,run)=>D.push({say,run}),go=s=>{S.st=s;S.hl='';render()},wait=ms=>new Promise(r=>setTimeout(r,REDUCE?0:ms));
+ const r1=v=>rd(v,1).toFixed(1),posK=k=>S.sim.x0+TGT[k]*980/S.sim.kd+S.sim.nz[k];
+ P(['d1'],()=>{go('aim');A.aim(S.aimOpts.findIndex(o=>o.ok))});
+ P(['d2'],()=>{go('ident');S.identOrder.forEach(id=>{S.inp['id_'+id]=IDS[id];S.inp['fn_'+id]='fn_'+id});A.ident()});
+ P(['d3'],()=>{go('select');APP.forEach(a=>{if(a.need)S.bench.add(a.id)});A.bench()});
+ P(['d4'],async()=>{go('setup');for(const k of SU){A.su(k);await wait(350)}A.next()});
+ P(['d5',r1(S.sim.x0)],async()=>{S.inp.x0=r1(S.sim.x0);render();await wait(400);A.zrec()});
+ const adds=[[20],[10,5],[10,5],[10]];
+ for(let k=0;k<4;k++){const x=r1(posK(k)),dx=(rd(posK(k),1)-rd(S.sim.x0,1)).toFixed(1);
+  P(['d6',k+1,TGT[k],x,r1(S.sim.x0),dx],async()=>{for(const m of adds[k]){A.add(m);await wait(300)}await new Promise(r=>{const c=()=>moving?setTimeout(c,100):r();c()});S.inp['x'+k]=x;S.inp['dx'+k]=dx;render();await wait(400);A.trec()})}
+ const fit=()=>lsq(pts());
+ D.push({get say(){return ['d8',rd(fit().b,4)]},run:()=>{const L=fit();S.gl.h=[[5,rd(L.a0+L.b*5,2)],[65,rd(L.a0+L.b*65,2)]];S.inp.slope=String(rd((S.gl.h[1][1]-S.gl.h[0][1])/60,4));render();A.gline()}});
+ D.push({get say(){const s=num(S.rec.slope)||rd(fit().b,4);return ['d9',s,Math.round(980/s)]},run:()=>{S.inp.rel='rel_lin';S.inp.k=String(Math.round(980/num(S.rec.slope)));S.inp.ku='dyne/cm';A.kcheck()}});
+ P(['d10'],()=>{ERRS.forEach((e,i)=>S.inp['e'+i]=e.c);A.errs()});
+ P(['d11'],()=>{});return D}
+
+/* ---------- lesson ---------- */
+const LS={i:0,q:{},r:{},ck:{}};
+try{const s=JSON.parse(localStorage.getItem('exp9lesson')||'null');if(s){LS.i=s.i||0;LS.ck=s.ck||{}}}catch(e){}
+function saveLS(){try{localStorage.setItem('exp9lesson',JSON.stringify({i:LS.i,ck:LS.ck}))}catch(e){}}
+const DST=(pan,vert=true)=>({set:{stand:true,spring:true,pan:true,ruler:true,vert},pan,pos:null,sim:{kd:12000,x0:13.0,pre:0.8,nz:[0,0,0,0]},hl:''});
+const scn=(st,cap,cls)=>`<figure class="inst"><svg viewBox="0 0 520 560">${sceneSVG(st)}</svg>${cap?`<figcaption class="${cls||''}">${esc(cap)}</figcaption>`:''}</figure>`;
+const LES=[
+{h:['Today: stretch a spring','اليوم: نمطّ نابض'],b:[`<ol class="big"><li>Hang masses <b>m</b> on a spring.</li><li>Measure how much it stretches: <b>Δx</b>.</li><li>Find the spring constant <b>k</b>.</li></ol>`,`<ol class="big"><li>علّق أثقال <b>m</b> على نابض.</li><li>قِس كم تمطّط: <b>Δx</b>.</li><li>أوجد ثابت النابض <b>k</b>.</li></ol>`],v:()=>`<div class="pair">${scn(DST([]),'m = 0')}${scn(DST([20,20,10,10]),'m = 60 g')}</div>`},
+{h:['Hooke’s law','قانون هوك'],b:[`<p class="key">Fs = − k x</p><ul class="big"><li>Stretch more → bigger force.</li><li><b>k</b> = how <b>stiff</b> the spring is. Big k = stiff. Small k = soft.</li><li>The <b>minus</b> sign: the spring pulls <b>back</b> (restoring force).</li></ul>`,`<p class="key">${F('Fs = − k x')}</p><ul class="big"><li>تمطّ أكثر ← قوة أكبر.</li><li><b>k</b> = قد إيش النابض <b>قاسي</b>. k كبيرة = قاسي. k صغيرة = ليّن.</li><li>إشارة <b>السالب</b>: النابض يسحب <b>للخلف</b> (قوة مُرجِعة).</li></ul>`],
+ quiz:{q:['A stiff spring has…','النابض القاسي له…'],o:['a large k','a small k'],ok:0,why:['Large k = stiff: it needs a big force for a small stretch.','k كبيرة = قاسي: يحتاج قوة كبيرة عشان يتمطّط شوي.']}},
+{h:['Where k comes from','من وين تجي k'],b:[`<ul class="big"><li>Mass hanging still → spring force = weight: <b>Fs = m g</b>.</li><li>And <b>Fs = k Δx</b>.</li></ul><p class="key">k Δx = m g → Δx = (g ÷ k) m</p>`,`<ul class="big"><li>الثقل معلّق وواقف ← قوة النابض = الوزن: <b>Fs = m g</b>.</li><li>و <b>Fs = k Δx</b>.</li></ul><p class="key">${F('k Δx = m g → Δx = (g ÷ k) m')}</p>`],
+ rv:[['So Δx against m is a straight line.','يعني Δx مقابل m خط مستقيم.'],['Its slope = g ÷ k  →  k = g ÷ slope (eq. 9.4)',F('slope = g ÷ k  →  k = g ÷ slope')+' (معادلة 9.4)']]},
+{h:['The apparatus','الأدوات'],b:[`<ul class="big"><li><b>Helical spring</b> on a <b>hook</b>.</li><li><b>Support stand</b> holds it.</li><li><b>Mass pan</b> + <b>slotted masses</b>.</li><li><b>Metric ruler</b> to read the position.</li></ul>`,`<ul class="big"><li><b>Helical spring</b> على <b>hook</b>.</li><li><b>Support stand</b> يشيله.</li><li><b>Mass pan</b> + <b>slotted masses</b>.</li><li><b>Metric ruler</b> نقرأ فيها الموضع.</li></ul>`],
+ v:()=>`<div class="mission">${['spring','stand','pan','ruler'].map(id=>`<div class="mi">${PIC[id]}<div style="font-size:14px">${IDS[id]}</div></div>`).join('')}</div>`,
+ quiz:{q:['Do you need a balance or a stopwatch?','تحتاج ميزان أو ساعة إيقاف؟'],o:['Yes','No'],ok:1,why:['No — the masses are already marked, and nothing is timed.','لا — الأثقال مكتوب عليها كتلتها، وما فيه شي نوقّته.']}},
+{h:['Step a: set up','خطوة a: التركيب'],b:[`<ol class="big"><li>Stand → spring on the hook.</li><li>Hang the <b>mass pan</b>.</li><li>Ruler beside the spring — <b>vertical</b>.</li></ol>`,`<ol class="big"><li>الحامل ← النابض على الخطّاف.</li><li>علّق <b>الصحن</b>.</li><li>المسطرة جنب النابض — <b>رأسية</b>.</li></ol>`],
+ v:()=>`<div class="pair">${scn(DST([]),L2(['Vertical ✓','رأسية ✓']),'okc')}${scn(DST([],false),L2(['Tilted ✗','مايلة ✗']),'noc')}</div>`},
+{h:['Reading the ruler','قراءة المسطرة'],b:[`<ul class="big"><li>0 is at the <b>top</b>; numbers grow <b>down</b>.</li><li>Read where the <b>red pointer</b> crosses.</li><li>Small marks = <b>1 mm = 0.1 cm</b>.</li><li>Eye <b>level</b> with the pointer.</li></ul>`,`<ul class="big"><li>الصفر <b>فوق</b>؛ والأرقام تكبر <b>لتحت</b>.</li><li>اقرأ وين <b>المؤشر الأحمر</b> يقطع.</li><li>العلامات الصغيرة = <b>1 mm = 0.1 cm</b>.</li><li>عينك <b>بمستوى</b> المؤشر.</li></ul>`],
+ v:()=>`<figure class="inst"><svg viewBox="0 0 260 300">${zoomSVG({set:{spring:true,pan:true,ruler:true},pan:[],pos:null,sim:{x0:13.4,pre:.8,kd:12000,nz:[0,0,0,0]}})}</svg></figure>`,
+ quiz:{q:['What does the zoom read?','كم القراءة في التكبير؟'],o:['13.4 cm','12.6 cm','13.04 cm'],ok:0,why:['13 cm + 4 small marks = 13.4 cm.','13 cm + 4 علامات صغيرة = 13.4 cm.']}},
+{h:['Δx is the CHANGE','Δx هي التغيّر'],b:[`<ul class="big"><li>First read <b>x0</b> (empty pan).</li><li>Add masses, read <b>x</b>.</li></ul><p class="key">Δx = x − x0</p>`,`<ul class="big"><li>أول اقرأ <b>x0</b> (الصحن فاضي).</li><li>أضف الأثقال، واقرأ <b>x</b>.</li></ul><p class="key">${F('Δx = x − x0')}</p>`],
+ quiz:{q:['x0 = 13.2 cm, x = 15.0 cm. Δx = ?','x0 = 13.2 cm، و x = 15.0 cm. كم Δx؟'],o:['15.0 cm','1.8 cm','28.2 cm'],ok:1,why:['15.0 − 13.2 = 1.8 cm.','15.0 − 13.2 = 1.8 cm.']}},
+{h:['Steps b–d: add masses','الخطوات b–d: أضف الأثقال'],b:[`<ol class="big"><li>m = <b>20 → 35 → 50 → 60 g</b> (the table).</li><li>Add gradually — do not take masses off.</li><li><b>Wait</b> until the spring stops bouncing.</li><li>Read x, work out Δx, fill the table.</li></ol>`,`<ol class="big"><li>m = <b>20 ← 35 ← 50 ← 60 g</b> (الجدول).</li><li>أضف تدريجياً — لا تشيل أثقال.</li><li><b>انتظر</b> لين يوقف النابض عن الاهتزاز.</li><li>اقرأ x، احسب Δx، واملأ الجدول.</li></ol>`],
+ v:()=>`<div class="scroll" dir="ltr"><table><thead><tr><th>m (g)</th><th>Δx (cm)</th></tr></thead><tbody>${[[20,1.6],[35,2.9],[50,4.1],[60,4.9]].map(r=>`<tr><td class="num">${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</tbody></table></div>`},
+{h:['Steps e–f: graph, slope, k','الخطوات e–f: الرسم والميل و k'],b:[`<ul class="big"><li>Δx on the <b>y-axis</b>, m on the <b>x-axis</b>.</li><li>One straight line through the points.</li><li>Two points <b>on the line</b> → slope (cm/g).</li></ul><p class="key">k = g ÷ slope ,  g = 980 cm/s²</p>`,`<ul class="big"><li>Δx على محور <b>y</b>، و m على محور <b>x</b>.</li><li>خط مستقيم واحد بين النقاط.</li><li>نقطتين <b>على الخط</b> ← الميل (cm/g).</li></ul><p class="key">${F('k = g ÷ slope ,  g = 980 cm/s²')}</p>`],
+ v:()=>`<figure class="inst"><svg viewBox="0 0 600 400">${graphSVG({rows:[{dx:'1.6'},{dx:'2.9'},{dx:'4.1'},{dx:'4.9'}],gl:{h:[[5,0.41],[65,5.33]]}})}</svg></figure>`,
+ rv:[['slope = (5.33 − 0.41) ÷ (65 − 5) = 0.082 cm/g',F('slope = (5.33 − 0.41) ÷ (65 − 5) = 0.082 cm/g')],['k = 980 ÷ 0.082 = 11951 dyne/cm ≈ 11.95 N/m',F('k = 980 ÷ 0.082 = 11951 dyne/cm ≈ 11.95 N/m')]],
+ quiz:{q:['Question 4: the relation between m and Δx is…','سؤال 4: العلاقة بين m و Δx…'],o:['Linear (direct)','Inverse','No relation'],ok:0,why:['A straight line → linear, Δx ∝ m.','خط مستقيم ← خطية، Δx تتناسب طردياً مع m.']}},
+{h:['Sources of error — 3 types (Q6)','مصادر الخطأ — 3 أنواع (سؤال 6)'],b:[`<ul class="big"><li><b>Personal</b> = from <b>you</b>: careless reading, recording, calculating.</li><li><b>Systematic</b> = from the <b>instrument or method</b>: always the same way.</li><li><b>Random</b> = <b>unpredictable</b>: sometimes up, sometimes down.</li></ul>`,`<ul class="big"><li><b>Personal</b> (شخصي) = <b>منك</b>: قراءة أو تسجيل أو حساب بإهمال.</li><li><b>Systematic</b> (منتظم) = من <b>الأداة أو الطريقة</b>: دائماً بنفس الاتجاه.</li><li><b>Random</b> (عشوائي) = <b>ما تتوقعه</b>: مرة فوق ومرة تحت.</li></ul>`],
+ v:()=>`<div class="tri">${['P','S','R'].map(c=>`<div class="mi"><div>${esc(L2(CATL[c]))}</div><ul>${ERRS.filter(x=>x.c===c).map(x=>`<li>${esc(L2(x.s))}</li>`).join('')}</ul></div>`).join('')}</div>`,
+ quiz:{q:['Reading with the eye above the pointer is which type?','القراءة والعين فوق المؤشر من أي نوع؟'],o:['Personal','Systematic','Random'],ok:0,why:['It comes from how the person looks — Personal.','سببه طريقة نظر الشخص — Personal.']}},
+{h:['Your exam checklist','قائمة الامتحان حقّتك'],b:[`<p class="big">Tick each one when you can do it without looking.</p>`,`<p class="big">علّم على كل وحدة لما تقدر تسويها بدون ما تشوف.</p>`],
+ ck:[['Write the purpose','اكتب الهدف (Purpose)'],['Pick the 6 items','اختر الأدوات الست'],['Stand → spring → pan; ruler vertical','الحامل ← النابض ← الصحن؛ والمسطرة رأسية'],['Read x0 with the empty pan','اقرأ x0 والصحن فاضي'],['Add 20, 35, 50, 60 g; wait until still','أضف 20، 35، 50، 60 g؛ وانتظر لين يوقف'],['Read x to 0.1 cm; Δx = x − x0','اقرأ x لأقرب 0.1 cm؛ و Δx = x − x0'],['Graph Δx against m; slope from 2 points on the line','ارسم Δx مقابل m؛ والميل من نقطتين على الخط'],['Relation: linear (direct)','العلاقة: خطية (طردية)'],['k = 980 ÷ slope (dyne/cm)','k = 980 ÷ الميل (dyne/cm)'],['Sort sources of error: Personal / Systematic / Random','صنّف مصادر الخطأ: Personal / Systematic / Random']]}];
+function lessonHTML(){const n=LES.length,i=LS.i,c=LES[i];let side='',txt=L2(c.b);if(c.v)side+=c.v();
+ if(c.rv){const k=LS.r[i]||0;side+=`<ol class="rv">${c.rv.slice(0,k).map(l=>`<li>${L2(l)}</li>`).join('')}</ol>${k<c.rv.length?`<div class="btns"><button class="go" data-a="lreveal">${esc(t('reveal'))} (${k+1}/${c.rv.length})</button></div>`:''}`}
+ if(c.quiz){const q=c.quiz,pk=LS.q[i];txt+=`<div class="quiz"><p class="tag">${esc(t('qcheck'))}</p><p class="q">${esc(L2(q.q))}</p><div class="btns" dir="ltr">${q.o.map((o,j)=>`<button class="${pk===j?(j===q.ok?'okb':'nob'):''}" data-a="lq" data-v="${j}">${o}</button>`).join('')}</div>${pk!=null?(pk===q.ok?`<p class="okt">✓ ${esc(L2(q.why))}</p>`:`<p class="not">✗ ${esc(t('tryagain'))}</p>`):''}</div>`}
+ if(c.ck)txt+=`<div class="errs">${c.ck.map((x,j)=>`<label><input type="checkbox" data-k="lk${j}" ${LS.ck['lk'+j]?'checked':''}>${esc(L2(x))}</label>`).join('')}</div>`;
+ const last=i===n-1;return `<div class="lhead"><span class="tag">${esc(t('lcount',i+1,n))}</span><div class="pbar"><i style="width:${(i+1)/n*100}%"></i></div></div><div class="ldots">${LES.map((x,j)=>`<button class="dot ${j===i?'on':j<i?'d':''}" data-a="lgo" data-v="${j}" aria-label="${j+1}"></button>`).join('')}</div>
+ <article class="lcard"><h2>${esc(L2(c.h))}</h2><div class="l2"><div class="ltext">${txt}</div><div class="lvis">${side}</div></div></article>
+ <div class="btns lnav"><button data-a="lprev" ${i===0?'disabled':''}>${esc(t('lback'))}</button>${last?`<button class="go" data-a="tab" data-v="demo">${esc(t('ldemo'))}</button><button class="go" data-a="tab" data-v="guided">${esc(t('lguided'))}</button>`:`<button class="go" data-a="lnext">${esc(t('lnext'))}</button>`}</div>`}
+function renderLesson(){LS.i=clamp(LS.i,0,LES.length-1);$('#lesson').innerHTML=lessonHTML();saveLS()}
+function lgoto(i){LS.i=i;renderLesson();$('#lesson').scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'})}
+Object.assign(A,{lnext(){if(LS.i<LES.length-1)lgoto(LS.i+1)},lprev(){if(LS.i>0)lgoto(LS.i-1)},lgo(v){lgoto(+v)},lq(v){LS.q[LS.i]=+v;renderLesson()},lreveal(){LS.r[LS.i]=(LS.r[LS.i]||0)+1;renderLesson()}});
+
+/* ---------- language & events ---------- */
+function applyLang(){const h=document.documentElement;h.lang=LANG;h.dir=LANG==='ar'?'rtl':'ltr';renderLesson()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(!f)return;if(S&&S.mode==='demo'&&!['tab','restart','dnext','close','lang'].includes(b.dataset.a)&&!$('#lab').hidden){info(['demoGuard']);return}f(b.dataset.v,b)});
+const onInput=e=>{const el=e.target,k=el.dataset&&el.dataset.k;if(k&&k.startsWith('lk')){LS.ck[k]=el.checked;saveLS();return}if(!k||!S)return;S.inp[k]=el.value;if(/^dx\d$/.test(k))$('#tables').innerHTML=tablesHTML();if(S.mode==='guided'){$('#modebar').innerHTML=modeBar()}applyGlow()};
+document.addEventListener('input',onInput);document.addEventListener('change',onInput);
+document.addEventListener('keydown',e=>{if($('#learn').hidden||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;const r=LANG==='ar';if(e.key===(r?'ArrowLeft':'ArrowRight'))A.lnext();else if(e.key===(r?'ArrowRight':'ArrowLeft'))A.lprev()});
+let drag=null;
+document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('[data-drag]');if(!g||!S||S.mode==='demo'||S.st!=='graph')return;drag={i:+g.dataset.drag.slice(1),svg:g.ownerSVGElement};e.preventDefault()});
+document.addEventListener('pointermove',e=>{if(!drag)return;const m=drag.svg.getScreenCTM();if(!m)return;const p=drag.svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());
+ const M=clamp(rd((q.x-70)/7,1),0,70),v=clamp(rd((360-q.y)/40,2),0,8),h=S.gl.h,o=h[1-drag.i];if(Math.abs(M-o[0])<5)return;h[drag.i]=[M,v];drawInst()});
+document.addEventListener('pointerup',()=>{drag=null});
+applyLang();newRun('guided');
+}
+</script>
+</body>
+</html>

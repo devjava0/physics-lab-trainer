@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exp 10 Simple Pendulum Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient lab instructor — plain words, practical, encouraging, exact about numbers
+   IDEA: the student's own lab manual, highlighted in yellow, lying open on a black epoxy lab bench
+   PICTURE: the working instruments themselves — vernier caliper, micrometer, ruler, wooden disk — large, with magnified scales
+   COLOUR and TYPE: white paper, bench black #1b1f22, highlighter yellow #ffe14a, brushed steel; Source Sans 3 / IBM Plex Sans Arabic + IBM Plex Mono for readings
+   LAYOUT: bench band with mode tabs; instrument stage + data tables/procedure side column; stacks below 960px; full RTL in Arabic */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15181b,#e8eaec);--mut:light-dark(#596068,#9ba3ab);--line:light-dark(#dde1e5,#2c3136);--card:light-dark(#f3f4f5,#1a1d20);--bench:#1b1f22;--hi:#ffe14a;--ok:light-dark(#137a43,#57c98c);--no:light-dark(#c42d1e,#ff8070)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html[lang=ar] [data-l=en],html:not([lang=ar]) [data-l=ar]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Sans 3","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--bench);color:#eef0f2;padding:clamp(22px,3.5vw,44px) max(5vw,16px) 0}
+.top .in{max-width:1320px;margin:0 auto}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.kick{font-size:14px;color:#aab2b9;margin:0}
+.langb{background:var(--hi);color:#15181b;border:0;font-weight:700;border-radius:999px;padding:8px 18px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h1 mark{background:linear-gradient(transparent 14%,var(--hi) 14%,var(--hi) 90%,transparent 90%);color:#15181b;padding:0 .12em}
+.aim{max-width:68ch;color:#cdd3d8;margin:0 0 12px;font-size:17px}
+.badge{display:inline-block;font-size:13px;border:1px solid #4a5258;border-radius:999px;padding:3px 12px;color:#dde2e6}
+.tabs{display:flex;gap:4px;margin-top:22px;overflow-x:auto}
+.tabs button{background:transparent;color:#cfd5da;border:0;border-radius:12px 12px 0 0;padding:12px 18px;font-weight:700;font-size:16px;min-height:46px;cursor:pointer;flex:none}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+main{padding:clamp(18px,3vw,36px) max(5vw,16px) 64px;max-width:1320px;margin:0 auto}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:28px 0 10px;text-wrap:balance}
+h2.st{margin-top:6px}
+h3{font-size:19px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--mut)}
+button:disabled{opacity:.45;cursor:default}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+input,select{font:16px "IBM Plex Mono",monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+input[inputmode]{direction:ltr;text-align:left}
+input[type=range]{direction:ltr;padding:0}
+select{font-family:"Source Sans 3","IBM Plex Sans Arabic",sans-serif}
+input:disabled{background:var(--card)}
+svg{direction:ltr}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;margin:12px 0}
+.fields label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.fields label.tb input{background:color-mix(in srgb,var(--hi) 35%,var(--bg))}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+@media(max-width:960px){.lab{grid-template-columns:minmax(0,1fr)}}
+.side{display:grid;gap:18px}
+@media(min-width:961px){.side{position:sticky;top:12px}}
+.mb{background:var(--card);border-radius:14px;padding:14px 16px;border-inline-start:6px solid var(--hi)}
+.mb.exam{border-inline-start-color:var(--ink)}
+.tag{font-size:13px;font-weight:700;color:var(--mut);margin:0 0 4px}
+.say{font-size:17px;margin:0}
+.hint{margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--hi) 28%,var(--bg))}
+#fb{margin:12px 0;min-height:10px}
+#fb p{display:flex;gap:10px;align-items:flex-start;margin:0 0 6px;padding:8px 12px;border-radius:10px;background:var(--card)}
+#fb p span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+#fb p.ok span{background:var(--ok)}#fb p.no span{background:var(--no)}#fb p.nt span{background:var(--mut)}
+#fb p.no{outline:1px solid color-mix(in srgb,var(--no) 45%,transparent)}
+figure.inst{margin:0 0 10px;background:var(--card);border-radius:14px;padding:10px}
+figure.inst svg{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+svg.drag{touch-action:none}
+.svgt{fill:var(--ink);font-family:"Source Sans 3","IBM Plex Sans Arabic",sans-serif}
+.hl{filter:drop-shadow(0 0 5px #ffe14a) drop-shadow(0 0 2px #ffe14a)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{text-align:start;padding:12px 14px}
+.opt.good{border:2px solid var(--ok)}.opt.bad{border:2px solid var(--no)}.opt.pick{border:2px solid var(--ink)}
+.choice,.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.pick{display:grid;gap:4px;justify-items:center;text-align:center;font-weight:600;padding:10px}
+.pick .pic svg{width:120px;height:70px}
+.pick.on{border:2px solid var(--ink);background:color-mix(in srgb,var(--hi) 40%,var(--card))}
+.idc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.idc .card{background:var(--card);border-radius:14px;padding:12px;display:grid;gap:8px}
+.idc svg{width:100%;height:90px}
+.errs label{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--card);margin-bottom:6px;min-height:44px;cursor:pointer}
+.errs input{width:22px;height:22px;min-height:0;flex:none}
+.sl{margin:0;padding-inline-start:22px;font-size:14px}
+.sl li{padding:2px 0;color:var(--mut)}
+.sl li.d{color:var(--ok)}
+.sl li.c{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--hi) 45%,transparent);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:start;font-weight:700;margin-bottom:6px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:start}
+th{background:var(--card);font-size:14px}
+td.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap;direction:ltr}
+td.act{background:var(--hi);color:#15181b}
+tr.off td{opacity:.35}
+tr.mean td{font-weight:700}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.q{font-weight:700;font-size:17px}
+.rec{font-weight:600}
+#rep{position:fixed;inset:0;background:rgba(10,12,14,.62);display:grid;place-items:center;padding:16px;z-index:9}
+#rep[hidden]{display:none}
+.rc{background:var(--bg);border-radius:18px;max-width:820px;width:100%;max-height:92vh;overflow:auto;padding:clamp(18px,3vw,32px)}
+.score{font:800 clamp(52px,9vw,84px)/1 "Source Sans 3",sans-serif;direction:ltr;text-align:start}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.bar .t{height:10px;background:var(--card);border-radius:5px;overflow:hidden;margin-top:3px}
+.bar .t i{display:block;height:100%;background:var(--ink)}
+.bar b{text-align:end;font-family:"IBM Plex Mono",monospace;font-size:14px;direction:ltr}
+.verdict{padding:12px 14px;border-radius:12px;font-weight:700;margin:14px 0}
+.good-l li{color:var(--ok)}.bad-l li{color:var(--no)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lgrid .card{background:var(--card);border-radius:14px;padding:12px}
+.lgrid svg{width:100%;height:100px}
+.lgrid h4{margin:6px 0 2px;font-size:17px}
+.f{font-family:"IBM Plex Mono",monospace;font-size:15px;direction:ltr;unicode-bidi:isolate}
+.note{border-inline-start:6px solid var(--hi);background:var(--card);padding:12px 14px;border-radius:10px;margin:12px 0}
+.walk{padding-inline-start:22px}.walk li{margin-bottom:8px}
+.scroll{overflow-x:auto}
+.defs{display:grid;gap:6px;margin:0 0 12px}.def{margin:0;padding:8px 12px;border-radius:10px;background:var(--card);font-size:15px}
+.erow{background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px;border:2px solid transparent}.erow p{margin:0 0 8px}.erow.okr{border-color:var(--ok)}.erow.nor{border-color:var(--no)}
+.seg3{display:flex;flex-wrap:wrap;gap:6px}.seg3 button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tri .mi{font-size:16px;text-align:start}.tri ul{margin:6px 0 0;padding-inline-start:18px;font-weight:400;font-size:15px}
+
+#lesson{max-width:1120px}
+.lhead{display:flex;align-items:center;gap:12px;margin-bottom:8px}.lhead .tag{margin:0;white-space:nowrap}
+.pbar{flex:1;height:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--hi);transition:width .3s}
+#lesson .pbar{background:var(--card)}
+.ldots{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.dot{width:22px;height:22px;min-height:0;padding:0;border-radius:50%;background:var(--line);border:0}.dot.d{background:var(--ok)}.dot.on{background:var(--hi);outline:2px solid var(--ink)}
+.lcard{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,32px);border-inline-start:8px solid var(--hi)}
+.lcard h2{margin-top:0}
+.l2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:start}
+@media(max-width:820px){.l2{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:19px;line-height:1.85}.big li{margin-bottom:8px}
+.key{font:600 19px/1.5 "IBM Plex Mono",monospace;background:color-mix(in srgb,var(--hi) 45%,var(--bg));color:var(--ink);display:table;padding:6px 14px;border-radius:10px;margin:6px 0;unicode-bidi:plaintext}
+.warn{background:color-mix(in srgb,var(--no) 14%,var(--bg));padding:10px 14px;border-radius:10px;font-weight:600}
+.lvis svg{width:100%;height:auto;display:block}
+.lvis figure.inst,.lvis .mi{background:var(--bg)}
+.mission{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.mi{border-radius:14px;padding:12px;text-align:center;font-size:20px;font-weight:700}.mi svg{height:80px}
+.cl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.okc{color:var(--ok);font-weight:700;text-align:center}.noc{color:var(--no);font-weight:700;text-align:center}
+.rv{font:17px/1.9 "IBM Plex Mono",monospace;padding-inline-start:24px}.rv li{unicode-bidi:plaintext;margin-bottom:4px}
+.quiz,.prac{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.okb{border:2px solid var(--ok)!important}.nob{border:2px solid var(--no)!important}
+.okt{color:var(--ok);font-weight:700}.not{color:var(--no);font-weight:700}
+.ref{margin-top:40px;border-top:1px solid var(--line);padding-top:8px}
+.ref summary{font-weight:700;font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.lnav{margin-top:16px}.lnav button{min-width:130px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:14px;padding:4px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.chip.d{color:var(--ok);border-color:var(--ok)}.chip.c{background:var(--hi);color:#15181b;border-color:var(--hi);font-weight:700}
+.mb .say{font-size:19px;font-weight:600}
+.whyb{background:transparent;border:1px dashed var(--mut);min-height:36px;padding:4px 12px;font-size:14px}
+.why{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--bg)}
+.glow{outline:3px solid var(--hi)!important;outline-offset:3px;box-shadow:0 0 0 8px color-mix(in srgb,var(--hi) 35%,transparent)!important;border-radius:10px}
+@media(prefers-reduced-motion:no-preference){.glow{animation:glw 1.3s ease-in-out infinite}@keyframes glw{50%{box-shadow:0 0 0 2px color-mix(in srgb,var(--hi) 20%,transparent)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa2a9"/><stop offset=".5" stop-color="#eef1f3"/><stop offset="1" stop-color="#9aa2a9"/></linearGradient>
+<linearGradient id="rl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6e7b8"/><stop offset="1" stop-color="#e9d38f"/></linearGradient>
+<radialGradient id="bob" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#9aa2a9"/><stop offset="1" stop-color="#4a5258"/></radialGradient>
+</defs></svg>
+
+<header class="top"><div class="in">
+<div class="toprow"><p class="kick">Experimental Lab Physics 281 · <span data-l="en">Practical exam trainer</span><span data-l="ar">مدرّب الامتحان العملي</span></p>
+<button class="langb" data-a="lang" lang="ar"><span data-l="en">العربية</span><span data-l="ar">English</span></button></div>
+<h1 dir="ltr" style="text-align:start">Experiment # 10 · <mark>Simple Pendulum</mark></h1>
+<p class="aim"><b><span data-l="en">Purpose:</span><span data-l="ar">الهدف (Purpose):</span></b> <span dir="ltr">to determine the acceleration due to gravity using the theory, results, and analysis of this experiment.</span></p>
+<span class="badge"><span data-l="en">All readings here are simulated — they are not real laboratory readings</span><span data-l="ar">جميع القراءات هنا محاكاة — وليست قراءات مختبر حقيقية</span></span>
+<nav class="tabs" role="tablist">
+<button role="tab" data-a="tab" data-v="learn" aria-selected="true"><span data-l="en">1 · Start here</span><span data-l="ar">1 · ابدأ هنا (الشرح)</span></button>
+<button role="tab" data-a="tab" data-v="demo" aria-selected="false"><span data-l="en">2 · Demonstration</span><span data-l="ar">2 · عرض توضيحي</span></button>
+<button role="tab" data-a="tab" data-v="guided" aria-selected="false"><span data-l="en">3 · Guided practice</span><span data-l="ar">3 · تدريب موجّه</span></button>
+<button role="tab" data-a="tab" data-v="exam" aria-selected="false"><span data-l="en">4 · Practical exam</span><span data-l="ar">4 · الامتحان العملي</span></button>
+</nav></div></header>
+
+<main>
+<section id="learn"><div id="lesson"></div>
+<details class="ref"><summary><span data-l="en">Full reference — formulas and the manual's answer sheet</span><span data-l="ar">المرجع الكامل — القوانين وورقة الإجابة في الدليل</span></summary>
+<div class="scroll"><table>
+<thead><tr><th><span data-l="en">Quantity</span><span data-l="ar">الكمية</span></th><th><span data-l="en">Formula</span><span data-l="ar">القانون</span></th><th><span data-l="en">Unit</span><span data-l="ar">الوحدة</span></th></tr></thead>
+<tbody>
+<tr><td><span data-l="en">Period (eq. 10.1)</span><span data-l="ar">الزمن الدوري (معادلة 10.1)</span></td><td class="f">T = t / n ,  n = 10</td><td>s</td></tr>
+<tr><td><span data-l="en">Simple pendulum (eq. 10.2)</span><span data-l="ar">البندول البسيط (معادلة 10.2)</span></td><td class="f">T = 2π √(L / g)</td><td>s</td></tr>
+<tr><td><span data-l="en">Gravity (eq. 10.3)</span><span data-l="ar">الجاذبية (معادلة 10.3)</span></td><td class="f">g = 4π² L / T²</td><td>cm/s²</td></tr>
+<tr><td><span data-l="en">From the graph of T² against L</span><span data-l="ar">من رسم T² مقابل L</span></td><td class="f">slope = T² / L = 4π² / g  →  g = 4π² / slope</td><td>cm/s²</td></tr>
+<tr><td><span data-l="en">Percentage error (Q8)</span><span data-l="ar">نسبة الخطأ (سؤال 8)</span></td><td class="f">|g − 980| / 980 × 100%</td><td>%</td></tr>
+</tbody></table></div>
+<div class="note"><span data-l="en">The manual uses π = 3.14, so 4π² = 39.44. L is measured from the point of suspension to the CENTER of the sphere.</span><span data-l="ar">الدليل يستخدم π = 3.14، يعني 4π² = 39.44. و L تنقاس من نقطة التعليق إلى مركز الكرة.</span></div>
+<h3><span data-l="en">Answer sheet questions (manual p. 39)</span><span data-l="ar">أسئلة ورقة الإجابة (الدليل ص 39)</span></h3>
+<ol class="walk" dir="ltr" style="text-align:start"><li>The aim.</li><li>Fill the table (L = 10 … 70 cm; t, T, T²).</li><li>Plot T² versus L and find the slope.</li><li>What is the relation between T² and L?</li><li>Evaluate g from the graph.</li><li>Why must θ be smaller than 15°?</li><li>What are the sources of errors?</li><li>Percentage error in g (accepted g = 980 cm/s²).</li></ol>
+</details>
+</section>
+
+<section id="lab" hidden>
+<div class="lab">
+<div>
+<div id="modebar"></div>
+<div id="fb" aria-live="polite"></div>
+<div id="stage" class="panel"></div>
+</div>
+<aside class="side">
+<div id="tables" class="panel"></div>
+<div id="steps" class="panel"></div>
+</aside>
+</div>
+</section>
+</main>
+<div id="rep" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rd=(x,n)=>Math.round(x*10**n)/10**n;
+const num=v=>{v=String(v??'').trim().replace(',','.').replace('−','-').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));return v===''?NaN:Number(v)};
+const near=(a,b,t)=>Number.isFinite(a)&&Math.abs(a-b)<=t+1e-9;
+const rel=(a,b,r,abs=0)=>Number.isFinite(a)&&Math.abs(a-b)<=Math.max(Math.abs(b)*r,abs)+1e-9;
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F=s=>'⁦'+s+'⁩';
+let LANG='en';
+try{const l=localStorage.getItem('labLang')||localStorage.getItem('exp1lang');if(l==='ar')LANG='ar'}catch(e){}
+
+const TX={
+act:['Action recorded.','تم تسجيل الإجراء.'],cont:['Continue ▶','متابعة ◀'],choose:['— choose —','— اختر —'],check:['Check','تحقّق'],
+demoGuard:['This is the demonstration — press “Next step” to watch. Use Guided practice to do it yourself.','هذا عرض توضيحي — اضغط «الخطوة التالية» للمشاهدة. استخدم التدريب الموجّه لتنفّذها بنفسك.'],
+demoIntro:['Press “Start demonstration”. Each press does one real step and explains it.','اضغط «ابدأ العرض». كل ضغطة تنفّذ خطوة حقيقية وتشرحها.'],
+t_aim:['Purpose','الهدف (Purpose)'],t_ident:['Identify the apparatus','تعرّف على الأدوات'],t_select:['Select the apparatus','اختر الأدوات'],t_trial:['Trial {0} · L = {1} cm','المحاولة {0} · L = {1} cm'],t_graph:['Graph T² against L','ارسم T² مقابل L'],t_g:['Relation, g and % error','العلاقة و g ونسبة الخطأ'],t_errors:['Sources of error (question 7)','مصادر الخطأ (سؤال 7)'],t_submit:['Submit','التسليم'],
+aimQ:['What is the purpose of this experiment?','ما هو هدف هذه التجربة؟'],aimOk:['Correct: determine the acceleration due to gravity g.','صحيح: إيجاد عجلة الجاذبية g.'],aimBad:['Not this one. Think: a small sphere swinging on a string — what do we calculate from T and L?','ليس هذا. فكّر: كرة صغيرة تتأرجح على خيط — وش نحسب من T و L؟'],
+identQ:['Name each piece of apparatus and choose what it does.','اختر اسم كل أداة ووظيفتها.'],pic:['Picture {0}','الصورة {0}'],name:['Name','الاسم'],fnL:['What it does','وظيفتها'],
+idOk:['Picture {0}: {1} ✓','الصورة {0}: {1} ✓'],idBad:['Picture {0}: wrong name. {1}','الصورة {0}: الاسم غلط. {1}'],fOk:['Picture {0}: function ✓','الصورة {0}: الوظيفة ✓'],fBad:['Picture {0}: wrong function.','الصورة {0}: الوظيفة غلط.'],
+hn_pend:['It is the small metal sphere on a light string.','هو الكرة المعدنية الصغيرة على خيط خفيف.'],hn_stand:['It is the tall rod with a heavy base and an arm.','هو العمود الطويل اللي له قاعدة ثقيلة وذراع.'],hn_ruler:['It is the long strip with cm marks.','هي الشريحة الطويلة اللي عليها علامات cm.'],hn_watch:['It is the round timer with buttons.','هي المؤقّت الدائري اللي فيه أزرار.'],
+fn_pend:['Swings back and forth (the oscillating body)','يتأرجح رايح جاي (الجسم المهتز)'],fn_stand:['Holds the string at the point of suspension','يشيل الخيط عند نقطة التعليق'],fn_ruler:['Measures the length L','تقيس الطول L'],fn_watch:['Measures the time t of 10 oscillations','تقيس الزمن t لـ 10 اهتزازات'],
+selQ:['Click every item this experiment needs, then put them on the bench.','اضغط على كل أداة تحتاجها التجربة، ثم ضعها على الطاولة.'],avail:['Available apparatus. ','الأدوات المتوفرة. '],bench:['Put on bench','ضعها على الطاولة'],
+benchOk:['All 4 items are correct (manual 10.3).','الأدوات الأربع صحيحة (الدليل 10.3).'],benchMiss:['You are missing {0} item(s).','ينقصك {0} من الأدوات.'],benchExtra:['Not used in this experiment: {0}.','غير مستخدمة في هذه التجربة: {0}.'],
+sceneCap:['Side view. L = from the point of suspension to the CENTER of the sphere.','منظر جانبي. L = من نقطة التعليق إلى مركز الكرة.'],zoomCap:['Zoom on the ruler at the sphere (0 is at the point of suspension). The dashed line is the sphere’s center.','تكبير للمسطرة عند الكرة (الصفر عند نقطة التعليق). الخط المتقطّع هو مركز الكرة.'],
+lenL:['String length:','طول الخيط:'],angL:['Starting angle θ:','زاوية البداية θ:'],relB:['Release + start stopwatch','أطلق الكرة + شغّل ساعة الإيقاف'],stopB:['Stop stopwatch','أوقف ساعة الإيقاف'],resetB:['Reset','إعادة'],spdL:['Speed','السرعة'],
+oscN:['Oscillations completed: {0}','الاهتزازات المكتملة: {0}'],swWatch:['Stopwatch','ساعة الإيقاف'],
+tL:['t — time of 10 oscillations (s)','t — زمن 10 اهتزازات (s)'],TL:['T = t ÷ 10 (s)','T = t ÷ 10 (s)'],T2L:['T² (s²)','T² (s²)'],recB:['Record','سجّل'],fill3:['Fill in t, T and T² first.','املأ t و T و T² أول.'],notTimed:['Time 10 oscillations first (release, then stop the stopwatch).','وقّت 10 اهتزازات أول (أطلق، بعدين أوقف الساعة).'],busyT:['The stopwatch is running — stop it first.','ساعة الإيقاف شغّالة — أوقفها أول.'],
+L_ok:['L = {0} cm to the center of the sphere ✓','L = {0} cm لمركز الكرة ✓'],L_bot:['You set L to the BOTTOM of the sphere. L goes to the CENTER.','ضبطت L لأسفل الكرة. L لازم تكون لمركز الكرة.'],L_top:['You set L to the TOP of the sphere. L goes to the CENTER.','ضبطت L لأعلى الكرة. L لازم تكون لمركز الكرة.'],L_bad:['The length to the center must be {0} cm — now it is {1} cm.','الطول لمركز الكرة لازم يكون {0} cm — الحين {1} cm.'],
+a_ok:['Small angle (θ ≤ 15°) ✓','زاوية صغيرة (θ ≤ 15°) ✓'],a_bad:['The angle was {0}° — it must be smaller than 15°.','الزاوية كانت {0}° — لازم تكون أصغر من 15°.'],
+n_ok:['Timed exactly 10 oscillations ✓','وقّت 10 اهتزازات بالضبط ✓'],n_bad:['You stopped after {0} oscillations, not 10.','أوقفت بعد {0} اهتزازات، مو 10.'],
+t_ok:['t = {0} s ✓','t = {0} s ✓'],t_bad:['Copy the stopwatch display exactly.','انقل قراءة ساعة الإيقاف بالضبط.'],
+T_ok:['T = t ÷ 10 ✓','T = t ÷ 10 ✓'],T_t:['That is t. T = t ÷ n = t ÷ 10 (eq. 10.1).','هذا t. و T = t ÷ n = t ÷ 10 (معادلة 10.1).'],T_bad:['T = t ÷ 10.','T = t ÷ 10.'],
+T2_ok:['T² ✓','T² ✓'],T2_2:['That is 2 × T. T² = T × T.','هذا 2 × T. و T² = T × T.'],T2_bad:['T² = T × T.','T² = T × T.'],
+grCap:['Graph of T² (s²) against L (cm). Drag the two round handles to lay your best straight line.','رسم T² (s²) مقابل L (cm). اسحب الدائرتين عشان تحط أفضل خط مستقيم.'],slopeL:['Slope = (T²₂ − T²₁) ÷ (L₂ − L₁) in s²/cm','الميل = (T²₂ − T²₁) ÷ (L₂ − L₁) بوحدة s²/cm'],lineB:['Check line + slope','افحص الخط + الميل'],fillS:['Type the slope first.','اكتب الميل أول.'],
+line_ok:['Your line follows the points ✓','خطّك يمشي مع النقاط ✓'],line_bad:['Your line does not follow the points. Move the handles so it passes through the middle of the points.','خطّك ما يمشي مع النقاط. حرّك الدوائر لين يمر من وسط النقاط.'],slope_ok:['Slope from two points on your line ✓','الميل من نقطتين على خطّك ✓'],slope_bad:['Slope = change in T² ÷ change in L, using the two handle points on YOUR line.','الميل = التغيّر في T² ÷ التغيّر في L، باستخدام نقطتي الدوائر على خطّك.'],slope_inv:['You divided the wrong way: slope = change in T² ÷ change in L (y ÷ x).','قسمت بالعكس: الميل = التغيّر في T² ÷ التغيّر في L (y ÷ x).'],
+relQ:['Question 4: what is the relation between T² and L?','سؤال 4: وش العلاقة بين T² و L؟'],rel_lin:['Linear — T² is directly proportional to L','خطية — T² تتناسب طردياً مع L'],rel_inv:['Inverse — T² gets smaller when L gets bigger','عكسية — T² تصغر لما L تكبر'],rel_none:['No relation','ما فيه علاقة'],
+gL:['g = 4π² ÷ slope','g = 4π² ÷ الميل'],gU:['Unit of g','وحدة g'],peL:['Percentage error (%)','نسبة الخطأ (%)'],
+angQ:['Question 6: why must θ be smaller than 15°?','سؤال 6: ليش لازم θ تكون أصغر من 15°؟'],aq_ok:['So the motion is simple harmonic (sin θ ≈ θ) and T = 2π√(L/g) is valid','عشان تكون الحركة توافقية بسيطة (sin θ ≈ θ) ويصح القانون T = 2π√(L/g)'],aq_str:['So the string does not break','عشان الخيط ما ينقطع'],aq_fast:['So the stopwatch can follow the sphere','عشان ساعة الإيقاف تلحق الكرة'],aq_big:['To make the period bigger','عشان يكبر الزمن الدوري'],
+gB:['Check','تحقّق'],fillG:['Answer all four: relation, g, unit, % error and question 6.','جاوب الكل: العلاقة، g، الوحدة، نسبة الخطأ وسؤال 6.'],
+rel_ok:['Linear (direct proportion) ✓ — the points lie on a straight line.','خطية (تناسب طردي) ✓ — النقاط على خط مستقيم.'],rel_bad:['Look at the graph: a straight line → linear, T² ∝ L.','شوف الرسم: خط مستقيم ← خطية، T² تتناسب مع L.'],
+g_ok:['g = 4π² ÷ slope ✓','g = 4π² ÷ الميل ✓'],g_inv:['That is slope ÷ 4π² (or 4π² × slope). g = 4π² ÷ slope.','هذا الميل ÷ 4π² (أو 4π² × الميل). و g = 4π² ÷ الميل.'],g_bad:['g = 4π² ÷ slope = 39.44 ÷ slope (π = 3.14).','g = 4π² ÷ الميل = 39.44 ÷ الميل (π = 3.14).'],g_m:['Your g is in m/s² — but L was in cm, so g comes out in cm/s².','قيمتك بوحدة m/s² — بس L كانت بـ cm، فـ g تطلع بـ cm/s².'],
+gu_ok:['Unit cm/s² ✓','الوحدة cm/s² ✓'],gu_bad:['L in cm and T² in s² → g in cm/s².','L بـ cm و T² بـ s² ← g بـ cm/s².'],
+pe_ok:['Percentage error ✓','نسبة الخطأ ✓'],pe_bad:['% error = |g − 980| ÷ 980 × 100.','نسبة الخطأ = |g − 980| ÷ 980 × 100.'],gq_ok:['Your g is close to 980 cm/s² ✓','قيمة g قريبة من 980 cm/s² ✓'],gq_bad:['Your g is more than 3% from 980 cm/s² — check L (to the center), the angle and the counting.','قيمة g بعيدة أكثر من 3% عن 980 cm/s² — راجع L (للمركز) والزاوية والعدّ.'],
+aqok:['Small angle → simple harmonic motion ✓','زاوية صغيرة ← حركة توافقية بسيطة ✓'],aqbad:['Q6: only for small angles is sin θ ≈ θ, so the motion is simple harmonic and T = 2π√(L/g) holds.','سؤال 6: بس للزوايا الصغيرة sin θ ≈ θ، فتكون الحركة توافقية بسيطة ويصح T = 2π√(L/g).'],
+errQ:['Put each source of error in the right group.','حط كل مصدر خطأ في مجموعته الصحيحة.'],def_P:['Personal error — comes from the person: careless reading, recording or calculating.','Personal error (شخصي) — سببه الشخص نفسه: قراءة أو تسجيل أو حساب بإهمال.'],def_S:['Systematic error — comes from the instrument or the method: it pushes every result the same way.','Systematic error (منتظم) — سببه الأداة أو الطريقة: يزيح كل النتائج بنفس الاتجاه.'],def_R:['Random error — unpredictable: sometimes too big, sometimes too small. Repeating and averaging reduces it.','Random error (عشوائي) — ما تقدر تتوقعه: مرة أكبر ومرة أصغر. التكرار وأخذ المتوسط يقلّله.'],
+errWrong:['Not this group. Ask: is it the person? the instrument/method (always the same way)? or unpredictable?','مو هذي المجموعة. اسأل نفسك: سببه الشخص؟ ولا الأداة/الطريقة (دائماً بنفس الاتجاه)؟ ولا شي ما تتوقعه؟'],errAll:['Choose a group for every item first.','اختر مجموعة لكل عنصر أول.'],
+er_ok3:['All sources of error classified correctly ✓','صنّفت كل مصادر الخطأ صح ✓'],er_some:['{0} item(s) are in the wrong group — fix the red ones.','{0} في المجموعة الغلط — صحّح اللي بالأحمر.'],er_rep:['{0} of {1} sources of error were put in the wrong group (Personal / Systematic / Random).','{0} من {1} مصادر خطأ انحطّت في المجموعة الغلط (Personal / Systematic / Random).'],
+submitB:['Submit','تسليم'],s_demo:['The demonstration is complete. Open Guided practice to do it yourself.','انتهى العرض التوضيحي. افتح «التدريب الموجّه» لتنفّذها بنفسك.'],s_done:['You have finished every part. Submit to get your score out of 100 and a full report.','أنهيت جميع الأجزاء. سلّم لتحصل على درجتك من 100 وتقرير كامل.'],subExp:['Submit experiment','سلّم التجربة'],
+simNote:['Simulated readings — they change every time you restart.','قراءات محاكاة — تتغيّر في كل مرة تعيد فيها التجربة.'],sumT:['Results table (manual p. 39)','جدول النتائج (الدليل ص 39)'],
+examProg:['Exam progress','تقدّم الامتحان'],proc:['Procedure','خطوات العمل'],progress:['Progress {0}/{1} · mistakes so far: {2}','التقدّم {0}/{1} · الأخطاء حتى الآن: {2}'],restartB:['Restart experiment','أعد التجربة من البداية'],
+demoStep:['Demonstration · step {0} of {1}','العرض التوضيحي · الخطوة {0} من {1}'],startDemo:['Start demonstration ▶','ابدأ العرض ◀'],finished:['Finished','انتهى'],nextStep:['Next step ▶','الخطوة التالية ◀'],restartDemo:['Restart demo','أعد العرض'],
+examTag:['Practical exam','الامتحان العملي'],examTxt:['Work on your own: no hints and no right/wrong marks until you submit. Every action is recorded.','اعمل بمفردك: لا تلميحات ولا علامات صح/خطأ حتى تسلّم. كل إجراء يُسجَّل.'],
+stepOf:['Step {0} of {1}','الخطوة {0} من {1}'],nowDo:['Do this now','سوِّ هذا الحين'],glowNote:['The yellow glow shows what to touch next.','اللي يلمع بالأصفر هو اللي تلمسه الحين.'],whyQ:['Why?','ليش؟'],hintL:['Hint:','تلميح:'],showHint:['Show a hint','أظهر تلميحاً'],
+ss_L:['L = {0} cm','L = {0} cm'],ss_a:['θ < 15°','θ < 15°'],ss_go:['Release + start','أطلق + شغّل'],ss_10:['Stop at 10','أوقف عند 10'],ss_rec:['t, T, T² → Record','t و T و T² ← سجّل'],
+i_aim:['Choose the correct purpose of this experiment.','اختر الهدف الصحيح لهذه التجربة.'],i_ident:['Choose the name and the job of each picture, then press Check.','اختر اسم ووظيفة كل صورة، ثم اضغط «تحقّق».'],i_sel:['Click the 4 items this experiment needs, then press “Put on bench”.','اضغط على الأدوات الأربع اللي تحتاجها التجربة، ثم «ضعها على الطاولة».'],
+i_len:['Use the length buttons until the CENTER of the sphere (dashed line in the zoom) is at {0} cm.','استخدم أزرار الطول لين يصير مركز الكرة (الخط المتقطّع في التكبير) عند {0} cm.'],i_ang:['Make the starting angle smaller than 15°.','صغّر زاوية البداية لأقل من 15°.'],i_go:['Press “Release + start stopwatch”.','اضغط «أطلق الكرة + شغّل ساعة الإيقاف».'],i_count:['Count the oscillations. Press “Stop stopwatch” exactly when it reaches 10.','عدّ الاهتزازات. اضغط «أوقف ساعة الإيقاف» بالضبط لما توصل 10.'],i_rec:['Copy t from the stopwatch, T = t ÷ 10, T² = T × T. Press Record.','انقل t من ساعة الإيقاف، و T = t ÷ 10، و T² = T × T. واضغط «سجّل».'],i_redo:['You did not stop at 10. Press Reset and time again.','ما أوقفت عند 10. اضغط «إعادة» ووقّت مرة ثانية.'],
+i_graph:['Drag the two handles so your line goes through the middle of the points. Slope = change in T² ÷ change in L.','اسحب الدائرتين لين يمر خطّك من وسط النقاط. الميل = التغيّر في T² ÷ التغيّر في L.'],i_g:['Choose the relation, g = 39.44 ÷ slope (cm/s²), % error, and answer question 6.','اختر العلاقة، و g = 39.44 ÷ الميل (cm/s²)، ونسبة الخطأ، وجاوب سؤال 6.'],i_err:['Put each source of error in its group: Personal, Systematic or Random. Then press Check.','حط كل مصدر خطأ في مجموعته: Personal أو Systematic أو Random. بعدين اضغط «تحقّق».'],i_sub:['Submit to get your score and report.','سلّم التجربة لتحصل على درجتك وتقريرك.'],
+w_len:['L is the length of the pendulum: from where it hangs to the center of mass of the sphere.','L هو طول البندول: من مكان التعليق إلى مركز كتلة الكرة.'],w_ang:['Only for small angles sin θ ≈ θ, so the motion is simple harmonic and T = 2π√(L/g) works.','بس للزوايا الصغيرة sin θ ≈ θ، فتكون الحركة توافقية بسيطة ويصح T = 2π√(L/g).'],w_10:['Timing 10 oscillations makes the reaction-time error 10 times smaller in T.','توقيت 10 اهتزازات يصغّر خطأ زمن ردّ الفعل في T عشر مرات.'],w_graph:['T² = (4π² ÷ g) L is a straight line through the origin; slope = 4π² ÷ g.','T² = (4π² ÷ g) L خط مستقيم من الأصل؛ والميل = 4π² ÷ g.'],
+h_aim:['From T and L we calculate gravity.','من T و L نحسب الجاذبية.'],h_ident:['Pendulum = sphere on a string. Stand = rod with base. Ruler = cm strip. Stopwatch = timer.','البندول = كرة على خيط. الحامل = عمود بقاعدة. المسطرة = شريحة cm. ساعة الإيقاف = مؤقّت.'],h_sel:['Check 10.3 Equipments: simple pendulum, metric ruler, support stand, stop watch.','راجع 10.3 Equipments: البندول البسيط، المسطرة، الحامل، ساعة الإيقاف.'],
+h_trial:['The sphere radius is 1.0 cm: center = bottom − 1.0 cm. One oscillation = there and back to the same point.','نصف قطر الكرة 1.0 cm: المركز = الأسفل − 1.0 cm. الاهتزازة الوحدة = رايح وراجع لنفس النقطة.'],h_graph:['Read the two handle coordinates (shown next to them). slope = (y2 − y1) ÷ (x2 − x1).','اقرأ إحداثيات الدائرتين (مكتوبة جنبهم). الميل = (y2 − y1) ÷ (x2 − x1).'],h_g:['Example: slope = 0.0403 s²/cm → g = 39.44 ÷ 0.0403 = 978.7 cm/s²; error = |978.7 − 980| ÷ 980 × 100 = 0.13%.','مثال: الميل = 0.0403 s²/cm ← g = 39.44 ÷ 0.0403 = 978.7 cm/s²؛ والخطأ = |978.7 − 980| ÷ 980 × 100 = 0.13%.'],h_err:['From the person → Personal. From the instrument/method, always the same way → Systematic. Unpredictable → Random.','من الشخص ← Personal. من الأداة/الطريقة ودائماً بنفس الاتجاه ← Systematic. ما تتوقعه ← Random.'],
+r_exam:['Practical exam','الامتحان العملي'],r_guided:['Guided practice','التدريب الموجّه'],r_sim:['simulated readings','قراءات محاكاة'],ready:['Ready — you can perform this experiment independently in the real lab.','جاهز — يمكنك إجراء هذه التجربة بمفردك في المختبر الحقيقي.'],almost:['Almost ready — repeat the steps listed below, then try the exam mode again.','جاهز تقريباً — كرّر الخطوات المذكورة أدناه، ثم جرّب الامتحان مرة أخرى.'],notready:['Not ready yet — go through Guided practice again, then retake the exam.','لست جاهزاً بعد — أعد التدريب الموجّه، ثم أعد الامتحان.'],
+r_good:['What you did correctly','ما فعلته بشكل صحيح'],r_none:['Nothing correct on the first try yet.','لا شيء صحيح من المحاولة الأولى بعد.'],r_bad:['What you did incorrectly','ما فعلته بشكل خاطئ'],r_nobad:['No mistakes — excellent.','لا أخطاء — ممتاز.'],r_rep:['Practical steps to repeat','الخطوات العملية التي يجب تكرارها'],r_norep:['None — you are confident on every part.','لا شيء — أنت متمكّن من كل الأجزاء.'],retry:['Corrected after a retry — ','صُحّح بعد إعادة المحاولة — '],r_take:['Take the practical exam','ادخل الامتحان العملي'],r_close:['Close','إغلاق'],
+c_name:['Experiment name & purpose','اسم التجربة والهدف'],c_ident:['Apparatus identification','التعرّف على الأدوات'],c_select:['Equipment selection','اختيار الأدوات'],c_setup:['Experimental setup','تجهيز التجربة'],c_proc:['Correct procedure','الإجراء الصحيح'],c_read:['Instrument readings','قراءة الأدوات'],c_rec:['Data recording','تسجيل البيانات'],c_calc:['Formulas & calculations','القوانين والحسابات'],c_final:['Final results & units','النتائج النهائية والوحدات'],
+R_name:['Learn the purpose: determine g with a simple pendulum.','تعلّم الهدف: إيجاد g بالبندول البسيط.'],R_ident:['Revise what each piece of apparatus looks like and does.','راجع شكل ووظيفة كل أداة.'],R_select:['Practise picking the 4 items from 10.3 Equipments.','تدرّب على اختيار الأدوات الأربع من 10.3 Equipments.'],R_setup:['Repeat setting L from the suspension point to the CENTER of the sphere.','كرّر ضبط L من نقطة التعليق إلى مركز الكرة.'],R_proc:['Repeat: small angle (< 15°) and exactly 10 oscillations.','كرّر: زاوية صغيرة (< 15°) و 10 اهتزازات بالضبط.'],R_read:['Practise reading the stopwatch.','تدرّب على قراءة ساعة الإيقاف.'],R_rec:['Practise T = t ÷ 10 and T² = T × T.','تدرّب على T = t ÷ 10 و T² = T × T.'],R_calc:['Practise the best-fit line, slope = change in T² ÷ change in L, and g = 4π² ÷ slope.','تدرّب على خط أفضل ملاءمة، والميل = التغيّر في T² ÷ التغيّر في L، و g = 4π² ÷ الميل.'],R_final:['Revise g in cm/s², % error, the small-angle reason and the three error types.','راجع g بـ cm/s²، ونسبة الخطأ، وسبب الزاوية الصغيرة، وأنواع الأخطاء الثلاثة.'],
+lcount:['Card {0} of {1}','بطاقة {0} من {1}'],lback:['◀ Back','السابق ▶'],lnext:['Next ▶','التالي ◀'],ldemo:['Watch the demonstration','شاهد العرض التوضيحي'],lguided:['Start guided practice','ابدأ التدريب الموجّه'],reveal:['Show next line','أظهر السطر اللي بعده'],qcheck:['Quick check','سؤال سريع'],tryagain:['Not this one — try again.','مو هذي — جرّب مرة ثانية.']
+};
+function t(k,...a){const e=TX[k];let s=e?(LANG==='ar'?e[1]:e[0]):k;s=s.replace(/\{(\d)\}/g,(m,i)=>a[i]);if(LANG==='ar')s=s.replace(/(−?-?\d+(?:\.\d+)?\s?°)/g,'⁦$1⁩');return s}
+const L2=a=>LANG==='ar'?a[1]:a[0];
+const M_=m=>Array.isArray(m)?t(...m):m;
+
+const PIC={
+pend:`<svg viewBox="0 0 120 90"><rect x="30" y="4" width="60" height="5" fill="#8d959c"/><line x1="60" y1="9" x2="74" y2="68" stroke="#555" stroke-width="1.5"/><circle cx="76" cy="74" r="9" fill="url(#bob)"/></svg>`,
+stand:`<svg viewBox="0 0 120 90"><rect x="20" y="78" width="70" height="9" rx="2" fill="#3b4248"/><rect x="34" y="6" width="6" height="74" fill="url(#st)" stroke="#59636b"/><rect x="34" y="8" width="66" height="5" fill="#8d959c"/></svg>`,
+ruler:`<svg viewBox="0 0 120 90"><rect x="46" y="4" width="28" height="82" fill="url(#rl)" stroke="#8a7330"/>${Array.from({length:17},(_,i)=>`<line x1="46" y1="${6+i*5}" x2="${i%2?54:60}" y2="${6+i*5}" stroke="#333"/>`).join('')}</svg>`,
+watch:`<svg viewBox="0 0 120 90"><rect x="55" y="4" width="10" height="8" rx="2" fill="#59636b"/><circle cx="60" cy="48" r="30" fill="#fff" stroke="#3b4248" stroke-width="5"/><rect x="40" y="40" width="40" height="15" rx="2" fill="#1d2b1d"/><text x="60" y="51" font-size="10" fill="#7cff8a" text-anchor="middle">0.00</text></svg>`,
+spring:`<svg viewBox="0 0 120 90"><path d="M60 6 l12 5 l-24 8 l24 8 l-24 8 l24 8 l-24 8 l24 8 l-12 5 v14" fill="none" stroke="#59636b" stroke-width="2.5"/></svg>`,
+balance:`<svg viewBox="0 0 120 90"><rect x="20" y="50" width="80" height="24" rx="4" fill="#dfe3e6" stroke="#59636b"/><rect x="32" y="56" width="34" height="11" fill="#1d2b1d"/><rect x="30" y="44" width="60" height="6" rx="2" fill="#9aa2a9"/></svg>`,
+pulley:`<svg viewBox="0 0 120 90"><rect x="22" y="50" width="44" height="10" rx="2" fill="#59636b"/><rect x="58" y="40" width="8" height="30" fill="#59636b"/><circle cx="80" cy="36" r="15" fill="#c3c9ce" stroke="#59636b" stroke-width="3"/></svg>`,
+masses:`<svg viewBox="0 0 120 90"><rect x="34" y="62" width="52" height="12" rx="3" fill="#b08d57" stroke="#7a5f35"/><rect x="38" y="50" width="44" height="12" rx="3" fill="#c7a36a" stroke="#7a5f35"/></svg>`,
+track:`<svg viewBox="0 0 120 90"><rect x="4" y="40" width="112" height="12" fill="#c3c9ce" stroke="#6b737a"/></svg>`};
+const APP=[{id:'pend',name:'Simple pendulum',need:1},{id:'ruler',name:'Metric ruler',need:1},{id:'stand',name:'Support stand',need:1},{id:'watch',name:'Stop watch',need:1},{id:'spring',name:'Helical spring',need:0},{id:'balance',name:'Balance',need:0},{id:'pulley',name:'Pulley',need:0},{id:'masses',name:'Slotted masses',need:0},{id:'track',name:'Air track',need:0}];
+const IDS={pend:'Simple pendulum',stand:'Support stand',ruler:'Metric ruler',watch:'Stop watch'};
+const AIMS=[{t:'To determine the acceleration due to gravity using the theory, results, and analysis of this experiment.',ok:1},{t:'To determine the spring constant k using Hooke’s Law.',ok:0},{t:'To measure the mass of a metal sphere.',ok:0},{t:'To show that the period of a pendulum depends on the mass of the sphere.',ok:0}];
+const ERRS=[
+{c:'P',s:['L to the bottom','L لأسفل الكرة'],t:['Measuring L to the bottom of the sphere instead of its center','قياس L لأسفل الكرة بدل مركزها'],w:['A careless measuring mistake by the person.','خطأ قياس بإهمال من الشخص.']},
+{c:'P',s:['Miscounting','غلط في العدّ'],t:['Miscounting the number of oscillations','الغلط في عدّ الاهتزازات'],w:['A careless counting mistake by the person.','خطأ عدّ بإهمال من الشخص.']},
+{c:'P',s:['Parallax','زاوية النظر'],t:['Reading the ruler with the eye not level with the sphere (parallax)','قراءة المسطرة والعين مو بمستوى الكرة (parallax)'],w:['It depends on how the person looks at the scale.','يعتمد على طريقة نظر الشخص للمسطرة.']},
+{c:'P',s:['Careless graph','رسم بإهمال'],t:['Drawing the best-fit line carelessly','رسم خط أفضل ملاءمة بإهمال'],w:['A drawing mistake by the person.','خطأ رسم من الشخص.']},
+{c:'S',s:['Large angle','زاوية كبيرة'],t:['Using an angle larger than 15° (T always comes out too long)','استخدام زاوية أكبر من 15° (T تطلع دايماً أطول)'],w:['The method pushes T the same way every time.','الطريقة تزيح T بنفس الاتجاه كل مرة.']},
+{c:'S',s:['Stopwatch rate','سرعة الساعة'],t:['A stopwatch that runs a little fast or slow','ساعة إيقاف تمشي أسرع أو أبطأ شوي'],w:['The instrument is off the same way every time.','الأداة منحرفة بنفس الاتجاه كل مرة.']},
+{c:'S',s:['String stretches','الخيط يتمطّط'],t:['A string that stretches, so the real L is longer than measured','خيط يتمطّط، فـ L الحقيقية أطول من المقاسة'],w:['Always in the same direction.','دائماً بنفس الاتجاه.']},
+{c:'R',s:['Reaction time','زمن ردّ الفعل'],t:['Reaction time when starting and stopping the stopwatch','زمن ردّ الفعل عند تشغيل وإيقاف ساعة الإيقاف'],w:['Sometimes late, sometimes early — unpredictable.','مرة متأخر ومرة بدري — ما تتوقعه.']},
+{c:'R',s:['Air currents','تيارات هواء'],t:['Air currents disturbing the swing','تيارات هواء تشوّش التأرجح'],w:['Unpredictable — the manual’s example of random error.','ما تتوقعها — مثال الدليل على Random error.']}];
+const CATL={P:['Personal','Personal (شخصي)'],S:['Systematic','Systematic (منتظم)'],R:['Random','Random (عشوائي)']};
+const CATS=[['name',10],['ident',10],['select',10],['setup',15],['proc',15],['read',15],['rec',10],['calc',10],['final',5]];
+const LS7=[10,20,30,40,50,60,70],STAGES=['aim','ident','select',...LS7.map((_,i)=>'trial'+i),'graph','g','errors','SUB'].map(s=>s==='SUB'?'submit':s);
+const R_=1.0,G=980,FP=39.44;
+
+let S,DEMO=[],busy=false,loop=null;
+function newRun(mode){
+ S={mode,st:'aim',sim:{rate:1+(Math.random()-.5)*0.004},pen:{L:0,ang:25,ph:'idle',ts:0,tw:null,n:0},rows:LS7.map(()=>({})),rec:{},gl:{h:[[5,0.3],[75,2.5]]},spd:3,
+  aimOpts:shuffle(AIMS),aimPick:-1,aimDone:false,identDone:false,benchDone:false,identOrder:shuffle(['pend','stand','ruler','watch']),errOrder:shuffle(ERRS.map((e,i)=>i)),errRes:null,bench:new Set(),checks:{},inp:{},fails:0,hint:false,why:false,hl:'',demoI:0,say:null,fb:null};
+ stopLoop();$('#rep').hidden=true;if(mode==='demo'){DEMO=buildDemo();S.say=['demoIntro']}render()}
+const tk=()=>/^trial\d$/.test(S.st)?+S.st[5]:-1;
+const ex=()=>S.mode==='exam';
+const V=k=>esc(S.inp[k]??'');
+const per=(L,a)=>2*Math.PI*Math.sqrt(L/G)*(1+(a*Math.PI/180)**2/16);
+function initTrial(k){const T=LS7[k];let off;do{off=rd((Math.random()-.5)*5,1)}while(Math.abs(off)<0.4);S.pen.L=rd(T+off,1);S.pen.ph='idle';S.pen.tw=null;S.pen.n=0;S.pen.ts=0;S.pen.rel=null}
+function title(s){if(/^trial\d$/.test(s)){const k=+s[5];return t('t_trial',k+1,LS7[k])}return t('t_'+s)}
+
+/* ---------- scoring & feedback ---------- */
+function chk(cat,key,ok,good,bad){const c=S.checks[key];if(!c)S.checks[key]={cat,ok,credit:ok?1:0,good,bad,retry:false};else if(!ex()&&!c.ok&&ok){c.ok=true;c.credit=.5;c.retry=true}if(!ok)S.fails++;return ok}
+function ck(cat,key,ok,good,bad){chk(cat,key,ok,good,bad);return [ok,ok?good:bad]}
+function fbl(list){S.fb=ex()?{x:1}:{l:list};drawFb()}
+function info(m){S.fb={i:m};drawFb()}
+function drawFb(){const f=S&&S.fb,el=$('#fb');if(!f){el.innerHTML='';return}if(f.x){el.innerHTML=`<p class="nt"><span>✎</span>${esc(t('act'))}</p>`;return}if(f.i){el.innerHTML=`<p class="nt"><span>i</span>${esc(M_(f.i))}</p>`;return}el.innerHTML=f.l.map(([ok,m])=>`<p class="${ok?'ok':'no'}"><span>${ok?'✓':'✗'}</span>${esc(M_(m))}</p>`).join('')}
+
+
+/* ---------- drawings ---------- */
+const PX=5.4,SX=330,SY=40;
+function phi(st){const p=st.pen;if(p.ph==='idle'||p.ph==='done')return p.ph==='idle'?p.ang:0;return p.ang*Math.cos(2*Math.PI*p.ts/per(p.L,p.ang))}
+function sceneSVG(st){st=st||S;const p=st.pen,a=phi(st)*Math.PI/180,Lp=p.L*PX,bx=SX+Lp*Math.sin(a),by=SY+Lp*Math.cos(a),r=Math.max(9,R_*PX*1.6);
+ let o=`<rect x="20" y="490" width="200" height="20" rx="4" fill="#3b4248"/><rect x="64" y="22" width="12" height="470" fill="url(#st)" stroke="#59636b"/><rect x="64" y="30" width="${SX-50}" height="9" fill="#8d959c" stroke="#59636b"/><rect x="${SX-6}" y="30" width="12" height="14" fill="#59636b"/>`;
+ o+=`<rect x="${SX-70}" y="${SY}" width="26" height="${80*PX}" fill="url(#rl)" stroke="#8a7330"/>`;for(let c=0;c<=80;c+=5){const y=SY+c*PX;o+=`<line x1="${SX-44}" y1="${y}" x2="${SX-44-(c%10?6:12)}" y2="${y}" stroke="#222"/>`+(c%10?'':`<text x="${SX-74}" y="${y+4}" font-size="10" text-anchor="end" fill="#333">${c}</text>`)}
+ o+=`<line x1="${SX}" y1="${SY+Lp+40}" x2="${SX}" y2="${SY}" stroke="#bbb" stroke-dasharray="4 4"/>`;
+ if(p.ph==='idle'&&p.ang){const ar=60,x1=SX+ar*Math.sin(a);o+=`<path d="M${SX} ${SY+ar} A${ar} ${ar} 0 0 0 ${x1} ${SY+ar*Math.cos(a)}" fill="none" stroke="#1d5fa8" stroke-width="2"/><text x="${SX+ar*Math.sin(a/2)+10}" y="${SY+ar+16}" font-size="15" font-weight="700" fill="#1d5fa8">θ = ${p.ang}°</text>`}
+ o+=`<line x1="${SX}" y1="${SY}" x2="${bx}" y2="${by}" stroke="#444" stroke-width="1.5"/><circle cx="${bx}" cy="${by}" r="${r}" fill="url(#bob)" stroke="#333"/>`;
+ return o}
+function zoomSVG(st){st=st||S;const L=st.pen.L,Yz=c=>150+(c-L)*40;let o=`<rect x="0" y="0" width="260" height="300" fill="#f4f6f8"/><rect x="20" y="0" width="90" height="300" fill="url(#rl)" stroke="#8a7330"/>`;
+ for(let mm=Math.floor((L-4)*10);mm<=Math.ceil((L+4)*10);mm++){const y=Yz(mm/10);if(y<0||y>300)continue;const big=mm%10===0,half=mm%5===0;o+=`<line x1="${110}" y1="${y}" x2="${110-(big?34:half?22:12)}" y2="${y}" stroke="#222" stroke-width="${big?1.6:1}"/>`+(big?`<text x="40" y="${y+7}" font-size="20" font-weight="700" fill="#222">${mm/10}</text>`:'')}
+ const cy=Yz(L);o+=`<line x1="190" y1="0" x2="190" y2="${cy-40}" stroke="#444" stroke-width="2"/><circle cx="190" cy="${cy}" r="40" fill="url(#bob)" stroke="#333"/><line x1="96" y1="${cy}" x2="240" y2="${cy}" stroke="#c42d1e" stroke-width="2" stroke-dasharray="6 4"/><circle cx="190" cy="${cy}" r="3" fill="#c42d1e"/><text x="236" y="${cy-8}" font-size="12" text-anchor="end" fill="#c42d1e" font-weight="700">center</text>`;return o}
+function watchSVG(st){st=st||S;const p=st.pen,v=p.tw!=null?p.tw:p.ph==='run'?p.ts*st.sim.rate:0;return `<circle cx="80" cy="66" r="54" fill="#fff" stroke="#3b4248" stroke-width="7"/><rect x="70" y="2" width="20" height="10" rx="3" fill="#59636b"/><rect x="34" y="50" width="92" height="32" rx="4" fill="#1d2b1d"/><text x="80" y="75" font-size="22" text-anchor="middle" fill="#7cff8a" font-family="IBM Plex Mono,monospace">${v.toFixed(2)}</text><text x="80" y="100" font-size="11" text-anchor="middle" fill="#555">s</text>`}
+const GX=L=>60+L*6.5,GY=v=>360-v*110;
+function pts(st){st=st||S;return st.rows.map((r,i)=>[LS7[i],num(r.T2)]).filter(p=>Number.isFinite(p[1]))}
+function lsq(P){const mx=avg(P.map(p=>p[0])),my=avg(P.map(p=>p[1]));let sxy=0,sxx=0;P.forEach(([x,y])=>{sxy+=(x-mx)*(y-my);sxx+=(x-mx)**2});const b=sxx?sxy/sxx:0;return {b,a0:my-b*mx}}
+function graphSVG(st){st=st||S;let s=`<rect x="0" y="0" width="600" height="400" fill="#fff"/>`;
+ for(let L=0;L<=80;L+=2)s+=`<line x1="${GX(L)}" y1="${GY(0)}" x2="${GX(L)}" y2="${GY(3)}" stroke="${L%10?'#eef3f8':'#cbdcec'}"/>`+(L%10?'':`<text x="${GX(L)}" y="${GY(0)+18}" font-size="12" text-anchor="middle" fill="#333">${L}</text>`);
+ for(let v=0;v<=30;v++)s+=`<line x1="${GX(0)}" y1="${GY(v/10)}" x2="${GX(80)}" y2="${GY(v/10)}" stroke="${v%5?'#eef3f8':'#cbdcec'}"/>`+(v%5?'':`<text x="${GX(0)-8}" y="${GY(v/10)+4}" font-size="12" text-anchor="end" fill="#333">${(v/10).toFixed(1)}</text>`);
+ s+=`<line x1="${GX(0)}" y1="${GY(0)}" x2="${GX(80)}" y2="${GY(0)}" stroke="#333"/><line x1="${GX(0)}" y1="${GY(0)}" x2="${GX(0)}" y2="${GY(3)}" stroke="#333"/><text x="${GX(80)}" y="${GY(0)-6}" font-size="13" text-anchor="end" fill="#333">L (cm)</text><text x="${GX(0)+6}" y="${GY(3)+12}" font-size="13" fill="#333">T² (s²)</text>`;
+ pts(st).forEach(([L,v])=>{s+=`<circle cx="${GX(L)}" cy="${GY(v)}" r="5" fill="#1d5fa8"/>`});
+ const [h0,h1]=st.gl.h,sl=(h1[1]-h0[1])/(h1[0]-h0[0]),y=L=>h0[1]+sl*(L-h0[0]);
+ s+=`<line x1="${GX(0)}" y1="${GY(y(0))}" x2="${GX(80)}" y2="${GY(y(80))}" stroke="#c42d1e" stroke-width="2"/>`;
+ [h0,h1].forEach((h,i)=>{s+=`<g data-drag="h${i}" style="cursor:grab"><circle cx="${GX(h[0])}" cy="${GY(h[1])}" r="11" fill="#ffe14a" stroke="#c42d1e" stroke-width="2"/><text x="${GX(h[0])+(i?-14:14)}" y="${GY(h[1])-14}" font-size="13" font-weight="700" text-anchor="${i?'end':'start'}" fill="#c42d1e">(${rd(h[0],1)}, ${rd(h[1],3)})</text></g>`});return s}
+
+/* ---------- stage views ---------- */
+const nextBtn=()=>`<div class="btns"><button class="go" data-a="next">${t('cont')}</button></div>`;
+function stAim(){return `<p>${ex()?'<b dir="ltr">Experiment # 10 — Simple Pendulum.</b> ':''}${esc(t('aimQ'))}</p><div class="opts">${S.aimOpts.map((o,i)=>`<button dir="ltr" class="opt ${S.aimPick===i?(ex()?'pick':(o.ok?'good':'bad')):''}" data-a="aim" data-v="${i}" ${S.aimDone?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>${S.aimDone?nextBtn():''}`}
+function stIdent(){const names=['',...Object.values(IDS),'Helical spring','Balance'],fns=['','fn_pend','fn_stand','fn_ruler','fn_watch'];
+ const sel=(k,o,lab)=>`<select data-k="${k}" ${S.identDone?'disabled':''}>${o.map(x=>`<option ${S.inp[k]===x?'selected':''} value="${x}">${x?(lab?esc(t(x)):x):t('choose')}</option>`).join('')}</select>`;
+ return `<p>${esc(t('identQ'))}</p><div class="idc">${S.identOrder.map((id,i)=>`<div class="card"><b>${esc(t('pic',i+1))}</b>${PIC[id]}<label class="mut">${esc(t('name'))} ${sel('id_'+id,names)}</label><label class="mut">${esc(t('fnL'))} ${sel('fn_'+id,fns,1)}</label></div>`).join('')}</div>${S.identDone?nextBtn():`<div class="btns"><button class="go" data-a="ident">${t('check')}</button></div>`}`}
+function stSel(){return `<p>${ex()?esc(t('avail')):''}${esc(t('selQ'))}</p><div class="shelf">${APP.map(a=>`<button class="pick ${S.bench.has(a.id)?'on':''}" data-a="shelf" data-v="${a.id}" ${S.benchDone?'disabled':''} aria-pressed="${S.bench.has(a.id)}"><span class="pic">${PIC[a.id]}</span>${a.name}</button>`).join('')}</div>${S.benchDone?nextBtn():`<div class="btns"><button class="go" data-a="bench">${t('bench')}</button></div>`}`}
+function stTrial(){const k=tk(),p=S.pen,idle=p.ph==='idle';return `<div class="pair" style="align-items:start"><div>
+ <p class="mut" style="margin:0">${esc(t('lenL'))} <b dir="ltr">${p.L.toFixed(1)} cm</b></p><div class="btns" dir="ltr">${[-1,-0.1,0.1,1].map(d=>`<button data-a="len" data-v="${d}" ${idle?'':'disabled'}>${d>0?'+':'−'}${Math.abs(d)} cm</button>`).join('')}</div>
+ <p class="mut" style="margin:6px 0 0">${esc(t('angL'))} <b dir="ltr">${p.ang}°</b></p><div class="btns" dir="ltr">${[-5,-1,1,5].map(d=>`<button data-a="ang" data-v="${d}" ${idle?'':'disabled'}>${d>0?'+':'−'}${Math.abs(d)}°</button>`).join('')}</div>
+ <div class="btns"><button class="go" data-a="rel" ${idle?'':'disabled'}>${esc(t('relB'))}</button><button class="go" data-a="stop" ${p.ph==='run'?'':'disabled'}>${esc(t('stopB'))}</button><button data-a="reset" ${p.ph==='done'?'':'disabled'}>${esc(t('resetB'))}</button></div>
+ <p class="mut" style="margin:4px 0 0">${esc(t('spdL'))}: ${[1,3,6].map(v=>`<button data-a="spd" data-v="${v}" aria-pressed="${S.spd===v}" style="padding:4px 10px;${S.spd===v?'background:var(--ink);color:var(--bg);font-weight:700':''}">×${v}</button>`).join(' ')}</p></div>
+ <figure class="inst" style="text-align:center;margin:0"><svg id="sw" viewBox="0 0 160 130" style="max-width:170px;margin:auto" role="img" aria-label="Stopwatch"></svg><figcaption id="oscn" class="key">${esc(t('oscN',p.n))}</figcaption></figure></div>
+ <div class="pair"><figure class="inst"><svg id="scn" viewBox="0 0 600 520" role="img" aria-label="Simple pendulum"></svg><figcaption>${esc(t('sceneCap'))}</figcaption></figure>
+ <figure class="inst"><svg id="zm" viewBox="0 0 260 300" role="img" aria-label="Zoom on the ruler at the sphere"></svg><figcaption>${esc(t('zoomCap'))}</figcaption></figure></div>
+ <div class="fields"><label class="tb">${esc(t('tL'))}<input data-k="t${k}" inputmode="decimal" value="${V('t'+k)}"></label><label class="tb">${esc(t('TL'))}<input data-k="T${k}" inputmode="decimal" value="${V('T'+k)}"></label><label class="tb">${esc(t('T2L'))}<input data-k="Q${k}" inputmode="decimal" value="${V('Q'+k)}"></label><button class="go" data-a="trec">${esc(t('recB'))}</button></div>`}
+function stGraph(){return `<figure class="inst"><svg id="gr" class="drag" viewBox="0 0 600 400" role="img" aria-label="Graph of T squared versus L"></svg><figcaption>${esc(t('grCap'))}</figcaption></figure><div class="fields"><label class="tb">${esc(t('slopeL'))}<input data-k="slope" inputmode="decimal" value="${V('slope')}"></label><button class="go" data-a="gline">${esc(t('lineB'))}</button></div>`}
+function stG(){const sg=(k,o)=>`<div class="seg3" data-q="${k}">${o.map(r=>`<button class="${S.inp[k]===r?'on':''}" data-a="pickv" data-v="${k}:${r}" aria-pressed="${S.inp[k]===r}">${esc(t(r))}</button>`).join('')}</div>`;
+ return `<p class="q">${esc(t('relQ'))}</p>${sg('rel',['rel_lin','rel_inv','rel_none'])}
+ <div class="fields"><label class="tb">${esc(t('gL'))}<input data-k="g" inputmode="decimal" value="${V('g')}"></label><label>${esc(t('gU'))}<select data-k="gu">${['','cm/s²','m/s²','s²/cm','cm/s'].map(u=>`<option ${S.inp.gu===u?'selected':''} value="${u}">${u||t('choose')}</option>`).join('')}</select></label><label class="tb">${esc(t('peL'))}<input data-k="pe" inputmode="decimal" value="${V('pe')}"></label></div>
+ <p class="q">${esc(t('angQ'))}</p>${sg('aq',S.aqOrd||(S.aqOrd=shuffle(['aq_ok','aq_str','aq_fast','aq_big'])))}<div class="btns"><button class="go" data-a="gcheck">${esc(t('gB'))}</button></div>`}
+function stErr(){const e=ex(),Rr=S.errRes;return `<p class="q">${esc(t('errQ'))}</p>${e?'':`<div class="defs">${['P','S','R'].map(c=>`<p class="def">${esc(t('def_'+c))}</p>`).join('')}</div>`}
+ ${S.errOrder.map(i=>{const x=ERRS[i],pk=S.inp['e'+i],r=Rr&&!e?Rr[i]:null;return `<div class="erow ${r===true?'okr':r===false?'nor':''}" data-i="${i}"><p>${esc(L2(x.t))}</p><div class="seg3">${['P','S','R'].map(c=>`<button class="${pk===c?'on':''}" data-a="epick" data-v="${i}:${c}" aria-pressed="${pk===c}">${esc(L2(CATL[c]))}</button>`).join('')}</div>${r===false?`<p class="not" style="margin:8px 0 0">✗ ${esc(t('errWrong'))}</p>`:r===true?`<p class="okt" style="margin:8px 0 0">✓ ${esc(L2(x.w))}</p>`:''}</div>`}).join('')}
+ <div class="btns"><button class="go" data-a="errs">${esc(t(e?'submitB':'check'))}</button></div>`}
+function stSub(){return `<p>${esc(t(S.mode==='demo'?'s_demo':'s_done'))}</p>${S.mode==='demo'?'':`<div class="btns"><button class="go" data-a="submit">${esc(t('subExp'))}</button></div>`}`}
+function stageHTML(){const s=S.st,b=/^trial\d$/.test(s)?stTrial():{aim:stAim,ident:stIdent,select:stSel,graph:stGraph,g:stG,errors:stErr,submit:stSub}[s]();return `<h2 class="st">${esc(title(s))}</h2>${b}`}
+function tablesHTML(){const k=tk(),r=S.rec,c=(i,f)=>esc(S.rows[i][f]??(i===k?(S.inp[(f==='T2'?'Q':f)+i]||''):''));return `<h3 style="margin-top:0">${esc(t('sumT'))}</h3><div class="scroll" dir="ltr"><table><thead><tr><th>L (cm)</th><th>t (s)</th><th>T (s)</th><th>T² (s²)</th></tr></thead><tbody>${LS7.map((L,i)=>`<tr><td class="num">${L}</td><td class="num ${i===k?'act':''}">${c(i,'t')}</td><td class="num ${i===k?'act':''}">${c(i,'T')}</td><td class="num ${i===k?'act':''}">${c(i,'T2')}</td></tr>`).join('')}</tbody></table></div>
+ <p dir="ltr" class="f" style="margin-top:8px">slope = ${esc(r.slope??'……')} s²/cm · g = ${esc(r.g??'……')} cm/s² · error = ${esc(r.pe??'……')} %</p><p class="mut">${esc(t('simNote'))}</p>`}
+function stepsHTML(){const i=STAGES.indexOf(S.st),cs=Object.values(S.checks),mis=cs.filter(c=>!c.ok||c.retry).length;
+ return `<h3 style="margin-top:0">${esc(t(ex()?'examProg':'proc'))}</h3><ol class="sl">${STAGES.map((s,j)=>`<li class="${j<i?'d':j===i?'c':''}">${j<i?'✓ ':''}${esc(title(s))}</li>`).join('')}</ol>${S.mode==='guided'?`<p class="mut" style="margin-top:8px">${esc(t('progress',i,STAGES.length,mis))}</p>`:''}<div class="btns"><button data-a="restart">${esc(t('restartB'))}</button></div>`}
+
+/* ---------- guidance ---------- */
+const Lok=()=>Math.abs(S.pen.L-LS7[tk()])<=0.2+1e-9;
+function instrKey(){const s=S.st,k=tk(),p=S.pen;if(s==='aim')return['i_aim'];if(s==='ident')return['i_ident'];if(s==='select')return['i_sel'];
+ if(k>=0){if(p.ph==='idle'){if(!Lok())return['i_len',LS7[k]];if(p.ang>15)return['i_ang'];return['i_go']}if(p.ph==='run')return['i_count'];if(p.nbad)return['i_redo'];return['i_rec']}
+ if(s==='graph')return['i_graph'];if(s==='g')return['i_g'];if(s==='errors')return['i_err'];return['i_sub']}
+const WHY={i_len:'w_len',i_ang:'w_ang',i_go:'w_10',i_count:'w_10',i_graph:'w_graph',i_g:'w_graph'};
+function hint(){const s=S.st;if(tk()>=0)return t('h_trial');return t({aim:'h_aim',ident:'h_ident',select:'h_sel',graph:'h_graph',g:'h_g',errors:'h_err'}[s]||'i_sub')}
+function subsHTML(){const k=tk();if(k<0)return'';const p=S.pen,a=[[t('ss_L',LS7[k]),Lok()&&p.ph==='idle'||p.ph!=='idle'],[t('ss_a'),p.ang<=15||p.ph!=='idle'],[t('ss_go'),p.ph!=='idle'],[t('ss_10'),p.ph==='done'&&!p.nbad],[t('ss_rec'),false]];
+ const cur=a.findIndex(x=>!x[1]);return `<div class="chips">${a.map((x,j)=>`<span class="chip ${x[1]?'d':j===cur?'c':''}">${x[1]?'✓ ':''}${esc(x[0])}</span>`).join('')}</div>`}
+function nextTarget(){const s=S.st,k=tk(),p=S.pen;
+ if(s==='aim')return S.aimDone?['[data-a=next]']:['.opts'];if(s==='ident')return S.identDone?['[data-a=next]']:['select[data-k]','[data-a=ident]'];if(s==='select')return S.benchDone?['[data-a=next]']:[S.bench.size?'[data-a=bench]':'.shelf'];
+ if(k>=0){if(p.ph==='idle'){if(!Lok()){const d=LS7[k]-p.L;return['#zm',`[data-a=len][data-v="${Math.abs(d)>=0.95?(d>0?1:-1):(d>0?0.1:-0.1)}"]`]}if(p.ang>15)return['[data-a=ang][data-v="-5"]'];return['[data-a=rel]']}if(p.ph==='run')return['#oscn','[data-a=stop]'];if(p.nbad)return['[data-a=reset]'];return['#sw','[data-k=t'+k+']','[data-k=T'+k+']','[data-k=Q'+k+']','[data-a=trec]']}
+ if(s==='graph')return['#gr','[data-k=slope]','[data-a=gline]'];if(s==='g'){if(!S.inp.rel)return['.seg3[data-q=rel]'];return['[data-k=g]','[data-k=gu]','[data-k=pe]',S.inp.aq?'[data-a=gcheck]':'.seg3[data-q=aq]']}
+ if(s==='errors'){const u=S.errOrder.find(i=>!S.inp['e'+i]||(S.errRes&&S.errRes[i]===false));return u!=null?[`.erow[data-i="${u}"] .seg3`]:['[data-a=errs]']}return['[data-a=submit]']}
+function applyGlow(){document.querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'));if(!S||S.mode!=='guided'||$('#lab').hidden)return;const root=$('#stage');
+ for(const sel of nextTarget()){let stop=false;for(let e of root.querySelectorAll(sel)){const fill=(e.tagName==='INPUT'&&e.type!=='range'&&e.type!=='checkbox')||e.tagName==='SELECT';
+  if(fill){if(!e.disabled&&!e.value){e.classList.add('glow');stop=true;break}}else{if(e.tagName.toLowerCase()==='svg')e=e.parentElement;e.classList.add('glow')}}if(stop)break}}
+function modeBar(){if(S.mode==='demo'){const n=DEMO.length,i=S.demoI;return `<div class="mb"><div class="lhead"><span class="tag">${esc(t('demoStep',i,n))}</span><div class="pbar"><i style="width:${i/n*100}%"></i></div></div>${subsHTML()}<p class="say">${esc(M_(S.say))}</p><div class="btns"><button class="go" data-a="dnext" ${i>=n||busy?'disabled':''}>${esc(t(i===0?'startDemo':i>=n?'finished':'nextStep'))}</button><button data-a="restart">${esc(t('restartDemo'))}</button></div></div>`}
+ if(ex())return `<div class="mb exam"><p class="tag">${esc(t('examTag'))}</p><p class="say">${esc(t('examTxt'))}</p></div>`;
+ const si=STAGES.indexOf(S.st),k=instrKey(),w=WHY[k[0]],h=S.hint||S.fails>=2;
+ return `<div class="mb"><div class="lhead"><span class="tag">${esc(t('stepOf',si+1,STAGES.length))}</span><div class="pbar"><i style="width:${si/STAGES.length*100}%"></i></div></div>${subsHTML()}
+ <p class="tag">${esc(t('nowDo'))}</p><p class="say">${esc(t(...k))}</p><p class="mut">${esc(t('glowNote'))}</p>
+ <div class="btns">${w?`<button class="whyb" data-a="why">${esc(t('whyQ'))}</button>`:''}${h?'':`<button class="whyb" data-a="hint">${esc(t('showHint'))}</button>`}</div>${w&&S.why?`<p class="why">${esc(t(w))}</p>`:''}${h?`<p class="hint"><b>${esc(t('hintL'))}</b> ${esc(hint())}</p>`:''}</div>`}
+function drawLive(){const g=id=>document.getElementById(id);if(g('scn'))g('scn').innerHTML=sceneSVG();if(g('sw'))g('sw').innerHTML=watchSVG();if(g('oscn'))g('oscn').textContent=t('oscN',S.pen.n)}
+function drawInst(){drawLive();const g=id=>document.getElementById(id);if(g('zm'))g('zm').innerHTML=zoomSVG();if(g('gr'))g('gr').innerHTML=graphSVG()}
+function render(){$('#modebar').innerHTML=modeBar();$('#stage').innerHTML=stageHTML();$('#tables').innerHTML=tablesHTML();$('#steps').innerHTML=stepsHTML();drawFb();drawInst();applyGlow()}
+function stopLoop(){if(loop){clearTimeout(loop);loop=null}}
+function tick(){const p=S.pen;if(p.ph!=='run'){loop=null;return}const now=performance.now(),dt=Math.min(0.1,(now-p.last)/1000);p.last=now;p.ts+=dt*S.spd;const n=Math.floor(p.ts/per(p.L,p.ang)+1e-9);if(n!==p.n){p.n=n;if(S.mode==='guided')$('#modebar').innerHTML=modeBar()}drawLive();
+ if(p.ts>60){A.stop();return}loop=setTimeout(tick,33)}
+
+/* ---------- actions ---------- */
+const A={
+lang(){LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('labLang',LANG)}catch(e){}applyLang();if(S&&!$('#lab').hidden)render();if(!$('#rep').hidden)showReport()},
+tab(v){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));const isL=v==='learn';$('#learn').hidden=!isL;$('#lab').hidden=isL;if(isL)stopLoop();else newRun(v);window.scrollTo({top:0})},
+restart(){newRun(S.mode)},hint(){S.hint=true;render()},why(){S.why=!S.why;$('#modebar').innerHTML=modeBar();applyGlow()},
+next(){stopLoop();S.st=STAGES[STAGES.indexOf(S.st)+1];S.fails=0;S.hint=false;S.why=false;S.hl='';const k=tk();if(k>=0)initTrial(k);render()},
+aim(i){i=+i;if(S.aimDone)return;S.aimPick=i;const o=S.aimOpts[i];fbl([ck('name','aim',!!o.ok,['aimOk'],['aimBad'])]);if(o.ok||ex())S.aimDone=true;render()},
+ident(){const r=[];S.identOrder.forEach((id,i)=>{r.push(ck('ident','id_'+id,S.inp['id_'+id]===IDS[id],['idOk',i+1,IDS[id]],['idBad',i+1,t('hn_'+id)]));r.push(ck('ident','fn_'+id,S.inp['fn_'+id]==='fn_'+id,['fOk',i+1],['fBad',i+1]))});fbl(r);if(r.every(x=>x[0])||ex())S.identDone=true;render()},
+shelf(id){if(S.benchDone)return;S.bench.has(id)?S.bench.delete(id):S.bench.add(id);render()},
+bench(){const miss=APP.filter(a=>a.need&&!S.bench.has(a.id)).length,extra=APP.filter(a=>!a.need&&S.bench.has(a.id)).map(a=>a.name),ok=!miss&&!extra.length;
+ fbl([ck('select','bench',ok,['benchOk'],[miss?t('benchMiss',miss):'',extra.length?t('benchExtra',extra.join(', ')):''].join(' ').trim())]);if(ok||ex())S.benchDone=true;render()},
+len(d){const p=S.pen;if(p.ph!=='idle')return;p.L=clamp(rd(p.L+(+d),1),5,78);render()},
+ang(d){const p=S.pen;if(p.ph!=='idle')return;p.ang=clamp(p.ang+(+d),2,40);render()},
+spd(v){S.spd=+v;render()},
+rel(){const k=tk(),p=S.pen,T=LS7[k],L=p.L;const lmsg=Math.abs(L-(T+R_))<=0.2?['L_bot']:Math.abs(L-(T-R_))<=0.2?['L_top']:['L_bad',T,L.toFixed(1)];
+ if(!ex()){const r=[];if(!Lok())r.push(ck('setup','L'+k,false,['L_ok',T],lmsg));if(p.ang>15)r.push(ck('proc','a'+k,false,['a_ok'],['a_bad',p.ang]));if(r.length){fbl(r);render();return}}
+ const r=[ck('setup','L'+k,Lok(),['L_ok',T],lmsg),ck('proc','a'+k,p.ang<=15,['a_ok'],['a_bad',p.ang])];fbl(r);
+ p.ph='run';p.ts=0;p.n=0;p.tw=null;p.nbad=false;p.last=performance.now();p.rL=L;p.rA=p.ang;render();tick()},
+stop(){const p=S.pen;if(p.ph!=='run')return;stopLoop();const Tp=per(p.L,p.ang),nn=p.ts/Tp,k=tk();const lo=Math.min(0.9,0.2*S.spd/Tp),hi=Math.min(0.9,0.5*S.spd/Tp),ok=nn>=10-lo&&nn<=10+hi;
+ const reac=(Math.random()-.5)*0.08;p.tw=rd((ok?10*Tp:p.ts)*S.sim.rate+reac,2);p.n=ok?10:Math.floor(nn+1e-9);p.ph='done';p.nbad=!ok;
+ fbl([ck('proc','n'+k,ok,['n_ok'],['n_bad',Math.round(nn)])]);render()},
+reset(){const p=S.pen;stopLoop();p.ph='idle';p.tw=null;p.n=0;p.ts=0;p.nbad=false;S.fb=null;render()},
+trec(){const k=tk(),p=S.pen,tt=num(S.inp['t'+k]),T=num(S.inp['T'+k]),Q=num(S.inp['Q'+k]);if(p.ph==='run'){info(['busyT']);return}if(p.ph!=='done'){info(['notTimed']);return}if(![tt,T,Q].every(Number.isFinite)){info(['fill3']);return}
+ if(p.nbad&&!ex()){fbl([[false,['i_redo']]]);return}
+ const r=[ck('read','t'+k,near(tt,p.tw,0.005),['t_ok',p.tw.toFixed(2)],['t_bad']),ck('rec','T'+k,near(T,tt/10,0.0015),['T_ok'],near(T,tt,0.01)?['T_t']:['T_bad']),ck('rec','Q'+k,rel(Q,T*T,0.01,0.003),['T2_ok'],rel(Q,2*T,0.01)?['T2_2']:['T2_bad'])];
+ fbl(r);if(r.every(z=>z[0])||ex()){S.rows[k]={t:S.inp['t'+k],T:S.inp['T'+k],T2:S.inp['Q'+k]};A.next()}else render()},
+gline(){const s=num(S.inp.slope);if(!Number.isFinite(s)){info(['fillS']);return}const P=pts(),L=lsq(P),[h0,h1]=S.gl.h,ls=(h1[1]-h0[1])/(h1[0]-h0[0]),li=h0[1]-ls*h0[0];
+ const rms=Math.sqrt(avg(P.map(([x,y])=>(y-(li+ls*x))**2))),good=P.length>=2&&rms<=0.06&&rel(ls,L.b,0.06);
+ const r=[ck('calc','line',good,['line_ok'],['line_bad']),ck('calc','slope',rel(s,ls,0.03,0.0004),['slope_ok'],rel(s,1/ls,0.04)?['slope_inv']:['slope_bad'])];fbl(r);if(r.every(z=>z[0])||ex()){S.rec.slope=S.inp.slope;A.next()}else render()},
+pickv(v){const [k,r]=v.split(':');S.inp[k]=r;render()},
+gcheck(){const g=num(S.inp.g),u=S.inp.gu||'',pe=num(S.inp.pe);if(!Number.isFinite(g)||!u||!Number.isFinite(pe)||!S.inp.rel||!S.inp.aq){info(['fillG']);return}const sl=num(S.rec.slope);
+ const okg=rel(g,FP/sl,0.015)||rel(g,4*Math.PI**2/sl,0.015),r=[ck('final','rel',S.inp.rel==='rel_lin',['rel_ok'],['rel_bad']),
+  ck('calc','g',okg,['g_ok'],rel(g,FP/sl/100,0.02)?['g_m']:rel(g,sl/FP,0.05)||rel(g,sl*FP,0.05)?['g_inv']:['g_bad']),ck('final','gu',u==='cm/s²',['gu_ok'],['gu_bad']),
+  ck('final','pe',near(pe,Math.abs(g-980)/980*100,0.06),['pe_ok'],['pe_bad']),ck('final','aq',S.inp.aq==='aq_ok',['aqok'],['aqbad']),ck('final','gq',okg&&Math.abs(g-980)/980<=0.03,['gq_ok'],['gq_bad'])];
+ fbl(r);if(r.slice(0,5).every(z=>z[0])||ex()){S.rec.g=S.inp.g;S.rec.pe=S.inp.pe;A.next()}else render()},
+epick(v){const [i,c]=v.split(':');S.inp['e'+i]=c;if(S.errRes)S.errRes[i]=null;render()},
+errs(){const n=ERRS.length;if(S.errOrder.some(i=>!S.inp['e'+i])){info(['errAll']);return}const res={};let right=0;ERRS.forEach((x,i)=>{res[i]=S.inp['e'+i]===x.c;if(res[i])right++});const all=right===n,c=S.checks.sources;
+ if(!c)S.checks.sources={cat:'final',ok:all,credit:right/n,good:['er_ok3'],bad:['er_rep',n-right,n],retry:false};else if(!ex()&&!c.ok&&all){c.ok=true;c.credit=Math.max(c.credit,.5);c.retry=true}
+ if(!all)S.fails++;S.errRes=res;fbl([[all,all?['er_ok3']:['er_some',n-right]]]);if(all||ex())A.next();else render()},
+submit(){showReport()},close(){$('#rep').hidden=true},
+async dnext(){if(busy||S.demoI>=DEMO.length)return;busy=true;const d=DEMO[S.demoI];S.say=d.say;render();try{await d.run()}catch(err){console.error(err)}S.demoI++;busy=false;render()}
+};
+
+/* ---------- report ---------- */
+function showReport(){const cs=Object.values(S.checks);const cats=CATS.map(([k,w])=>{const c=cs.filter(x=>x.cat===k),f=c.length?avg(c.map(x=>x.credit)):0;return {k,w,f,s:rd(w*f,1)}});
+ const tot=Math.round(cats.reduce((a,c)=>a+c.s,0)),group=a=>{const m=new Map;a.forEach(x=>m.set(x,(m.get(x)||0)+1));return [...m].map(([x,n])=>`<li>${esc(x)}${n>1?` (×${n})`:''}</li>`).join('')};
+ const good=group(cs.filter(c=>c.ok&&!c.retry&&c.good).map(c=>M_(c.good))),bad=group(cs.filter(c=>(!c.ok||c.retry)&&c.bad).map(c=>(c.retry?t('retry'):'')+M_(c.bad)));
+ const weak=cats.filter(c=>c.f<0.8),ready=tot>=85&&cats.every(c=>c.f>=0.6),verdict=t(ready?'ready':tot>=70?'almost':'notready');
+ $('#rep').innerHTML=`<div class="rc" role="dialog" aria-label="Report"><p class="tag">${esc(t(ex()?'r_exam':'r_guided'))} · <span dir="ltr">Experiment # 10 Simple Pendulum</span> · ${esc(t('r_sim'))}</p><div class="score">${tot}<span style="font-size:.4em"> / 100</span></div>
+ <p class="verdict" style="background:${ready?'color-mix(in srgb,var(--ok) 18%,var(--bg))':'color-mix(in srgb,var(--hi) 40%,var(--bg))'}">${esc(verdict)}</p>
+ ${cats.map(c=>`<div class="bar"><div>${esc(t('c_'+c.k))}<div class="t"><i style="width:${c.f*100}%"></i></div></div><b>${c.s} / ${c.w}</b></div>`).join('')}
+ <h3>${esc(t('r_good'))}</h3><ul class="good-l">${good||`<li>${esc(t('r_none'))}</li>`}</ul><h3>${esc(t('r_bad'))}</h3><ul class="bad-l">${bad||`<li>${esc(t('r_nobad'))}</li>`}</ul>
+ <h3>${esc(t('r_rep'))}</h3><ul>${weak.length?weak.map(c=>`<li>${esc(t('R_'+c.k))}</li>`).join(''):`<li>${esc(t('r_norep'))}</li>`}</ul>
+ <div class="btns"><button class="go" data-a="restart">${esc(t('restartB'))}</button>${!ex()?`<button data-a="tab" data-v="exam">${esc(t('r_take'))}</button>`:''}<button data-a="close">${esc(t('r_close'))}</button></div></div>`;$('#rep').hidden=false}
+
+
+/* ---------- demo ---------- */
+Object.assign(TX,{
+d1:['Purpose: determine the acceleration due to gravity g with a simple pendulum.','الهدف: إيجاد عجلة الجاذبية g بالبندول البسيط.'],
+d2:['Identify: simple pendulum (sphere on a string), support stand, metric ruler (measures L), stop watch (times 10 oscillations).','تعرّف: البندول البسيط (كرة على خيط)، الحامل، المسطرة (تقيس L)، ساعة الإيقاف (توقّت 10 اهتزازات).'],
+d3:['Select the 4 items from 10.3: simple pendulum, metric ruler, support stand, stop watch.','اختر الأدوات الأربع من 10.3: البندول البسيط، المسطرة، الحامل، ساعة الإيقاف.'],
+d4:['Trial 1: adjust the string until the CENTER of the sphere is at L = 10 cm. Set θ = 10° (smaller than 15°). Release, start the stopwatch, stop at 10 oscillations: t = {0} s → T = {1} s → T² = {2} s².','المحاولة 1: عدّل الخيط لين يصير مركز الكرة عند L = 10 cm. خلّ θ = 10° (أصغر من 15°). أطلق، شغّل الساعة، وأوقفها عند 10 اهتزازات: t = {0} s ← T = {1} s ← T² = {2} s².'],
+d5:['Trial {0}: L = {1} cm (to the center), same small angle. 10 oscillations: t = {2} s → T = {3} s → T² = {4} s².','المحاولة {0}: L = {1} cm (للمركز)، نفس الزاوية الصغيرة. 10 اهتزازات: t = {2} s ← T = {3} s ← T² = {4} s².'],
+d8:['Graph T² (y) against L (x): a straight line. Two points on the line → slope = {0} s²/cm.','ارسم T² (y) مقابل L (x): خط مستقيم. نقطتين على الخط ← الميل = {0} s²/cm.'],
+d9:['Q4: linear. g = 4π² ÷ slope = 39.44 ÷ {0} = {1} cm/s². % error = |{1} − 980| ÷ 980 × 100 = {2}%. Q6: small angle → simple harmonic motion.','سؤال 4: خطية. ⁦g = 4π² ÷ slope = 39.44 ÷ {0} = {1} cm/s²⁩. نسبة الخطأ = ⁦|{1} − 980| ÷ 980 × 100 = {2}%⁩. سؤال 6: زاوية صغيرة ← حركة توافقية بسيطة.'],
+d10:['Sources of error (Q7) in 3 groups. Personal: L to the bottom, miscounting, parallax, careless graph. Systematic: large angle, stopwatch rate, string stretches. Random: reaction time, air currents.','مصادر الخطأ (سؤال 7) 3 مجموعات. Personal: L لأسفل الكرة، غلط العدّ، زاوية النظر، رسم بإهمال. Systematic: زاوية كبيرة، سرعة الساعة، الخيط يتمطّط. Random: زمن ردّ الفعل، تيارات هواء.'],
+d11:['Demonstration complete. Your turn: open Guided practice — the next thing to touch will glow yellow.','انتهى العرض. دورك الحين: افتح التدريب الموجّه — الشي اللي تلمسه بعدين راح يلمع بالأصفر.']});
+function buildDemo(){const D=[],P=(say,run)=>D.push({say,run}),go=s=>{S.st=s;S.hl='';render()},wait=ms=>new Promise(r=>setTimeout(r,REDUCE?0:ms));
+ const fill=k=>{const tw=S.pen.tw,T=rd(tw/10,3),Q=rd(T*T,3);S.inp['t'+k]=tw.toFixed(2);S.inp['T'+k]=T.toFixed(3);S.inp['Q'+k]=Q.toFixed(3);return [tw.toFixed(2),T.toFixed(3),Q.toFixed(3)]};
+ const runTrial=async k=>{const p=S.pen;S.spd=6;p.L=LS7[k];if(k===0){p.ang=10}render();await wait(500);A.rel();
+  if(REDUCE){p.ts=10*per(p.L,p.ang)}else await new Promise(r=>{const c=()=>p.n>=10?r():setTimeout(c,30);c()});A.stop();const v=fill(k);render();await wait(500);return v};
+ const vals=[];
+ P(['d1'],()=>{go('aim');A.aim(S.aimOpts.findIndex(o=>o.ok))});
+ P(['d2'],()=>{go('ident');S.identOrder.forEach(id=>{S.inp['id_'+id]=IDS[id];S.inp['fn_'+id]='fn_'+id});A.ident()});
+ P(['d3'],()=>{go('select');APP.forEach(a=>{if(a.need)S.bench.add(a.id)});A.bench();A.next()});
+ D.push({get say(){return vals[0]?['d4',...vals[0]]:['d4','…','…','…']},run:async()=>{vals[0]=await runTrial(0);S.say=['d4',...vals[0]];A.trec()}});
+ for(let k=1;k<7;k++)D.push({get say(){return vals[k]?['d5',k+1,LS7[k],...vals[k]]:['d5',k+1,LS7[k],'…','…','…']},run:async()=>{vals[k]=await runTrial(k);S.say=['d5',k+1,LS7[k],...vals[k]];A.trec()}});
+ const fit=()=>lsq(pts());
+ D.push({get say(){return ['d8',rd(fit().b,5)]},run:()=>{const L=fit();S.gl.h=[[5,rd(L.a0+L.b*5,3)],[75,rd(L.a0+L.b*75,3)]];S.inp.slope=String(rd((S.gl.h[1][1]-S.gl.h[0][1])/70,5));render();A.gline()}});
+ const gv=()=>{const s=num(S.rec.slope)||rd(fit().b,5),g=rd(FP/s,1);return [s,g,rd(Math.abs(g-980)/980*100,2)]};
+ D.push({get say(){return ['d9',...gv()]},run:()=>{const [s,g,pe]=gv();Object.assign(S.inp,{rel:'rel_lin',g:String(g),gu:'cm/s²',pe:String(pe),aq:'aq_ok'});A.gcheck()}});
+ P(['d10'],()=>{ERRS.forEach((e,i)=>S.inp['e'+i]=e.c);A.errs()});
+ P(['d11'],()=>{});return D}
+
+/* ---------- lesson ---------- */
+const LS={i:0,q:{},r:{},ck:{}};
+try{const s=JSON.parse(localStorage.getItem('exp10lesson')||'null');if(s){LS.i=s.i||0;LS.ck=s.ck||{}}}catch(e){}
+function saveLS(){try{localStorage.setItem('exp10lesson',JSON.stringify({i:LS.i,ck:LS.ck}))}catch(e){}}
+const PST=(L,ang)=>({pen:{L,ang,ph:'idle'}});
+const LES=[
+{h:['Today: swing a pendulum, find g','اليوم: نأرجح بندول ونطلع g'],b:[`<ol class="big"><li>A small sphere on a string swings.</li><li>Time <b>10 oscillations</b> → period <b>T</b>.</li><li>Change the length <b>L</b> (10 → 70 cm).</li><li>Graph → <b>g</b>.</li></ol>`,`<ol class="big"><li>كرة صغيرة على خيط تتأرجح.</li><li>وقّت <b>10 اهتزازات</b> ← الزمن الدوري <b>T</b>.</li><li>غيّر الطول <b>L</b> (10 ← 70 cm).</li><li>الرسم ← <b>g</b>.</li></ol>`],v:()=>`<figure class="inst"><svg viewBox="0 0 600 520">${sceneSVG(PST(50,10))}</svg></figure>`},
+{h:['One oscillation = there and back','الاهتزازة = رايح وراجع'],b:[`<ul class="big"><li>Start at one side → other side → <b>back to the start</b> = 1 oscillation.</li><li><b>T</b> = time of ONE oscillation.</li></ul><p class="key">T = t ÷ n = t ÷ 10</p>`,`<ul class="big"><li>من طرف ← للطرف الثاني ← <b>رجوع لنقطة البداية</b> = اهتزازة وحدة.</li><li><b>T</b> = زمن اهتزازة وحدة.</li></ul><p class="key">${F('T = t ÷ n = t ÷ 10')}</p>`],
+ quiz:{q:['10 oscillations take 14.20 s. T = ?','10 اهتزازات أخذت 14.20 s. كم T؟'],o:['14.20 s','1.420 s','142.0 s'],ok:1,why:['T = 14.20 ÷ 10 = 1.420 s.','T = 14.20 ÷ 10 = 1.420 s.']}},
+{h:['The formula','القانون'],b:[`<p class="key">T = 2π √(L ÷ g)</p><ul class="big"><li>Square both sides:</li></ul><p class="key">T² = (4π² ÷ g) × L</p>`,`<p class="key">${F('T = 2π √(L ÷ g)')}</p><ul class="big"><li>نربّع الطرفين:</li></ul><p class="key">${F('T² = (4π² ÷ g) × L')}</p>`],
+ rv:[['So T² against L is a straight line.','يعني T² مقابل L خط مستقيم.'],['slope = 4π² ÷ g  →  g = 4π² ÷ slope',F('slope = 4π² ÷ g  →  g = 4π² ÷ slope')],['With π = 3.14: 4π² = 39.44',F('π = 3.14 → 4π² = 39.44')]]},
+{h:['The apparatus','الأدوات'],b:[`<ul class="big"><li><b>Simple pendulum</b> (sphere + light string).</li><li><b>Support stand</b>.</li><li><b>Metric ruler</b> for L.</li><li><b>Stop watch</b> for t.</li></ul>`,`<ul class="big"><li><b>Simple pendulum</b> (كرة + خيط خفيف).</li><li><b>Support stand</b>.</li><li><b>Metric ruler</b> لـ L.</li><li><b>Stop watch</b> لـ t.</li></ul>`],
+ v:()=>`<div class="mission">${['pend','stand','ruler','watch'].map(id=>`<div class="mi">${PIC[id]}<div style="font-size:14px">${IDS[id]}</div></div>`).join('')}</div>`,
+ quiz:{q:['Do you need a balance to weigh the sphere?','تحتاج ميزان توزن فيه الكرة؟'],o:['Yes','No'],ok:1,why:['No — T does not depend on the mass.','لا — T ما تعتمد على الكتلة.']}},
+{h:['L goes to the CENTER','L توصل لمركز الكرة'],b:[`<ul class="big"><li>L = from the <b>point of suspension</b> …</li><li>… to the <b>center</b> of the sphere.</li><li>Not the top, not the bottom.</li></ul>`,`<ul class="big"><li>L = من <b>نقطة التعليق</b> …</li><li>… إلى <b>مركز</b> الكرة.</li><li>مو أعلاها ولا أسفلها.</li></ul>`],
+ v:()=>`<figure class="inst"><svg viewBox="0 0 260 300">${zoomSVG(PST(30,0))}</svg></figure>`,
+ quiz:{q:['The bottom of the sphere is at 31.0 cm, radius 1.0 cm. L = ?','أسفل الكرة عند 31.0 cm، ونصف القطر 1.0 cm. كم L؟'],o:['31.0 cm','30.0 cm','32.0 cm'],ok:1,why:['Center = bottom − radius = 31.0 − 1.0 = 30.0 cm.','المركز = الأسفل − نصف القطر = 31.0 − 1.0 = 30.0 cm.']}},
+{h:['Small angle (< 15°)','زاوية صغيرة (⁦< 15°⁩)'],b:[`<ul class="big"><li>Pull the sphere aside by a <b>small</b> angle.</li><li>Why? Only then <b>sin θ ≈ θ</b> → simple harmonic motion.</li><li>Then T = 2π√(L/g) is true (Q6).</li></ul>`,`<ul class="big"><li>اسحب الكرة لجنب بزاوية <b>صغيرة</b>.</li><li>ليش؟ بس كذا <b>sin θ ≈ θ</b> ← حركة توافقية بسيطة.</li><li>وقتها يصح T = 2π√(L/g) (سؤال 6).</li></ul>`],
+ v:()=>`<div class="pair"><figure class="inst"><svg viewBox="0 0 600 520">${sceneSVG(PST(60,10))}</svg><figcaption class="okc">10° ✓</figcaption></figure><figure class="inst"><svg viewBox="0 0 600 520">${sceneSVG(PST(60,35))}</svg><figcaption class="noc">35° ✗</figcaption></figure></div>`,
+ quiz:{q:['A big angle makes T…','الزاوية الكبيرة تخلّي T…'],o:['a bit too long','a bit too short','no change'],ok:0,why:['T gets a bit longer → g comes out too small.','T تطول شوي ← g تطلع أصغر.']}},
+{h:['Steps a–c: one trial','الخطوات a–c: محاولة وحدة'],b:[`<ol class="big"><li>Set L (to the center).</li><li>Small angle, release.</li><li>Start the stopwatch, count <b>10</b>, stop.</li><li>T = t ÷ 10, T² = T × T.</li><li>Repeat for L = 10, 20 … 70 cm.</li></ol>`,`<ol class="big"><li>اضبط L (للمركز).</li><li>زاوية صغيرة، وأطلق.</li><li>شغّل الساعة، عدّ <b>10</b>، وأوقف.</li><li>T = t ÷ 10، و T² = T × T.</li><li>كرّر لـ L = 10، 20 … 70 cm.</li></ol>`],
+ v:()=>`<div class="scroll" dir="ltr"><table><thead><tr><th>L (cm)</th><th>t (s)</th><th>T (s)</th><th>T² (s²)</th></tr></thead><tbody><tr><td class="num">10</td><td class="num">6.35</td><td class="num">0.635</td><td class="num">0.403</td></tr><tr><td class="num">20</td><td class="num">8.98</td><td class="num">0.898</td><td class="num">0.806</td></tr><tr><td class="num">…</td><td></td><td></td><td></td></tr></tbody></table></div>`},
+{h:['Steps d–e: graph and g','الخطوات d–e: الرسم و g'],b:[`<ul class="big"><li>T² on the <b>y-axis</b>, L on the <b>x-axis</b>.</li><li>Straight line → slope (s²/cm).</li><li><b>g = 39.44 ÷ slope</b> in cm/s².</li></ul>`,`<ul class="big"><li>T² على محور <b>y</b>، و L على محور <b>x</b>.</li><li>خط مستقيم ← الميل (s²/cm).</li><li><b>g = 39.44 ÷ الميل</b> بوحدة cm/s².</li></ul>`],
+ v:()=>`<figure class="inst"><svg viewBox="0 0 600 400">${graphSVG({rows:LS7.map(L=>({T2:String(rd(L*0.04025,3))})),gl:{h:[[5,0.2],[75,3.02]]}})}</svg></figure>`,
+ rv:[['slope = (3.02 − 0.20) ÷ (75 − 5) = 0.0403 s²/cm',F('slope = (3.02 − 0.20) ÷ (75 − 5) = 0.0403 s²/cm')],['g = 39.44 ÷ 0.0403 = 978.7 cm/s²',F('g = 39.44 ÷ 0.0403 = 978.7 cm/s²')],['% error = |978.7 − 980| ÷ 980 × 100 = 0.13%',F('% error = |978.7 − 980| ÷ 980 × 100 = 0.13%')]],
+ quiz:{q:['Q4: the relation between T² and L is…','سؤال 4: العلاقة بين T² و L…'],o:['Linear (direct)','Inverse','No relation'],ok:0,why:['A straight line through the origin → T² ∝ L.','خط مستقيم من الأصل ← T² تتناسب طردياً مع L.']}},
+{h:['Sources of error — 3 types (Q7)','مصادر الخطأ — 3 أنواع (سؤال 7)'],b:[`<ul class="big"><li><b>Personal</b> = from <b>you</b>: careless reading, counting, recording.</li><li><b>Systematic</b> = from the <b>instrument or method</b>: always the same way.</li><li><b>Random</b> = <b>unpredictable</b>: sometimes up, sometimes down.</li></ul>`,`<ul class="big"><li><b>Personal</b> (شخصي) = <b>منك</b>: قراءة أو عدّ أو تسجيل بإهمال.</li><li><b>Systematic</b> (منتظم) = من <b>الأداة أو الطريقة</b>: دائماً بنفس الاتجاه.</li><li><b>Random</b> (عشوائي) = <b>ما تتوقعه</b>: مرة فوق ومرة تحت.</li></ul>`],
+ v:()=>`<div class="tri">${['P','S','R'].map(c=>`<div class="mi"><div>${esc(L2(CATL[c]))}</div><ul>${ERRS.filter(x=>x.c===c).map(x=>`<li>${esc(L2(x.s))}</li>`).join('')}</ul></div>`).join('')}</div>`,
+ quiz:{q:['Reaction time on the stopwatch is which type?','زمن ردّ الفعل على الساعة من أي نوع؟'],o:['Personal','Systematic','Random'],ok:2,why:['Sometimes late, sometimes early — Random.','مرة متأخر ومرة بدري — Random.']}},
+{h:['Your exam checklist','قائمة الامتحان حقّتك'],b:[`<p class="big">Tick each one when you can do it without looking.</p>`,`<p class="big">علّم على كل وحدة لما تقدر تسويها بدون ما تشوف.</p>`],
+ ck:[['Write the purpose','اكتب الهدف (Purpose)'],['Pick the 4 items','اختر الأدوات الأربع'],['L from suspension point to the CENTER','L من نقطة التعليق للمركز'],['Angle smaller than 15°','زاوية أصغر من 15°'],['Time exactly 10 oscillations','وقّت 10 اهتزازات بالضبط'],['T = t ÷ 10, T² = T × T','T = t ÷ 10، و T² = T × T'],['Graph T² against L; slope from 2 points on the line','ارسم T² مقابل L؛ والميل من نقطتين على الخط'],['g = 39.44 ÷ slope (cm/s²)','g = 39.44 ÷ الميل (cm/s²)'],['% error = |g − 980| ÷ 980 × 100','نسبة الخطأ = |g − 980| ÷ 980 × 100'],['Sort sources of error: Personal / Systematic / Random','صنّف مصادر الخطأ: Personal / Systematic / Random']]}];
+function lessonHTML(){const n=LES.length,i=LS.i,c=LES[i];let side='',txt=L2(c.b);if(c.v)side+=c.v();
+ if(c.rv){const k=LS.r[i]||0;side+=`<ol class="rv">${c.rv.slice(0,k).map(l=>`<li>${L2(l)}</li>`).join('')}</ol>${k<c.rv.length?`<div class="btns"><button class="go" data-a="lreveal">${esc(t('reveal'))} (${k+1}/${c.rv.length})</button></div>`:''}`}
+ if(c.quiz){const q=c.quiz,pk=LS.q[i];txt+=`<div class="quiz"><p class="tag">${esc(t('qcheck'))}</p><p class="q">${esc(L2(q.q))}</p><div class="btns" dir="ltr">${q.o.map((o,j)=>`<button class="${pk===j?(j===q.ok?'okb':'nob'):''}" data-a="lq" data-v="${j}">${o}</button>`).join('')}</div>${pk!=null?(pk===q.ok?`<p class="okt">✓ ${esc(L2(q.why))}</p>`:`<p class="not">✗ ${esc(t('tryagain'))}</p>`):''}</div>`}
+ if(c.ck)txt+=`<div class="errs">${c.ck.map((x,j)=>`<label><input type="checkbox" data-k="lk${j}" ${LS.ck['lk'+j]?'checked':''}>${esc(L2(x))}</label>`).join('')}</div>`;
+ const last=i===n-1;return `<div class="lhead"><span class="tag">${esc(t('lcount',i+1,n))}</span><div class="pbar"><i style="width:${(i+1)/n*100}%"></i></div></div><div class="ldots">${LES.map((x,j)=>`<button class="dot ${j===i?'on':j<i?'d':''}" data-a="lgo" data-v="${j}" aria-label="${j+1}"></button>`).join('')}</div>
+ <article class="lcard"><h2>${esc(L2(c.h))}</h2><div class="l2"><div class="ltext">${txt}</div><div class="lvis">${side}</div></div></article>
+ <div class="btns lnav"><button data-a="lprev" ${i===0?'disabled':''}>${esc(t('lback'))}</button>${last?`<button class="go" data-a="tab" data-v="demo">${esc(t('ldemo'))}</button><button class="go" data-a="tab" data-v="guided">${esc(t('lguided'))}</button>`:`<button class="go" data-a="lnext">${esc(t('lnext'))}</button>`}</div>`}
+function renderLesson(){LS.i=clamp(LS.i,0,LES.length-1);$('#lesson').innerHTML=lessonHTML();saveLS()}
+function lgoto(i){LS.i=i;renderLesson();$('#lesson').scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'})}
+Object.assign(A,{lnext(){if(LS.i<LES.length-1)lgoto(LS.i+1)},lprev(){if(LS.i>0)lgoto(LS.i-1)},lgo(v){lgoto(+v)},lq(v){LS.q[LS.i]=+v;renderLesson()},lreveal(){LS.r[LS.i]=(LS.r[LS.i]||0)+1;renderLesson()}});
+
+/* ---------- language & events ---------- */
+function applyLang(){const h=document.documentElement;h.lang=LANG;h.dir=LANG==='ar'?'rtl':'ltr';renderLesson()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(!f)return;if(S&&S.mode==='demo'&&!['tab','restart','dnext','close','lang'].includes(b.dataset.a)&&!$('#lab').hidden){info(['demoGuard']);return}f(b.dataset.v,b)});
+const onInput=e=>{const el=e.target,k=el.dataset&&el.dataset.k;if(k&&k.startsWith('lk')){LS.ck[k]=el.checked;saveLS();return}if(!k||!S)return;S.inp[k]=el.value;if(/^[tTQ]\d$/.test(k))$('#tables').innerHTML=tablesHTML();applyGlow()};
+document.addEventListener('input',onInput);document.addEventListener('change',onInput);
+document.addEventListener('keydown',e=>{if($('#learn').hidden||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;const r=LANG==='ar';if(e.key===(r?'ArrowLeft':'ArrowRight'))A.lnext();else if(e.key===(r?'ArrowRight':'ArrowLeft'))A.lprev()});
+let drag=null;
+document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('[data-drag]');if(!g||!S||S.mode==='demo'||S.st!=='graph')return;drag={i:+g.dataset.drag.slice(1),svg:g.ownerSVGElement};e.preventDefault()});
+document.addEventListener('pointermove',e=>{if(!drag)return;const m=drag.svg.getScreenCTM();if(!m)return;const p=drag.svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());
+ const L=clamp(rd((q.x-60)/6.5,1),0,80),v=clamp(rd((360-q.y)/110,3),0,3),h=S.gl.h,o=h[1-drag.i];if(Math.abs(L-o[0])<5)return;h[drag.i]=[L,v];drawInst()});
+document.addEventListener('pointerup',()=>{drag=null});
+applyLang();newRun('guided');
+}
+</script>
+</body>
+</html>

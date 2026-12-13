@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exp 2 Force Table Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient lab instructor — plain words, practical, encouraging, exact about numbers
+   IDEA: the student's own lab manual, highlighted in yellow, lying open on a black epoxy lab bench
+   PICTURE: the working instruments themselves — vernier caliper, micrometer, ruler, wooden disk — large, with magnified scales
+   COLOUR and TYPE: white paper, bench black #1b1f22, highlighter yellow #ffe14a, brushed steel; Source Sans 3 / IBM Plex Sans Arabic + IBM Plex Mono for readings
+   LAYOUT: bench band with mode tabs; instrument stage + data tables/procedure side column; stacks below 960px; full RTL in Arabic */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15181b,#e8eaec);--mut:light-dark(#596068,#9ba3ab);--line:light-dark(#dde1e5,#2c3136);--card:light-dark(#f3f4f5,#1a1d20);--bench:#1b1f22;--hi:#ffe14a;--ok:light-dark(#137a43,#57c98c);--no:light-dark(#c42d1e,#ff8070)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html[lang=ar] [data-l=en],html:not([lang=ar]) [data-l=ar]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Sans 3","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--bench);color:#eef0f2;padding:clamp(22px,3.5vw,44px) max(5vw,16px) 0}
+.top .in{max-width:1320px;margin:0 auto}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.kick{font-size:14px;color:#aab2b9;margin:0}
+.langb{background:var(--hi);color:#15181b;border:0;font-weight:700;border-radius:999px;padding:8px 18px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h1 mark{background:linear-gradient(transparent 14%,var(--hi) 14%,var(--hi) 90%,transparent 90%);color:#15181b;padding:0 .12em}
+.aim{max-width:68ch;color:#cdd3d8;margin:0 0 12px;font-size:17px}
+.badge{display:inline-block;font-size:13px;border:1px solid #4a5258;border-radius:999px;padding:3px 12px;color:#dde2e6}
+.tabs{display:flex;gap:4px;margin-top:22px;overflow-x:auto}
+.tabs button{background:transparent;color:#cfd5da;border:0;border-radius:12px 12px 0 0;padding:12px 18px;font-weight:700;font-size:16px;min-height:46px;cursor:pointer;flex:none}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+main{padding:clamp(18px,3vw,36px) max(5vw,16px) 64px;max-width:1320px;margin:0 auto}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:28px 0 10px;text-wrap:balance}
+h2.st{margin-top:6px}
+h3{font-size:19px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--mut)}
+button:disabled{opacity:.45;cursor:default}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+input,select{font:16px "IBM Plex Mono",monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+input[inputmode]{direction:ltr;text-align:left}
+input[type=range]{direction:ltr;padding:0}
+select{font-family:"Source Sans 3","IBM Plex Sans Arabic",sans-serif}
+input:disabled{background:var(--card)}
+svg{direction:ltr}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;margin:12px 0}
+.fields label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.fields label.tb input{background:color-mix(in srgb,var(--hi) 35%,var(--bg))}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+@media(max-width:960px){.lab{grid-template-columns:minmax(0,1fr)}}
+.side{display:grid;gap:18px}
+@media(min-width:961px){.side{position:sticky;top:12px}}
+.mb{background:var(--card);border-radius:14px;padding:14px 16px;border-inline-start:6px solid var(--hi)}
+.mb.exam{border-inline-start-color:var(--ink)}
+.tag{font-size:13px;font-weight:700;color:var(--mut);margin:0 0 4px}
+.say{font-size:17px;margin:0}
+.hint{margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--hi) 28%,var(--bg))}
+#fb{margin:12px 0;min-height:10px}
+#fb p{display:flex;gap:10px;align-items:flex-start;margin:0 0 6px;padding:8px 12px;border-radius:10px;background:var(--card)}
+#fb p span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+#fb p.ok span{background:var(--ok)}#fb p.no span{background:var(--no)}#fb p.nt span{background:var(--mut)}
+#fb p.no{outline:1px solid color-mix(in srgb,var(--no) 45%,transparent)}
+figure.inst{margin:0 0 10px;background:var(--card);border-radius:14px;padding:10px}
+figure.inst svg{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+svg.drag{touch-action:none}
+.svgt{fill:var(--ink);font-family:"Source Sans 3","IBM Plex Sans Arabic",sans-serif}
+.hl{filter:drop-shadow(0 0 5px #ffe14a) drop-shadow(0 0 2px #ffe14a)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{text-align:start;padding:12px 14px}
+.opt.good{border:2px solid var(--ok)}.opt.bad{border:2px solid var(--no)}.opt.pick{border:2px solid var(--ink)}
+.choice,.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.pick{display:grid;gap:4px;justify-items:center;text-align:center;font-weight:600;padding:10px}
+.pick .pic svg{width:120px;height:70px}
+.pick.on{border:2px solid var(--ink);background:color-mix(in srgb,var(--hi) 40%,var(--card))}
+.idc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.idc .card{background:var(--card);border-radius:14px;padding:12px;display:grid;gap:8px}
+.idc svg{width:100%;height:90px}
+.errs label{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--card);margin-bottom:6px;min-height:44px;cursor:pointer}
+.errs input{width:22px;height:22px;min-height:0;flex:none}
+.sl{margin:0;padding-inline-start:22px;font-size:14px}
+.sl li{padding:2px 0;color:var(--mut)}
+.sl li.d{color:var(--ok)}
+.sl li.c{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--hi) 45%,transparent);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:start;font-weight:700;margin-bottom:6px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:start}
+th{background:var(--card);font-size:14px}
+td.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap;direction:ltr}
+td.act{background:var(--hi);color:#15181b}
+tr.off td{opacity:.35}
+tr.mean td{font-weight:700}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.q{font-weight:700;font-size:17px}
+.rec{font-weight:600}
+#rep{position:fixed;inset:0;background:rgba(10,12,14,.62);display:grid;place-items:center;padding:16px;z-index:9}
+#rep[hidden]{display:none}
+.rc{background:var(--bg);border-radius:18px;max-width:820px;width:100%;max-height:92vh;overflow:auto;padding:clamp(18px,3vw,32px)}
+.score{font:800 clamp(52px,9vw,84px)/1 "Source Sans 3",sans-serif;direction:ltr;text-align:start}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.bar .t{height:10px;background:var(--card);border-radius:5px;overflow:hidden;margin-top:3px}
+.bar .t i{display:block;height:100%;background:var(--ink)}
+.bar b{text-align:end;font-family:"IBM Plex Mono",monospace;font-size:14px;direction:ltr}
+.verdict{padding:12px 14px;border-radius:12px;font-weight:700;margin:14px 0}
+.good-l li{color:var(--ok)}.bad-l li{color:var(--no)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lgrid .card{background:var(--card);border-radius:14px;padding:12px}
+.lgrid svg{width:100%;height:100px}
+.lgrid h4{margin:6px 0 2px;font-size:17px}
+.f{font-family:"IBM Plex Mono",monospace;font-size:15px;direction:ltr;unicode-bidi:isolate}
+.note{border-inline-start:6px solid var(--hi);background:var(--card);padding:12px 14px;border-radius:10px;margin:12px 0}
+.walk{padding-inline-start:22px}.walk li{margin-bottom:8px}
+.scroll{overflow-x:auto}
+.pairT{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px}@media(max-width:760px){.pairT{grid-template-columns:minmax(0,1fr)}}
+.defs{display:grid;gap:6px;margin:0 0 12px}.def{margin:0;padding:8px 12px;border-radius:10px;background:var(--card);font-size:15px}
+.erow{background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px;border:2px solid transparent}.erow p{margin:0 0 8px}.erow.okr{border-color:var(--ok)}.erow.nor{border-color:var(--no)}
+.seg3{display:flex;flex-wrap:wrap;gap:6px}.seg3 button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tri .mi{font-size:16px;text-align:start}.tri ul{margin:6px 0 0;padding-inline-start:18px;font-weight:400;font-size:15px}
+
+#lesson{max-width:1120px}
+.lhead{display:flex;align-items:center;gap:12px;margin-bottom:8px}.lhead .tag{margin:0;white-space:nowrap}
+.pbar{flex:1;height:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--hi);transition:width .3s}
+#lesson .pbar{background:var(--card)}
+.ldots{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.dot{width:22px;height:22px;min-height:0;padding:0;border-radius:50%;background:var(--line);border:0}.dot.d{background:var(--ok)}.dot.on{background:var(--hi);outline:2px solid var(--ink)}
+.lcard{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,32px);border-inline-start:8px solid var(--hi)}
+.lcard h2{margin-top:0}
+.l2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:start}
+@media(max-width:820px){.l2{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:19px;line-height:1.85}.big li{margin-bottom:8px}
+.key{font:600 19px/1.5 "IBM Plex Mono",monospace;background:color-mix(in srgb,var(--hi) 45%,var(--bg));color:var(--ink);display:table;padding:6px 14px;border-radius:10px;margin:6px 0;unicode-bidi:plaintext}
+.warn{background:color-mix(in srgb,var(--no) 14%,var(--bg));padding:10px 14px;border-radius:10px;font-weight:600}
+.lvis svg{width:100%;height:auto;display:block}
+.lvis figure.inst,.lvis .mi{background:var(--bg)}
+.mission{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.mi{border-radius:14px;padding:12px;text-align:center;font-size:20px;font-weight:700}.mi svg{height:80px}
+.cl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.okc{color:var(--ok);font-weight:700;text-align:center}.noc{color:var(--no);font-weight:700;text-align:center}
+.rv{font:17px/1.9 "IBM Plex Mono",monospace;padding-inline-start:24px}.rv li{unicode-bidi:plaintext;margin-bottom:4px}
+.quiz,.prac{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.okb{border:2px solid var(--ok)!important}.nob{border:2px solid var(--no)!important}
+.okt{color:var(--ok);font-weight:700}.not{color:var(--no);font-weight:700}
+.ref{margin-top:40px;border-top:1px solid var(--line);padding-top:8px}
+.ref summary{font-weight:700;font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.lnav{margin-top:16px}.lnav button{min-width:130px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:14px;padding:4px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.chip.d{color:var(--ok);border-color:var(--ok)}.chip.c{background:var(--hi);color:#15181b;border-color:var(--hi);font-weight:700}
+.mb .say{font-size:19px;font-weight:600}
+.whyb{background:transparent;border:1px dashed var(--mut);min-height:36px;padding:4px 12px;font-size:14px}
+.why{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--bg)}
+.glow{outline:3px solid var(--hi)!important;outline-offset:3px;box-shadow:0 0 0 8px color-mix(in srgb,var(--hi) 35%,transparent)!important;border-radius:10px}
+@media(prefers-reduced-motion:no-preference){.glow{animation:glw 1.3s ease-in-out infinite}@keyframes glw{50%{box-shadow:0 0 0 2px color-mix(in srgb,var(--hi) 20%,transparent)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset=".55" stop-color="#c3c9ce"/><stop offset="1" stop-color="#9aa2a9"/></linearGradient>
+<radialGradient id="tbl" cx=".45" cy=".4" r=".8"><stop offset="0" stop-color="#f1f3f5"/><stop offset="1" stop-color="#cfd5da"/></radialGradient>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker>
+</defs></svg>
+
+<header class="top"><div class="in">
+<div class="toprow"><p class="kick">Experimental Lab Physics 281 · <span data-l="en">Practical exam trainer</span><span data-l="ar">مدرّب الامتحان العملي</span></p>
+<button class="langb" data-a="lang" lang="ar"><span data-l="en">العربية</span><span data-l="ar">English</span></button></div>
+<h1 dir="ltr" style="text-align:start">Experiment # 2 · <mark>Vectors, Force Table</mark></h1>
+<p class="aim"><b><span data-l="en">Purpose:</span><span data-l="ar">الهدف (Purpose):</span></b> <span dir="ltr">to verify the parallelogram law of vector addition by using a force table.</span></p>
+<span class="badge"><span data-l="en">All readings here are simulated — they are not real laboratory readings</span><span data-l="ar">جميع القراءات هنا محاكاة — وليست قراءات مختبر حقيقية</span></span>
+<nav class="tabs" role="tablist">
+<button role="tab" data-a="tab" data-v="learn" aria-selected="true"><span data-l="en">1 · Start here</span><span data-l="ar">1 · ابدأ هنا (الشرح)</span></button>
+<button role="tab" data-a="tab" data-v="demo" aria-selected="false"><span data-l="en">2 · Demonstration</span><span data-l="ar">2 · عرض توضيحي</span></button>
+<button role="tab" data-a="tab" data-v="guided" aria-selected="false"><span data-l="en">3 · Guided practice</span><span data-l="ar">3 · تدريب موجّه</span></button>
+<button role="tab" data-a="tab" data-v="exam" aria-selected="false"><span data-l="en">4 · Practical exam</span><span data-l="ar">4 · الامتحان العملي</span></button>
+</nav></div></header>
+
+<main>
+<section id="learn"><div id="lesson"></div>
+<details class="ref"><summary><span data-l="en">Full reference — formulas and the manual's answer sheet</span><span data-l="ar">المرجع الكامل — القوانين وورقة الإجابة في الدليل</span></summary>
+<div class="scroll"><table>
+<thead><tr><th><span data-l="en">Quantity</span><span data-l="ar">الكمية</span></th><th><span data-l="en">Formula</span><span data-l="ar">القانون</span></th><th><span data-l="en">Unit</span><span data-l="ar">الوحدة</span></th></tr></thead>
+<tbody>
+<tr><td><span data-l="en">x-component</span><span data-l="ar">المركّبة x</span></td><td class="f">Fx = F cos θ</td><td>g</td></tr>
+<tr><td><span data-l="en">y-component</span><span data-l="ar">المركّبة y</span></td><td class="f">Fy = F sin θ</td><td>g</td></tr>
+<tr><td><span data-l="en">Resultant components</span><span data-l="ar">مركّبات المحصّلة</span></td><td class="f">FRx = F1 cosθ1 + F2 cosθ2<br>FRy = F1 sinθ1 + F2 sinθ2</td><td>g</td></tr>
+<tr><td><span data-l="en">Resultant magnitude</span><span data-l="ar">مقدار المحصّلة</span></td><td class="f">FR = √(FRx² + FRy²)</td><td>g</td></tr>
+<tr><td><span data-l="en">Resultant direction (from +x, counter-clockwise)</span><span data-l="ar">اتجاه المحصّلة (من +x عكس عقارب الساعة)</span></td><td class="f">θ = tan⁻¹(FRy / FRx)</td><td>°</td></tr>
+<tr><td><span data-l="en">Equilibrant</span><span data-l="ar">القوة الموازِنة</span></td><td class="f">FE = FR , θE = θR ± 180°</td><td>g , °</td></tr>
+</tbody></table></div>
+<div class="note"><span data-l="en">Forces are written in grams (“a 100 g force”) as in the manual. Each mass hanger is 50 g and is <b>included</b> in the total. The manual prints F1y = F2 sinθ1 — its own next line (FRy = F1 sinθ1 + …) shows it is F1 sinθ1, and the simulator uses that.</span><span data-l="ar">القوى مكتوبة بالجرام («قوة 100 g») مثل الدليل. كل حامل أثقال وزنه 50 g وهو <b>محسوب</b> ضمن المجموع. الدليل كاتب F1y = F2 sinθ1 — لكن سطره اللي بعده (FRy = F1 sinθ1 + …) يبيّن إنها F1 sinθ1، والمحاكاة تستخدمها كذا.</span></div>
+<h3><span data-l="en">Answer sheet questions (manual p. 14)</span><span data-l="ar">أسئلة ورقة الإجابة (الدليل ص 14)</span></h3>
+<ol class="walk" dir="ltr" style="text-align:start"><li>The aim.</li><li>Magnitude and direction of the equilibrant found by the force table.</li><li>Magnitude and direction of the resultant found by the force table.</li><li>Resultant by the graphical method.</li><li>Resultant by the component method.</li></ol>
+</details>
+</section>
+
+<section id="lab" hidden>
+<div class="lab">
+<div>
+<div id="modebar"></div>
+<div id="fb" aria-live="polite"></div>
+<div id="stage" class="panel"></div>
+</div>
+<aside class="side">
+<div id="tables" class="panel"></div>
+<div id="steps" class="panel"></div>
+</aside>
+</div>
+</section>
+</main>
+<div id="rep" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rd=(x,n)=>Math.round(x*10**n)/10**n;
+const num=v=>{v=String(v??'').trim().replace(',','.').replace('−','-').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));return v===''?NaN:Number(v)};
+const near=(a,b,t)=>Number.isFinite(a)&&Math.abs(a-b)<=t+1e-9;
+const angNear=(a,b,t)=>Number.isFinite(a)&&Math.abs(((a-b)%360+540)%360-180)<=t+1e-9;
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const md=a=>((a%360)+360)%360;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F=s=>'⁦'+s+'⁩';
+const DEG=Math.PI/180,TOL=6;
+let LANG='en';
+try{const l=localStorage.getItem('labLang')||localStorage.getItem('exp1lang');if(l==='ar')LANG='ar'}catch(e){}
+
+const TX={
+act:['Action recorded.','تم تسجيل الإجراء.'],cont:['Continue ▶','متابعة ◀'],choose:['— choose —','— اختر —'],check:['Check','تحقّق'],
+demoGuard:['This is the demonstration — press “Next step” to watch. Use Guided practice to do it yourself.','هذا عرض توضيحي — اضغط «الخطوة التالية» للمشاهدة. استخدم التدريب الموجّه لتنفّذها بنفسك.'],
+demoIntro:['Press “Start demonstration”. Each press does one real step on the force table and explains it.','اضغط «ابدأ العرض». كل ضغطة تنفّذ خطوة حقيقية على طاولة القوى وتشرحها.'],
+t_aim:['Purpose','الهدف (Purpose)'],t_ident:['Identify the apparatus','تعرّف على الأدوات'],t_select:['Select the apparatus','اختر الأدوات'],t_P1:['Force 1 (pulley P1)','القوة الأولى (البكرة P1)'],t_P2:['Force 2 (pulley P2)','القوة الثانية (البكرة P2)'],t_bal:['Find the equilibrant (pulley P3)','أوجد القوة الموازِنة (البكرة P3)'],t_rec:['Record: force table results','سجّل: نتائج طاولة القوى'],t_graph:['Graphical method','الطريقة البيانية (الرسم)'],t_comp:['Component method','طريقة المركّبات'],t_errors:['Sources of error','مصادر الخطأ'],t_submit:['Submit','التسليم'],
+aimQ:['What is the purpose of this experiment?','ما هو هدف هذه التجربة؟'],
+aimOk:['Correct: to verify the parallelogram law of vector addition by using a force table.','صحيح: التحقّق من قانون متوازي الأضلاع لجمع المتجهات باستخدام طاولة القوى.'],aimBad:['Not this one. Think: two forces, one ring, and adding arrows (vectors).','ليس هذا. فكّر: قوتين، حلقة وحدة، وجمع أسهم (متجهات).'],
+identQ:['Name each piece of apparatus and choose what it does.','اختر اسم كل أداة ووظيفتها.'],pic:['Picture {0}','الصورة {0}'],name:['Name','الاسم'],fnL:['What it does','وظيفتها'],
+idOk:['Picture {0}: {1} ✓','الصورة {0}: {1} ✓'],idBad:['Picture {0}: wrong name. {1}','الصورة {0}: الاسم غلط. {1}'],fOk:['Picture {0}: function ✓','الصورة {0}: الوظيفة ✓'],fBad:['Picture {0}: wrong function.','الصورة {0}: الوظيفة غلط.'],
+hn_table:['It is the round table with the 0–360° scale.','هي الطاولة الدائرية اللي عليها مقياس 0–360°.'],hn_pulley:['It is the small wheel that clamps on the rim.','هي العجلة الصغيرة اللي تنشبك على الحافة.'],hn_hanger:['It is the hook with a base for slotted masses.','هي الخطّاف اللي تحته قاعدة للأثقال.'],hn_prot:['It is the half-circle with degree marks.','هي نص الدائرة اللي عليها درجات.'],
+fn_table:['Holds the ring, peg and pulleys; its rim is the angle scale','تحمل الحلقة والمسمار والبكرات؛ وحافتها مقياس الزوايا'],fn_pulley:['Turns the string down at a chosen angle (clamped)','تحوّل الخيط لتحت عند زاوية محددة (مثبّتة)'],fn_hanger:['Holds the slotted masses — it is 50 g itself','تحمل الأثقال — ووزنها نفسها 50 g'],fn_prot:['Measures angles on the paper graph','تقيس الزوايا على الرسم في الورقة'],
+selQ:['Click every item this experiment needs, then put them on the bench.','اضغط على كل أداة تحتاجها التجربة، ثم ضعها على الطاولة.'],avail:['Available apparatus. ','الأدوات المتوفرة. '],bench:['Put on bench','ضعها على الطاولة'],
+benchOk:['All 8 items are correct: force table, pulleys + clamps, mass hangers, mass set, string, metric ruler, protractor and paper.','الأدوات الثمانية صحيحة: طاولة القوى، البكرات مع المشابك، حوامل الأثقال، طقم الأثقال، الخيط، المسطرة، المنقلة، والورقة.'],benchMiss:['You are missing {0} item(s).','ينقصك {0} من الأدوات.'],benchExtra:['Not used in this experiment: {0}.','غير مستخدمة في هذه التجربة: {0}.'],
+tblCap:['Force table from above. Drag the active pulley around the rim (or use the buttons). 0° is on the right; angles go counter-clockwise.','طاولة القوى من فوق. اسحب البكرة النشطة حول الحافة (أو استخدم الأزرار). الصفر على اليمين، والزوايا تزيد عكس عقارب الساعة.'],
+zoomCap:['Magnified angle scale at pulley {0} — the red line is the string.','تكبير مقياس الزاوية عند البكرة {0} — الخط الأحمر هو الخيط.'],
+hangCap:['Side view of the hangers. Each hanger is 50 g. Add up everything on it.','منظر جانبي للحوامل. كل حامل 50 g. اجمع كل اللي عليه.'],
+ringOk:['Ring: in the middle, not touching the peg','الحلقة: في المنتصف، ما تلمس المسمار'],ringBad:['Ring: pulled against the peg','الحلقة: مسحوبة وتلمس المسمار'],
+active:['Active pulley: {0}','البكرة النشطة: {0}'],clampB:['Tighten clamp','اشدد المشبك'],unclampB:['Loosen clamp','فُكّ المشبك'],hangB:['Hang a mass hanger (50 g)','علّق حامل أثقال (50 g)'],unhangB:['Remove hanger','شِل الحامل'],addL:['Add a slotted mass:','أضف ثقلاً:'],rmLast:['Remove last mass','شِل آخر ثقل'],doneP:['Done — check this force','تم — افحص هذي القوة'],chkBal:['Check balance','افحص الاتزان'],
+fE:['FE — equilibrant magnitude (g)','FE — مقدار القوة الموازِنة (g)'],tE:['θE — equilibrant direction (°)','θE — اتجاه القوة الموازِنة (°)'],fR:['FR — resultant magnitude (g)','FR — مقدار المحصّلة (g)'],tR:['θR — resultant direction (°)','θR — اتجاه المحصّلة (°)'],recB:['Record results','سجّل النتائج'],
+pLocked:['The clamp is tight. Loosen it before moving the pulley.','المشبك مشدود. فُكّه قبل ما تحرّك البكرة.'],noHanger:['Hang a mass hanger first — masses sit on the hanger.','علّق حامل الأثقال أول — الأثقال تنحط عليه.'],
+unclampLoad:['The pulley is not clamped — the weight would pull it along the rim. Clamp it first.','البكرة مو مثبّتة — الوزن راح يسحبها على الحافة. ثبّتها أول.'],
+cl_ok:['Pulley clamped before loading ✓','البكرة مثبّتة قبل التحميل ✓'],
+angOk:['Angle {0}° ✓ — the string is exactly on the mark.','الزاوية {0}° ✓ — الخيط على العلامة بالضبط.'],angBad:['The string is not on {0}°. Use the magnified scale: the red line must sit exactly on the {0} mark.','الخيط مو على {0}°. استخدم التكبير: الخط الأحمر لازم يكون على علامة {0} بالضبط.'],
+massOk:['Total {0} g ✓ (hanger 50 g included).','المجموع {0} g ✓ (والحامل 50 g محسوب).'],massHang:['That is {0} g in total — you forgot that the hanger itself is 50 g. The total must be {1} g.','هذا {0} g بالمجموع — نسيت إن الحامل نفسه 50 g. المجموع لازم {1} g.'],massBad:['The total on the hanger (with the 50 g hanger) must be {0} g.','المجموع على الحامل (مع الحامل 50 g) لازم يكون {0} g.'],
+needClamp:['Clamp the pulley first.','ثبّت البكرة أول.'],needLoad:['Hang the hanger and add the masses first.','علّق الحامل وأضف الأثقال أول.'],
+balOk:['Balanced ✓ — the ring sits in the middle and does not touch the peg.','متّزنة ✓ — الحلقة في المنتصف وما تلمس المسمار.'],balBad:['Not balanced yet — the ring still touches the peg.','مو متّزنة للحين — الحلقة لسّه تلمس المسمار.'],balDir:['The ring is being pulled toward about {0}°. Change P3’s angle or mass to cancel that pull.','الحلقة مسحوبة باتجاه {0}° تقريباً. غيّر زاوية P3 أو الثقل عشان تلغي هالسحب.'],
+balNeedP3:['Load pulley P3 first (clamp, hanger, masses).','جهّز البكرة P3 أول (تثبيت، حامل، أثقال).'],
+fill4:['Fill in all four boxes first.','املأ الخانات الأربع أول.'],
+fe_ok:['FE = {0} g ✓ — total on P3, including the hanger.','FE = {0} g ✓ — مجموع P3 مع الحامل.'],fe_hang:['You left out the 50 g hanger. FE is everything hanging on P3.','نسيت الحامل 50 g. FE هي كل اللي معلّق على P3.'],fe_bad:['FE is the total mass hanging on P3 (hanger + slotted masses).','FE هي مجموع الكتلة المعلّقة على P3 (الحامل + الأثقال).'],
+te_ok:['θE = {0}° ✓ — read from the scale at P3.','θE = {0}° ✓ — مقروءة من المقياس عند P3.'],te_bad:['θE is the angle of pulley P3 on the table scale. Look at the magnified scale.','θE هي زاوية البكرة P3 على مقياس الطاولة. شوف التكبير.'],
+fr_ok:['FR = FE ✓ — same size.','FR = FE ✓ — نفس المقدار.'],fr_bad:['FR has the same magnitude as FE.','FR لها نفس مقدار FE.'],
+tr_ok:['θR = θE − 180° ✓','θR = θE − 180° ✓'],tr_same:['FR points the opposite way to FE: subtract 180° from θE.','FR عكس اتجاه FE: اطرح 180° من θE.'],tr_bad:['θR = θE − 180°.','θR = θE − 180°.'],
+fin_ok:['Your force-table result is close to the calculated one ✓','نتيجة طاولة القوى قريبة من القيمة المحسوبة ✓'],fin_bad:['Your force-table result is far from the calculated value — re-check the balance.','نتيجتك بعيدة عن القيمة المحسوبة — راجع الاتزان.'],
+bal_k:['Ring balanced ✓','الحلقة متّزنة ✓'],bal_kb:['You recorded before the ring was balanced.','سجّلت قبل ما تتّزن الحلقة.'],
+gScale:['① Scale: 1 cm on paper =','① مقياس الرسم: 1 cm على الورقة ='],gF1:['② Draw F1 from the origin','② ارسم F1 من نقطة الأصل'],gF2:['③ Draw F2','③ ارسم F2'],gFR:['④ Draw FR','④ ارسم FR'],gMeas:['⑤ Measure FR','⑤ قِس FR'],
+lenL:['Length (cm)','الطول (cm)'],angL:['Angle (°)','الزاوية (°)'],drawB:['Draw','ارسم'],startL:['Start F2 at:','ابدأ F2 من:'],sOrig:['the origin','نقطة الأصل'],sHead:['the head of F1','رأس F1'],
+drawFR:['Draw FR from the tail of F1 to the head of F2','ارسم FR من ذيل F1 إلى رأس F2'],rulerB:['Place the ruler along FR','حط المسطرة على FR'],protB:['Place the protractor at the origin','حط المنقلة عند نقطة الأصل'],
+mLen:['FR length on paper (cm)','طول FR على الورقة (cm)'],mAng:['FR angle (°)','زاوية FR (°)'],mFR:['FR (g) = length × scale','FR (g) = الطول × المقياس'],mFE:['FE (g)','FE (g)'],mTE:['θE (°)','θE (°)'],checkG:['Check my graph results','افحص نتائج الرسم'],
+gCap:['Graph paper (1 square = 1 cm). Origin in the middle, 0° to the right.','ورقة رسم (المربع = 1 cm). الأصل في الوسط، والصفر لليمين.'],rzCap:['Ruler laid along FR — read where the arrow head is.','المسطرة على FR — اقرأ مكان رأس السهم.'],pzCap:['Protractor at the origin — the red line is FR.','المنقلة عند الأصل — الخط الأحمر هو FR.'],
+sc_ok:['Scale fits on the paper ✓','المقياس مناسب للورقة ✓'],sc_bad:['With this scale the arrows do not fit on the paper. Choose a bigger number of g per cm.','بهذا المقياس الأسهم ما تدخل في الورقة. اختر عدد g أكبر لكل cm.'],sc_need:['Choose a scale first.','اختر مقياس الرسم أول.'],
+g1_ok:['F1 drawn correctly ✓ (length = F1 ÷ scale).','F1 مرسومة صح ✓ (الطول = F1 ÷ المقياس).'],g1_bad:['F1: length must be F1 ÷ scale = {0} cm and the angle θ1.','F1: الطول لازم = F1 ÷ المقياس = {0} cm والزاوية θ1.'],g1_bad2:['F1: length = F1 ÷ scale, and the angle is θ1.','F1: الطول = F1 ÷ المقياس، والزاوية θ1.'],
+g2_ok:['F2 drawn correctly ✓','F2 مرسومة صح ✓'],g2_bad:['F2: length = F2 ÷ scale, angle θ2.','F2: الطول = F2 ÷ المقياس، والزاوية θ2.'],t2h_ok:['Tail-to-head ✓','الذيل على الرأس ✓'],t2h_bad:['The manual’s method: start F2 at the HEAD of F1 (tail-to-head).','طريقة الدليل: ابدأ F2 من رأس F1 (الذيل على الرأس).'],
+gNeed:['Draw the previous arrow first.','ارسم السهم اللي قبله أول.'],fillG:['Fill in all five boxes first.','املأ الخانات الخمس أول.'],
+gl_ok:['Length read correctly ✓','قراءة الطول صحيحة ✓'],gl_bad:['Read the ruler at the arrow head: whole cm + small mm lines.','اقرأ المسطرة عند رأس السهم: السنتيمترات + خطوط الملّيمتر.'],ga_ok:['Angle read correctly ✓','قراءة الزاوية صحيحة ✓'],ga_bad:['Read the protractor where the red FR line crosses it.','اقرأ المنقلة عند الخط الأحمر.'],
+gc_ok:['Converted with the scale ✓','التحويل بالمقياس صحيح ✓'],gc_bad:['FR (g) = length (cm) × scale (g per cm).','FR (g) = الطول (cm) × المقياس (g لكل cm).'],ge_ok:['Equilibrant from the graph ✓','الموازِنة من الرسم ✓'],ge_bad:['FE = FR, and θE = θR + 180°.','FE = FR، و θE = θR + 180°.'],
+gf_ok:['Graph result close to the calculated value ✓','نتيجة الرسم قريبة من القيمة المحسوبة ✓'],gf_bad:['Your graph result is far from the calculated value — check lengths and angles.','نتيجة الرسم بعيدة عن القيمة المحسوبة — راجع الأطوال والزوايا.'],
+compQ:['Write the components (g), then the resultant and the equilibrant. Use your calculator in DEG mode.','اكتب المركّبات (g)، ثم المحصّلة والموازِنة. استخدم الآلة الحاسبة على وضع DEG.'],checkC:['Check my calculation','افحص حساباتي'],fillC:['Fill in all ten boxes first.','املأ الخانات العشر أول.'],
+c_ok:['{0} ✓','{0} ✓'],c_rad:['{0}: your calculator is in RAD mode. Switch to DEG.','{0}: الآلة الحاسبة على RAD. حوّلها إلى DEG.'],c_bad:['{0}: use {1}.','{0}: استخدم {1}.'],c_typo:['F1y: use F1 sinθ1 (the manual’s F1y line has a typo — see its FRy line).','F1y: استخدم F1 sinθ1 (سطر F1y في الدليل فيه غلطة — شوف سطر FRy).'],
+c_quad:['θR: your calculator gives {0}°, but FRx is negative, so add 180°.','θR: الآلة تعطيك {0}°، لكن FRx سالبة، فأضف 180°.'],c_quad4:['θR: FRx > 0 and FRy < 0, so add 360° to the calculator angle.','θR: FRx موجبة و FRy سالبة، فأضف 360° لزاوية الآلة.'],c_mag:['FR = √(FRx² + FRy²).','FR = √(FRx² + FRy²).'],c_eq:['FE = FR, θE = θR + 180° (or − 180°).','FE = FR، θE = θR + 180° (أو − 180°).'],
+errQ:['Put each source of error in the right group.','حط كل مصدر خطأ في مجموعته الصحيحة.'],
+def_P:['Personal error — comes from the person: careless reading, recording or calculating.','Personal error (شخصي) — سببه الشخص نفسه: قراءة أو تسجيل أو حساب بإهمال.'],def_S:['Systematic error — comes from the instrument or the method: it pushes every result the same way.','Systematic error (منتظم) — سببه الأداة أو الطريقة: يزيح كل النتائج بنفس الاتجاه.'],def_R:['Random error — unpredictable: sometimes too big, sometimes too small. Repeating and averaging reduces it.','Random error (عشوائي) — ما تقدر تتوقعه: مرة أكبر ومرة أصغر. التكرار وأخذ المتوسط يقلّله.'],
+errWrong:['Not this group. Ask: is it the person? the instrument/method (always the same way)? or unpredictable?','مو هذي المجموعة. اسأل نفسك: سببه الشخص؟ ولا الأداة/الطريقة (دائماً بنفس الاتجاه)؟ ولا شي ما تتوقعه؟'],errAll:['Choose a group for every item first.','اختر مجموعة لكل عنصر أول.'],
+er_ok3:['All sources of error classified correctly ✓','صنّفت كل مصادر الخطأ صح ✓'],er_some:['{0} item(s) are in the wrong group — fix the red ones.','{0} في المجموعة الغلط — صحّح اللي بالأحمر.'],er_rep:['{0} of {1} sources of error were put in the wrong group (Personal / Systematic / Random).','{0} من {1} مصادر خطأ انحطّت في المجموعة الغلط (Personal / Systematic / Random).'],
+submitB:['Submit','تسليم'],s_demo:['The demonstration is complete. Open Guided practice to do it yourself.','انتهى العرض التوضيحي. افتح «التدريب الموجّه» لتنفّذها بنفسك.'],s_done:['You have finished every part. Submit to get your score out of 100 and a full report.','أنهيت جميع الأجزاء. سلّم لتحصل على درجتك من 100 وتقرير كامل.'],subExp:['Submit experiment','سلّم التجربة'],
+valsL:['Values:','القيم:'],valsMan:['Manual (100 g at 30°, 200 g at 155°)','الدليل (100 g عند 30°، 200 g عند 155°)'],valsNew:['New random values','قيم جديدة عشوائية'],
+givenL:['Given: F1 = {0} g at {1}° · F2 = {2} g at {3}°',`المعطى: ${F('F1 = {0} g , θ1 = {1}°')} · ${F('F2 = {2} g , θ2 = {3}°')}`],
+simNote:['Simulated readings — they change when you choose new values.','قراءات محاكاة — تتغيّر لما تختار قيم جديدة.'],sumT:['Your results','نتائجك'],
+examProg:['Exam progress','تقدّم الامتحان'],proc:['Procedure','خطوات العمل'],progress:['Progress {0}/{1} · mistakes so far: {2}','التقدّم {0}/{1} · الأخطاء حتى الآن: {2}'],restartB:['Restart experiment','أعد التجربة من البداية'],
+demoStep:['Demonstration · step {0} of {1}','العرض التوضيحي · الخطوة {0} من {1}'],startDemo:['Start demonstration ▶','ابدأ العرض ◀'],finished:['Finished','انتهى'],nextStep:['Next step ▶','الخطوة التالية ◀'],restartDemo:['Restart demo','أعد العرض'],
+examTag:['Practical exam','الامتحان العملي'],examTxt:['Work on your own: no hints and no right/wrong marks until you submit. Every action is recorded.','اعمل بمفردك: لا تلميحات ولا علامات صح/خطأ حتى تسلّم. كل إجراء يُسجَّل.'],
+stepOf:['Step {0} of {1}','الخطوة {0} من {1}'],nowDo:['Do this now','سوِّ هذا الحين'],glowNote:['The yellow glow shows what to touch next.','اللي يلمع بالأصفر هو اللي تلمسه الحين.'],whyQ:['Why?','ليش؟'],hintL:['Hint:','تلميح:'],showHint:['Show a hint','أظهر تلميحاً'],
+ss_set:['Angle + clamp','الزاوية + التثبيت'],ss_hang:['Hanger','الحامل'],ss_load:['Masses','الأثقال'],ss_check:['Check','افحص'],ss_center:['Ring centred','الحلقة بالوسط'],
+ss_scale:['Scale','المقياس'],ss_F1:['F1','F1'],ss_F2:['F2','F2'],ss_FR:['FR','FR'],ss_ruler:['Ruler + protractor','المسطرة + المنقلة'],ss_read:['Read + convert','اقرأ + حوّل'],
+i_aim:['Choose the correct purpose of this experiment.','اختر الهدف الصحيح لهذه التجربة.'],i_ident:['Choose the name and the job of each picture, then press Check.','اختر اسم ووظيفة كل صورة، ثم اضغط «تحقّق».'],i_sel:['Click the 8 items this experiment needs, then press “Put on bench”.','اضغط على الأدوات الثمانية اللي تحتاجها التجربة، ثم «ضعها على الطاولة».'],
+i_pang:['Move pulley {0} to {1}°. Line up the red line in the zoom exactly. Then press “Tighten clamp”.','حرّك البكرة {0} إلى {1}°. خلّ الخط الأحمر في التكبير على العلامة بالضبط. بعدين اضغط «اشدد المشبك».'],
+i_phang:['Press “Hang a mass hanger (50 g)”.','اضغط «علّق حامل أثقال (50 g)».'],i_pload:['Add masses until the TOTAL (hanger included) is {0} g.','أضف أثقال لين يصير المجموع (مع الحامل) {0} g.'],i_pdone:['Press “Done — check this force”.','اضغط «تم — افحص هذي القوة».'],
+i_bmove:['Move P3 to the side OPPOSITE the two strings, then tighten its clamp.','حرّك P3 للجهة المعاكسة للخيطين، بعدين اشدد المشبك.'],i_bload:['Change P3’s masses (and angle if needed) until the ring sits in the middle without touching the peg.','غيّر أثقال P3 (والزاوية إذا لزم) لين تصير الحلقة في الوسط وما تلمس المسمار.'],i_bcheck:['The ring looks centred. Press “Check balance”.','الحلقة شكلها بالوسط. اضغط «افحص الاتزان».'],
+i_rec:['Read FE (total on P3) and θE (scale at P3). Then FR = FE and θR = θE − 180°.','اقرأ FE (مجموع P3) و θE (المقياس عند P3). بعدين FR = FE و θR = θE − 180°.'],
+i_gscale:['Choose a scale so the arrows fit on the paper (try 1 cm = 20 g).','اختر مقياس رسم يخلّي الأسهم تدخل في الورقة (جرّب 1 cm = 20 g).'],i_gF1:['Draw F1: length = F1 ÷ scale, angle = θ1. Press Draw.','ارسم F1: الطول = F1 ÷ المقياس، والزاوية = θ1. اضغط «ارسم».'],i_gF2:['Draw F2 starting at the head of F1: length = F2 ÷ scale, angle = θ2.','ارسم F2 من رأس F1: الطول = F2 ÷ المقياس، والزاوية = θ2.'],i_gFR:['Press “Draw FR”.','اضغط «ارسم FR».'],i_gtools:['Place the ruler and the protractor.','حط المسطرة والمنقلة.'],i_gread:['Read FR’s length and angle, convert to grams, and find FE and θE.','اقرأ طول FR وزاويته، حوّل للجرام، وأوجد FE و θE.'],
+i_comp:['Fill the component table: Fx = F cos θ, Fy = F sin θ. Then FR, θR, FE and θE.','املأ جدول المركّبات: Fx = F cos θ و Fy = F sin θ. بعدين FR و θR و FE و θE.'],i_err:['Put each source of error in its group: Personal, Systematic or Random. Then press Check.','حط كل مصدر خطأ في مجموعته: Personal أو Systematic أو Random. بعدين اضغط «تحقّق».'],i_sub:['Submit to get your score and report.','سلّم التجربة لتحصل على درجتك وتقريرك.'],
+w_pang:['The angle IS the direction of the force — 1° off changes the result.','الزاوية هي اتجاه القوة — درجة وحدة غلط تغيّر النتيجة.'],w_pload:['The hanger pulls too, so it is part of the force: total = 50 g + slotted masses.','الحامل يسحب هو بعد، فهو جزء من القوة: المجموع = 50 g + الأثقال.'],w_bload:['When the three forces cancel, nothing pulls the ring — so it floats in the middle.','لما تلغي القوى الثلاث بعضها، ما فيه شي يسحب الحلقة — فتصير بالوسط.'],w_rec:['The equilibrant cancels the resultant, so they are equal and opposite.','الموازِنة تلغي المحصّلة، فهم متساويين ومتعاكسين.'],w_gF2:['Tail-to-head puts the forces one after the other — the arrow from start to finish is their sum.','الذيل على الرأس يحط القوى ورا بعض — والسهم من البداية للنهاية هو مجموعهم.'],w_comp:['Adding x with x and y with y is easy; Pythagoras then joins them back into one arrow.','نجمع x مع x و y مع y بسهولة؛ وبعدين فيثاغورس يرجّعهم سهم واحد.'],
+h_aim:['Look at the apparatus: a force table, pulleys and masses. You add two forces (vectors) together.','شوف الأدوات: طاولة قوى وبكرات وأثقال. أنت تجمع قوتين (متجهين).'],h_ident:['Force table = round with a degree scale. Pulley = small wheel on the rim. Hanger = hook + base. Protractor = half-circle.','طاولة القوى = دائرية عليها درجات. البكرة = عجلة صغيرة على الحافة. الحامل = خطّاف + قاعدة. المنقلة = نص دائرة.'],h_sel:['Check 2.3 Equipments in the manual: 8 items. No timing, no temperature, no spring balance.','راجع 2.3 Equipments في الدليل: 8 أدوات. لا توقيت ولا حرارة ولا ميزان نابضي.'],
+h_P:['Use the magnified scale, not the big picture: the red line must sit exactly on the number. Remember the hanger is already 50 g.','استخدم التكبير مو الصورة الكبيرة: الخط الأحمر لازم يكون على الرقم بالضبط. وتذكّر إن الحامل نفسه 50 g.'],h_bal:['The equilibrant points roughly opposite the two forces. If the ring is pulled toward an angle, that is where you are missing force — or move P3 toward it.','الموازِنة تقريباً عكس القوتين. إذا الحلقة مسحوبة لزاوية معيّنة، يعني ناقصك قوة هناك — أو حرّك P3 باتجاهها.'],
+h_rec:['FE = hanger 50 g + all slotted masses on P3. θE = number under P3’s string. θR = θE − 180.','FE = الحامل 50 g + كل الأثقال على P3. θE = الرقم تحت خيط P3. θR = θE − 180.'],h_graph:['Length on paper = force ÷ scale. Tail-to-head: F2 starts where F1 ends. Then FR (g) = measured cm × scale.','الطول على الورقة = القوة ÷ المقياس. الذيل على الرأس: F2 تبدأ من نهاية F1. بعدين FR (g) = الطول بالـ cm × المقياس.'],
+h_comp:['DEG mode! cos and sin of the given angles. If FRx < 0 add 180° to tan⁻¹; if FRx > 0 and FRy < 0 add 360°.','وضع DEG! cos و sin للزوايا المعطاة. إذا FRx سالبة أضف 180° لنتيجة tan⁻¹؛ إذا FRx موجبة و FRy سالبة أضف 360°.'],h_err:['From the person → Personal. From the instrument/method, always the same way → Systematic. Unpredictable → Random.','من الشخص ← Personal. من الأداة/الطريقة ودائماً بنفس الاتجاه ← Systematic. ما تتوقعه ← Random.'],
+r_exam:['Practical exam','الامتحان العملي'],r_guided:['Guided practice','التدريب الموجّه'],r_sim:['simulated readings','قراءات محاكاة'],ready:['Ready — you can perform this experiment independently in the real lab.','جاهز — يمكنك إجراء هذه التجربة بمفردك في المختبر الحقيقي.'],almost:['Almost ready — repeat the steps listed below, then try the exam mode again.','جاهز تقريباً — كرّر الخطوات المذكورة أدناه، ثم جرّب الامتحان مرة أخرى.'],notready:['Not ready yet — go through Guided practice again, then retake the exam.','لست جاهزاً بعد — أعد التدريب الموجّه، ثم أعد الامتحان.'],
+r_good:['What you did correctly','ما فعلته بشكل صحيح'],r_none:['Nothing correct on the first try yet.','لا شيء صحيح من المحاولة الأولى بعد.'],r_bad:['What you did incorrectly','ما فعلته بشكل خاطئ'],r_nobad:['No mistakes — excellent.','لا أخطاء — ممتاز.'],r_rep:['Practical steps to repeat','الخطوات العملية التي يجب تكرارها'],r_norep:['None — you are confident on every part.','لا شيء — أنت متمكّن من كل الأجزاء.'],retry:['Corrected after a retry — ','صُحّح بعد إعادة المحاولة — '],r_take:['Take the practical exam','ادخل الامتحان العملي'],r_close:['Close','إغلاق'],
+c_name:['Experiment name & purpose','اسم التجربة والهدف'],c_ident:['Apparatus identification','التعرّف على الأدوات'],c_select:['Equipment selection','اختيار الأدوات'],c_setup:['Experimental setup','تجهيز التجربة'],c_proc:['Correct procedure','الإجراء الصحيح'],c_read:['Instrument readings','قراءة الأدوات'],c_rec:['Data recording','تسجيل البيانات'],c_calc:['Formulas & calculations','القوانين والحسابات'],c_final:['Final results & units','النتائج النهائية والوحدات'],
+R_name:['Learn the purpose: verify the parallelogram law of vector addition with a force table.','تعلّم الهدف: التحقّق من قانون متوازي الأضلاع لجمع المتجهات بطاولة القوى.'],R_ident:['Revise what each piece of apparatus looks like and does (Start here tab).','راجع شكل ووظيفة كل أداة (تبويب «ابدأ هنا»).'],R_select:['Practise picking the 8 items from 2.3 Equipments.','تدرّب على اختيار الأدوات الثمانية من 2.3 Equipments.'],
+R_setup:['Repeat setting each pulley exactly on its angle and loading the right total (hanger included), then balancing the ring.','كرّر ضبط كل بكرة على زاويتها بالضبط وتحميل المجموع الصحيح (مع الحامل)، ثم موازنة الحلقة.'],R_proc:['Repeat the order: angle → clamp → hanger → masses; tail-to-head in the drawing.','كرّر الترتيب: الزاوية ← التثبيت ← الحامل ← الأثقال؛ والذيل على الرأس في الرسم.'],R_read:['Practise reading the angle scale and the ruler/protractor on the graph.','تدرّب على قراءة مقياس الزوايا والمسطرة/المنقلة في الرسم.'],
+R_rec:['Practise recording FE, θE, FR and θR (θR = θE − 180°).','تدرّب على تسجيل FE و θE و FR و θR (θR = θE − 180°).'],R_calc:['Practise components (DEG mode), Pythagoras and the quadrant rule, and the graph scale.','تدرّب على المركّبات (وضع DEG)، وفيثاغورس، وقاعدة الربع، ومقياس الرسم.'],R_final:['Check that your three methods agree, and sort sources of error into Personal / Systematic / Random.','تأكّد إن الطرق الثلاث متقاربة، وصنّف مصادر الخطأ إلى Personal / Systematic / Random.'],
+lcount:['Card {0} of {1}','بطاقة {0} من {1}'],lback:['◀ Back','السابق ▶'],lnext:['Next ▶','التالي ◀'],ldemo:['Watch the demonstration','شاهد العرض التوضيحي'],lguided:['Start guided practice','ابدأ التدريب الموجّه'],
+reveal:['Show next line','أظهر السطر اللي بعده'],qcheck:['Quick check','سؤال سريع'],tryagain:['Not this one — try again.','مو هذي — جرّب مرة ثانية.'],ok_t:['✓','✓'],no_t:['✗','✗']
+};
+function t(k,...a){const e=TX[k];let s=e?(LANG==='ar'?e[1]:e[0]):k;s=s.replace(/\{(\d)\}/g,(m,i)=>a[i]);if(LANG==='ar')s=s.replace(/(−?-?\d+(?:\.\d+)?\s?°)/g,'\u2066$1\u2069');return s}
+const L2=a=>LANG==='ar'?a[1]:a[0];
+const M=m=>Array.isArray(m)?t(...m):m;
+
+const PIC={
+table:`<svg viewBox="0 0 120 70"><rect x="57" y="40" width="6" height="26" fill="#6b737a"/><rect x="44" y="62" width="32" height="5" rx="2" fill="#59636b"/><ellipse cx="60" cy="36" rx="46" ry="20" fill="#d9dee2" stroke="#6b737a"/><ellipse cx="60" cy="36" rx="38" ry="15" fill="none" stroke="#333" stroke-dasharray="1 2.4"/><circle cx="60" cy="36" r="2.5" fill="#333"/><circle cx="60" cy="36" r="6" fill="none" stroke="#59636b" stroke-width="2"/></svg>`,
+pulley:`<svg viewBox="0 0 120 70"><rect x="22" y="40" width="44" height="10" rx="2" fill="#59636b"/><rect x="58" y="30" width="8" height="30" fill="#59636b"/><circle cx="80" cy="26" r="15" fill="#c3c9ce" stroke="#59636b" stroke-width="3"/><circle cx="80" cy="26" r="3" fill="#333"/><line x1="66" y1="32" x2="80" y2="26" stroke="#59636b" stroke-width="4"/></svg>`,
+hanger:`<svg viewBox="0 0 120 70"><path d="M60 4v8a5 5 0 1 0 5 5" fill="none" stroke="#59636b" stroke-width="2.5"/><line x1="60" y1="22" x2="60" y2="58" stroke="#59636b" stroke-width="3"/><rect x="38" y="56" width="44" height="7" rx="2" fill="#8d959c"/></svg>`,
+masses:`<svg viewBox="0 0 120 70"><rect x="34" y="50" width="52" height="12" rx="3" fill="#b08d57" stroke="#7a5f35"/><rect x="38" y="38" width="44" height="12" rx="3" fill="#c7a36a" stroke="#7a5f35"/><rect x="42" y="28" width="36" height="10" rx="3" fill="#d6b67f" stroke="#7a5f35"/><rect x="58" y="28" width="4" height="34" fill="#7a5f35"/></svg>`,
+string:`<svg viewBox="0 0 120 70"><path d="M10 40C30 20 40 60 60 40S90 20 110 40" fill="none" stroke="#e7e1cf" stroke-width="4"/><path d="M10 40C30 20 40 60 60 40S90 20 110 40" fill="none" stroke="#8a7d5b" stroke-width="1"/></svg>`,
+ruler:`<svg viewBox="0 0 120 70"><rect x="4" y="24" width="112" height="22" rx="2" fill="#f2efe4" stroke="#9b9585"/>${Array.from({length:21},(_,i)=>`<line x1="${8+i*5.2}" y1="24" x2="${8+i*5.2}" y2="${i%5?30:35}" stroke="#333" stroke-width=".7"/>`).join('')}</svg>`,
+prot:`<svg viewBox="0 0 120 70"><path d="M16 58A44 44 0 0 1 104 58Z" fill="rgba(140,190,240,.35)" stroke="#4d7fae"/>${Array.from({length:19},(_,i)=>{const a=Math.PI*i/18;return `<line x1="${60-44*Math.cos(a)}" y1="${58-44*Math.sin(a)}" x2="${60-38*Math.cos(a)}" y2="${58-38*Math.sin(a)}" stroke="#4d7fae"/>`}).join('')}</svg>`,
+paper:`<svg viewBox="0 0 120 70"><rect x="30" y="6" width="60" height="60" fill="#fff" stroke="#9aa"/>${[16,26,36,46,56].map(y=>`<line x1="30" y1="${y}" x2="90" y2="${y}" stroke="#cde"/>`).join('')}${[40,50,60,70,80].map(x=>`<line x1="${x}" y1="6" x2="${x}" y2="66" stroke="#cde"/>`).join('')}</svg>`,
+watch:`<svg viewBox="0 0 120 70"><rect x="56" y="4" width="8" height="8" rx="1" fill="#59636b"/><circle cx="60" cy="38" r="24" fill="#fff" stroke="#3b4248" stroke-width="4"/><line x1="60" y1="38" x2="60" y2="22" stroke="#c42d1e" stroke-width="2"/></svg>`,
+vern:`<svg viewBox="0 0 120 70"><rect x="6" y="16" width="108" height="9" rx="1" fill="url(#st)" stroke="#6b737a"/><path d="M10 25h8v36h-3l-5-22z" fill="url(#st)" stroke="#6b737a"/><rect x="44" y="12" width="28" height="17" rx="2" fill="#a9b1b8" stroke="#59636b"/><path d="M44 25h8l-5 36h-3z" fill="url(#st)" stroke="#6b737a"/></svg>`,
+spring:`<svg viewBox="0 0 120 70"><rect x="50" y="4" width="20" height="50" rx="3" fill="#d9dde0" stroke="#59636b"/>${[12,20,28,36,44].map(y=>`<line x1="52" y1="${y}" x2="58" y2="${y}" stroke="#333"/>`).join('')}<path d="M60 54v6a5 5 0 1 1-5 5" fill="none" stroke="#59636b" stroke-width="2"/></svg>`,
+thermo:`<svg viewBox="0 0 120 70"><rect x="55" y="4" width="10" height="50" rx="5" fill="#fff" stroke="#59636b"/><rect x="58" y="24" width="4" height="34" fill="#c42d1e"/><circle cx="60" cy="58" r="8" fill="#c42d1e" stroke="#59636b"/></svg>`};
+const APP=[{id:'table',name:'Force table',need:1},{id:'pulley',name:'Pulleys + clamps (3)',need:1},{id:'hanger',name:'Mass hangers (3)',need:1},{id:'masses',name:'Mass set',need:1},{id:'string',name:'String',need:1},{id:'ruler',name:'Metric ruler',need:1},{id:'prot',name:'Protractor',need:1},{id:'paper',name:'Sheet of paper',need:1},{id:'watch',name:'Stopwatch',need:0},{id:'vern',name:'Vernier caliper',need:0},{id:'spring',name:'Spring balance',need:0},{id:'thermo',name:'Thermometer',need:0}];
+const IDS={table:'Force table',pulley:'Pulley and clamp',hanger:'Mass hanger',prot:'Protractor'};
+const AIMS=[{t:'To verify the parallelogram law of vector addition by using a force table.',ok:1},{t:'To measure the acceleration due to gravity using a force table.',ok:0},{t:'To find the coefficient of friction of the pulleys.',ok:0},{t:'To verify Newton’s second law using hanging masses.',ok:0}];
+const ERRS=[
+{c:'P',s:['Parallax on the angle scale','Parallax على مقياس الزاوية'],t:['Reading the angle on the table scale with your eye not straight above it','قراءة الزاوية على مقياس الطاولة وعينك مو فوقها مباشرة'],w:['A reading mistake by the person.','خطأ قراءة من الشخص.']},
+{c:'P',s:['Forgetting the hanger','نسيان الحامل'],t:['Forgetting to include the 50 g hanger in the total mass','نسيان حساب الحامل 50 g ضمن مجموع الكتلة'],w:['A careless recording/calculation mistake by the person.','خطأ إهمال في التسجيل أو الحساب من الشخص.']},
+{c:'P',s:['String off the mark','الخيط مو على العلامة'],t:['Clamping a pulley slightly off the required angle mark','تثبيت البكرة بعيد شوي عن علامة الزاوية المطلوبة'],w:['Careless setup — it depends on the person.','تجهيز بإهمال — يعتمد على الشخص.']},
+{c:'P',s:['Careless drawing','رسم بإهمال'],t:['Drawing an arrow with the wrong length or angle on the graph','رسم سهم بطول أو زاوية غلط في الرسم البياني'],w:['A drawing mistake by the person.','خطأ رسم من الشخص.']},
+{c:'S',s:['Pulley friction','احتكاك البكرات'],t:['Friction in the pulleys','الاحتكاك في البكرات'],w:['It comes from the apparatus and always resists the motion.','سببه الجهاز نفسه ودائماً يقاوم الحركة.']},
+{c:'S',s:['Wrong mass values','كتل مو دقيقة'],t:['A hanger or slotted mass that is not exactly its marked value','حامل أو ثقل كتلته الحقيقية مو بالضبط المكتوب عليه'],w:['A calibration problem of the instrument — the same error every time.','مشكلة معايرة في الأداة — نفس الخطأ كل مرة.']},
+{c:'S',s:['Table not level','الطاولة مو مستوية'],t:['The force table is not level','طاولة القوى مو مستوية'],w:['It comes from the setup and pushes the ring the same way every time.','سببه التجهيز ويزيح الحلقة بنفس الاتجاه كل مرة.']},
+{c:'R',s:['Judging “centred”','الحكم على «بالوسط»'],t:['Judging by eye exactly when the ring is centred','الحكم بالعين متى الحلقة بالوسط بالضبط'],w:['Sometimes a bit early, sometimes a bit late — unpredictable.','مرة بدري شوي ومرة متأخر — ما تتوقعه.']},
+{c:'R',s:['Vibrations','اهتزازات'],t:['Small vibrations or air currents moving the ring','اهتزازات بسيطة أو تيارات هواء تحرّك الحلقة'],w:['Unpredictable changes in the setup — the manual’s example of random error.','تغيّرات ما تتوقعها — وهذا مثال الدليل على Random error.']},
+{c:'R',s:['Estimating between marks','التقدير بين العلامات'],t:['Estimating between the degree marks of the scale','التقدير بين علامات الدرجات في المقياس'],w:['Sometimes a bit high, sometimes a bit low.','مرة أكبر شوي ومرة أصغر.']}];
+const CATL={P:['Personal','Personal (شخصي)'],S:['Systematic','Systematic (منتظم)'],R:['Random','Random (عشوائي)']};
+const CATS=[['name',10],['ident',10],['select',10],['setup',15],['proc',15],['read',15],['rec',10],['calc',10],['final',5]];
+const STAGES=['aim','ident','select','P1','P2','bal','rec','graph','comp','errors','submit'];
+const MASSES=[5,10,20,50,100,200];
+
+let S,DEMO=[],busy=false,drag=null;
+function theo(v){const x=v.F1*Math.cos(v.t1*DEG)+v.F2*Math.cos(v.t2*DEG),y=v.F1*Math.sin(v.t1*DEG)+v.F2*Math.sin(v.t2*DEG);const FR=Math.hypot(x,y),tR=md(Math.atan2(y,x)/DEG);return {x,y,FR,tR,tE:md(tR+180)}}
+function newVals(manual){if(manual)return {F1:100,t1:30,F2:200,t2:155,manual:true};
+ for(;;){const v={F1:[100,150,200][Math.floor(Math.random()*3)],t1:5*Math.floor(2+Math.random()*14),F2:[150,200,250][Math.floor(Math.random()*3)],t2:5*Math.floor(22+Math.random()*12),manual:false};const T=theo(v);if(T.FR>=110&&T.FR<=320)return v}}
+function newRun(mode,manual=true){
+ S={mode,st:'aim',vals:newVals(manual),P:[{ang:0,clamp:false,hanger:false,m:[]},{ang:90,clamp:false,hanger:false,m:[]},{ang:200,clamp:false,hanger:false,m:[]}],
+  g:{scale:null,F1:null,F2:null,FR:false,ruler:false,prot:false},done:{},aimOpts:shuffle(AIMS),aimPick:-1,aimDone:false,identDone:false,benchDone:false,identOrder:shuffle(['table','pulley','hanger','prot']),
+  errOrder:shuffle(ERRS.map((e,i)=>i)),errRes:null,bench:new Set(),checks:{},inp:{},rec:{},fails:0,hint:false,why:false,hl:'',demoI:0,say:null,fb:null};
+ $('#rep').hidden=true;if(mode==='demo'){DEMO=buildDemo();S.say=['demoIntro']}render()}
+const pIdx=()=>({P1:0,P2:1,bal:2})[S.st];
+const Fp=i=>{const p=S.P[i];return p.hanger?50+p.m.reduce((a,b)=>a+b,0):0};
+function net(){let x=0,y=0;S.P.forEach((p,i)=>{const f=Fp(i);x+=f*Math.cos(p.ang*DEG);y+=f*Math.sin(p.ang*DEG)});return {x,y,mag:Math.hypot(x,y),ang:md(Math.atan2(y,x)/DEG)}}
+const centred=()=>net().mag<=TOL;
+const ex=()=>S.mode==='exam';
+const V=k=>esc(S.inp[k]??'');
+function title(s){return t('t_'+s)}
+
+/* ---------- scoring & feedback ---------- */
+function chk(cat,key,ok,good,bad){const c=S.checks[key];if(!c)S.checks[key]={cat,ok,credit:ok?1:0,good,bad,retry:false};else if(!ex()&&!c.ok&&ok){c.ok=true;c.credit=.5;c.retry=true}if(!ok)S.fails++;return ok}
+function ck(cat,key,ok,good,bad){chk(cat,key,ok,good,bad);return [ok,ok?good:bad]}
+function fbl(list){S.fb=ex()?{x:1}:{l:list};drawFb()}
+function info(m){S.fb={i:m};drawFb()}
+function drawFb(){const f=S&&S.fb,el=$('#fb');if(!f){el.innerHTML='';return}if(f.x){el.innerHTML=`<p class="nt"><span>✎</span>${esc(t('act'))}</p>`;return}if(f.i){el.innerHTML=`<p class="nt"><span>i</span>${esc(M(f.i))}</p>`;return}el.innerHTML=f.l.map(([ok,m])=>`<p class="${ok?'ok':'no'}"><span>${ok?'✓':'✗'}</span>${esc(M(m))}</p>`).join('')}
+
+/* ---------- drawings ---------- */
+const C=360,R=250,pt=(a,r)=>[C+r*Math.cos(a*DEG),C-r*Math.sin(a*DEG)];
+function tableSVG(st){st=st||S;const P=st.P;let s=`<circle cx="${C}" cy="${C}" r="${R+8}" fill="#9aa2a9"/><circle cx="${C}" cy="${C}" r="${R}" fill="url(#tbl)" stroke="#6b737a"/>`;
+ s+=`<line x1="${C-R+30}" y1="${C}" x2="${C+R-30}" y2="${C}" stroke="#b7bec4" stroke-dasharray="4 5"/><line x1="${C}" y1="${C-R+30}" x2="${C}" y2="${C+R-30}" stroke="#b7bec4" stroke-dasharray="4 5"/>`;
+ for(let a=0;a<360;a++){const L=a%10===0?22:a%5===0?14:8,[x1,y1]=pt(a,R),[x2,y2]=pt(a,R-L);s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#222" stroke-width="${a%10===0?1.3:.6}"/>`;if(a%10===0){const [x,y]=pt(a,R-40);s+=`<text x="${x.toFixed(1)}" y="${(y+6).toFixed(1)}" font-size="17" text-anchor="middle" fill="#222">${a}</text>`}}
+ let nx=0,ny=0;P.forEach(p=>{const f=p.hanger?50+p.m.reduce((a,b)=>a+b,0):0;nx+=f*Math.cos(p.ang*DEG);ny+=f*Math.sin(p.ang*DEG)});const mag=Math.hypot(nx,ny),na=Math.atan2(ny,nx);
+ const off=mag<=TOL?mag/TOL*4:18,rx=C+off*Math.cos(na),ry=C-off*Math.sin(na);
+ P.forEach((p,i)=>{const [px,py]=pt(p.ang,R+10);s+=p.hanger?`<line x1="${rx}" y1="${ry}" x2="${px}" y2="${py}" stroke="#3a3020" stroke-width="1.8"/>`:`<line x1="${rx}" y1="${ry}" x2="${C+(px-C)*.45}" y2="${C+(py-C)*.45}" stroke="#9a8f70" stroke-width="1.2" stroke-dasharray="3 3"/>`});
+ s+=`<circle cx="${C}" cy="${C}" r="8" fill="#333"/><circle cx="${rx}" cy="${ry}" r="26" fill="none" stroke="${mag<=TOL?'#1f7a4c':'#c42d1e'}" stroke-width="7"/>`;
+ const act=st===S?pIdx():-1;
+ P.forEach((p,i)=>{const [px,py]=pt(p.ang,R+18),[lx,ly]=pt(p.ang,R+60),[c1x,c1y]=pt(p.ang,R-4),[c2x,c2y]=pt(p.ang,R+6);
+  s+=`<g data-drag="p${i}" style="cursor:${i===act?'grab':'default'}" class="${i===act&&S.hl==='pulley'?'hl':''}"><line x1="${c1x}" y1="${c1y}" x2="${c2x}" y2="${c2y}" stroke="${p.clamp?'#1f6b40':'#59636b'}" stroke-width="10"/><circle cx="${px}" cy="${py}" r="13" fill="${i===act?'#ffe14a':'#c3c9ce'}" stroke="#3c444b" stroke-width="2"/><circle cx="${px}" cy="${py}" r="3" fill="#333"/></g><text x="${lx}" y="${ly+7}" font-size="22" font-weight="700" text-anchor="middle" class="svgt">P${i+1}</text>`});
+ return s}
+function zoomSVG(a,line){const X=d=>300+(d-a)*14;let s=`<rect x="0" y="0" width="600" height="120" fill="#e3e7ea"/>`;
+ for(let d=Math.floor(a-22);d<=Math.ceil(a+22);d++){const x=X(d),dd=md(d),h=dd%10===0?44:dd%5===0?28:15;s+=`<line x1="${x}" y1="120" x2="${x}" y2="${120-h}" stroke="#222" stroke-width="${dd%10===0?2:1.2}"/>`;if(dd%10===0)s+=`<text x="${x}" y="62" font-size="18" text-anchor="middle" fill="#222">${dd}</text>`}
+ if(line!=null)s+=`<line x1="${X(line)}" y1="0" x2="${X(line)}" y2="120" stroke="#d0261b" stroke-width="3"/>`;return s}
+const MC={5:['#e7d3a8',4],10:['#d9bf86',6],20:['#c9a96c',8],50:['#b38d4f',12],100:['#9c7438',16],200:['#80602c',22]};
+function hangSVG(st){st=st||S;let s='';st.P.forEach((p,i)=>{const cx=100+i*200;s+=`<text x="${cx}" y="18" font-size="15" font-weight="700" text-anchor="middle" class="svgt">P${i+1}</text>`;
+ if(!p.hanger){s+=`<line x1="${cx}" y1="26" x2="${cx}" y2="60" stroke="#9a8f70" stroke-dasharray="3 3"/><text x="${cx}" y="84" font-size="13" text-anchor="middle" class="svgt">—</text>`;return}
+ let y=204;const discs=[];p.m.forEach(m=>{const [col,hh]=MC[m];y-=hh;discs.push(`<rect x="${cx-28}" y="${y}" width="56" height="${hh}" rx="2" fill="${col}" stroke="#5e4620"/>`+(hh>=12?`<text x="${cx}" y="${y+hh/2+4}" font-size="13" text-anchor="middle" fill="#1b1208">${m} g</text>`:`<text x="${cx+34}" y="${y+hh/2+5}" font-size="14" class="svgt">${m} g</text>`))});
+ s+=`<line x1="${cx}" y1="26" x2="${cx}" y2="${y-14}" stroke="#3a3020" stroke-width="1.6"/><path d="M${cx} ${y-14}v-2a5 5 0 1 1 5 5" fill="none" stroke="#59636b" stroke-width="2"/><line x1="${cx}" y1="${y-10}" x2="${cx}" y2="204" stroke="#59636b" stroke-width="3"/>${discs.join('')}<rect x="${cx-32}" y="204" width="64" height="8" rx="2" fill="#8d959c" stroke="#59636b"/><text x="${cx}" y="230" font-size="14" text-anchor="middle" class="svgt">hanger 50 g</text>`});return s}
+/* graph */
+const GO=[300,225],GK=30;
+function gvec(L,a){return [L*Math.cos(a*DEG),L*Math.sin(a*DEG)]}
+function gEnds(g){if(!g.F1)return null;const a=gvec(g.F1.L,g.F1.a),b=g.F2?gvec(g.F2.L,g.F2.a):[0,0],s2=g.F2&&g.F2.from==='head'?a:[0,0];const e2=[s2[0]+b[0],s2[1]+b[1]];return {a,s2,e2,FRL:Math.hypot(e2[0],e2[1]),FRa:md(Math.atan2(e2[1],e2[0])/DEG)}}
+const gp=(v)=>[GO[0]+v[0]*GK,GO[1]-v[1]*GK];
+function arrow(p1,p2,col,lab,w=2.5){const [x1,y1]=gp(p1),[x2,y2]=gp(p2);const mx=(x1+x2)/2,my=(y1+y2)/2;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}" marker-end="url(#ah)"/><text x="${mx+8}" y="${my-8}" font-size="15" font-weight="700" fill="${col}">${lab}</text>`}
+function graphSVG(g){g=g||S.g;let s=`<rect x="0" y="0" width="600" height="450" fill="#fff"/>`;
+ for(let x=0;x<=600;x+=6)s+=`<line x1="${x}" y1="0" x2="${x}" y2="450" stroke="${x%30===0?(x%150===0?'#8fb3d9':'#bcd3ea'):'#e8f0f8'}" stroke-width="${x%150===0?1.2:.6}"/>`;
+ for(let y=0;y<=450;y+=6)s+=`<line x1="0" y1="${y}" x2="600" y2="${y}" stroke="${y%30===0?(y%150===0?'#8fb3d9':'#bcd3ea'):'#e8f0f8'}" stroke-width="${y%150===0?1.2:.6}"/>`;
+ s+=`<line x1="0" y1="${GO[1]}" x2="600" y2="${GO[1]}" stroke="#333" stroke-width="1.2"/><line x1="${GO[0]}" y1="0" x2="${GO[0]}" y2="450" stroke="#333" stroke-width="1.2"/><text x="588" y="${GO[1]-6}" font-size="12" text-anchor="end" fill="#333">+x (0°)</text><text x="${GO[0]+6}" y="14" font-size="12" fill="#333">90°</text>`;
+ const E=gEnds(g);if(E){s+=arrow([0,0],E.a,'#1d5fa8','F1');if(g.F2)s+=arrow(E.s2,E.e2,'#0f7a55','F2');if(g.FR)s+=arrow([0,0],E.e2,'#c42d1e','FR',3);
+  if(g.ruler&&g.FR){const [x2,y2]=gp(E.e2);s+=`<line x1="${GO[0]}" y1="${GO[1]}" x2="${x2}" y2="${y2}" stroke="rgba(230,200,90,.55)" stroke-width="16"/>`}
+  if(g.prot&&g.FR)s+=`<path d="M${GO[0]-70} ${GO[1]}A70 70 0 0 1 ${GO[0]+70} ${GO[1]}" fill="rgba(140,190,240,.25)" stroke="#4d7fae"/>`}
+ return s}
+function gRuler(L){const c=L,X=v=>160+(v-c)*60;let s=`<rect x="0" y="50" width="320" height="70" fill="#f2efe4"/>`;
+ for(let m=Math.ceil((c-2.8)*10);m<=Math.floor((c+2.8)*10);m++){if(m<0)continue;const x=X(m/10),h=m%10===0?28:m%5===0?19:11;s+=`<line x1="${x}" y1="50" x2="${x}" y2="${50+h}" stroke="#222" stroke-width="${m%10===0?1.6:1}"/>`;if(m%10===0)s+=`<text x="${x}" y="98" font-size="16" text-anchor="middle" fill="#222">${m/10}</text>`}
+ s+=`<line x1="0" y1="38" x2="${X(L)}" y2="38" stroke="#c42d1e" stroke-width="3" marker-end="url(#ah)"/>`;return s}
+
+/* ---------- stage views ---------- */
+const nextBtn=()=>`<div class="btns"><button class="go" data-a="next">${t('cont')}</button></div>`;
+function given(){const v=S.vals;return `<p class="key">${esc(t('givenL',v.F1,v.t1,v.F2,v.t2))}</p>`}
+function stAim(){return `<p>${ex()?'<b dir="ltr">Experiment # 2 — Vectors, Force Table.</b> ':''}${esc(t('aimQ'))}</p><div class="opts">${S.aimOpts.map((o,i)=>`<button dir="ltr" class="opt ${S.aimPick===i?(ex()?'pick':(o.ok?'good':'bad')):''}" data-a="aim" data-v="${i}" ${S.aimDone?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>${S.aimDone?nextBtn():''}`}
+function stIdent(){const names=['',...Object.values(IDS),'Spring balance','Vernier caliper'],fns=['','fn_table','fn_pulley','fn_hanger','fn_prot'];
+ const sel=(k,o,lab)=>`<select data-k="${k}" ${S.identDone?'disabled':''}>${o.map(x=>`<option ${S.inp[k]===x?'selected':''} value="${x}">${x?(lab?esc(t(x)):x):t('choose')}</option>`).join('')}</select>`;
+ return `<p>${esc(t('identQ'))}</p><div class="idc">${S.identOrder.map((id,i)=>`<div class="card"><b>${esc(t('pic',i+1))}</b>${PIC[id]}<label class="mut">${esc(t('name'))} ${sel('id_'+id,names)}</label><label class="mut">${esc(t('fnL'))} ${sel('fn_'+id,fns,1)}</label></div>`).join('')}</div>${S.identDone?nextBtn():`<div class="btns"><button class="go" data-a="ident">${t('check')}</button></div>`}`}
+function stSel(){return `<p>${ex()?esc(t('avail')):''}${esc(t('selQ'))}</p><div class="shelf">${APP.map(a=>`<button class="pick ${S.bench.has(a.id)?'on':''}" data-a="shelf" data-v="${a.id}" ${S.benchDone?'disabled':''} aria-pressed="${S.bench.has(a.id)}"><span class="pic">${PIC[a.id]}</span>${a.name}</button>`).join('')}</div>${S.benchDone?nextBtn():`<div class="btns"><button class="go" data-a="bench">${t('bench')}</button></div>`}`}
+function stTable(){const i=pIdx(),p=S.P[i],dis=p.clamp?'disabled':'';const ctr=centred()&&S.P.every(q=>q.hanger);
+ return `${given()}<div class="pairT"><figure class="inst"><svg id="ft" class="drag" viewBox="0 0 720 720" role="img" aria-label="Force table"></svg><figcaption>${esc(t('tblCap'))}</figcaption></figure>
+ <div><figure class="inst"><svg id="fz" viewBox="0 0 600 120" role="img" aria-label="Angle scale"></svg><figcaption>${esc(t('zoomCap','P'+(i+1)))}</figcaption></figure>
+ <p class="rec">${esc(t('active','P'+(i+1)))}</p>
+ <div class="btns" dir="ltr">${[-10,-1,1,10].map(d=>`<button data-a="pmove" data-v="${d}" ${dis}>${d>0?'+':'−'}${Math.abs(d)}°</button>`).join('')}</div>
+ <div class="btns"><button data-a="pclamp">${esc(t(p.clamp?'unclampB':'clampB'))}</button><button data-a="phang">${esc(t(p.hanger?'unhangB':'hangB'))}</button></div>
+ <p class="mut" style="margin:6px 0 0">${esc(t('addL'))}</p><div class="btns" dir="ltr">${MASSES.map(m=>`<button data-a="padd" data-v="${m}">+${m} g</button>`).join('')}<button data-a="prm">${esc(t('rmLast'))}</button></div>
+ <p class="${ctr?'okt':'mut'}" id="ringst">${S.P.some(q=>q.hanger)?esc(t(centred()?'ringOk':'ringBad')):''}</p>
+ <div class="btns">${S.st==='bal'?`<button class="go" data-a="bcheck">${esc(t('chkBal'))}</button>`:`<button class="go" data-a="pdone">${esc(t('doneP'))}</button>`}</div></div></div><figure class="inst"><svg id="fh" viewBox="0 0 600 240" role="img" aria-label="Hangers"></svg><figcaption>${esc(t('hangCap'))}</figcaption></figure>`}
+function stRec(){return `${given()}<div class="pairT"><figure class="inst"><svg id="ft" viewBox="0 0 720 720"></svg></figure><div><figure class="inst"><svg id="fz" viewBox="0 0 600 120"></svg><figcaption>${esc(t('zoomCap','P3'))}</figcaption></figure><figure class="inst"><svg id="fh" viewBox="0 0 600 240"></svg></figure>
+ <div class="fields">${[['FE','fE'],['TE','tE'],['FR','fR'],['TR','tR']].map(([k,l])=>`<label class="tb">${esc(t(l))}<input data-k="${k}" inputmode="decimal" value="${V(k)}"></label>`).join('')}<button class="go" data-a="rec">${esc(t('recB'))}</button></div></div></div>`}
+function stGraph(){const g=S.g,E=gEnds(g);
+ const sc=`<label>${esc(t('gScale'))}<select data-k="gs" ${g.scale?'disabled':''}>${['','10','20','25','50'].map(v=>`<option ${S.inp.gs===v?'selected':''} value="${v}">${v?v+' g':t('choose')}</option>`).join('')}</select></label>`;
+ let h=`${given()}<figure class="inst"><svg id="gp" viewBox="0 0 600 450" role="img" aria-label="Graph paper"></svg><figcaption>${esc(t('gCap'))}</figcaption></figure>
+ <div class="fields">${sc}<button data-a="gscale" ${g.scale?'disabled':''}>${esc(t('check'))}</button></div>`;
+ if(g.scale){h+=`<p class="rec">${esc(t('gF1'))}</p><div class="fields"><label>${esc(t('lenL'))}<input data-k="g1L" inputmode="decimal" value="${V('g1L')}" ${g.F1?'disabled':''}></label><label>${esc(t('angL'))}<input data-k="g1a" inputmode="decimal" value="${V('g1a')}" ${g.F1?'disabled':''}></label><button data-a="gF1" ${g.F1?'disabled':''}>${esc(t('drawB'))}</button></div>`}
+ if(g.F1){h+=`<p class="rec">${esc(t('gF2'))}</p><div class="fields"><label>${esc(t('startL'))}<select data-k="g2s" ${g.F2?'disabled':''}><option value="">${t('choose')}</option><option value="origin" ${S.inp.g2s==='origin'?'selected':''}>${esc(t('sOrig'))}</option><option value="head" ${S.inp.g2s==='head'?'selected':''}>${esc(t('sHead'))}</option></select></label><label>${esc(t('lenL'))}<input data-k="g2L" inputmode="decimal" value="${V('g2L')}" ${g.F2?'disabled':''}></label><label>${esc(t('angL'))}<input data-k="g2a" inputmode="decimal" value="${V('g2a')}" ${g.F2?'disabled':''}></label><button data-a="gF2" ${g.F2?'disabled':''}>${esc(t('drawB'))}</button></div>`}
+ if(g.F2){h+=`<p class="rec">${esc(t('gFR'))}</p><div class="btns"><button data-a="gFR" ${g.FR?'disabled':''}>${esc(t('drawFR'))}</button></div>`}
+ if(g.FR){h+=`<p class="rec">${esc(t('gMeas'))}</p><div class="btns"><button data-a="gruler" ${g.ruler?'disabled':''}>${esc(t('rulerB'))}</button><button data-a="gprot" ${g.prot?'disabled':''}>${esc(t('protB'))}</button></div>`;
+  if(g.ruler||g.prot)h+=`<div class="pair" dir="ltr">${g.ruler?`<figure class="inst"><svg viewBox="0 0 320 120">${gRuler(E.FRL)}</svg><figcaption dir="auto">${esc(t('rzCap'))}</figcaption></figure>`:'<div></div>'}${g.prot?`<figure class="inst"><svg viewBox="0 0 600 120">${zoomSVG(Math.round(E.FRa),E.FRa)}</svg><figcaption dir="auto">${esc(t('pzCap'))}</figcaption></figure>`:''}</div>`;
+  if(g.ruler&&g.prot)h+=`<div class="fields">${[['gmL','mLen'],['gmA','mAng'],['gmF','mFR'],['gmE','mFE'],['gmT','mTE']].map(([k,l])=>`<label${k==='gmF'||k==='gmE'||k==='gmT'?' class="tb"':''}>${esc(t(l))}<input data-k="${k}" inputmode="decimal" value="${V(k)}"></label>`).join('')}<button class="go" data-a="gcheck">${esc(t('checkG'))}</button></div>`}
+ return h}
+const CF=[['c1x','F1x','F1 cos θ1'],['c1y','F1y','F1 sin θ1'],['c2x','F2x','F2 cos θ2'],['c2y','F2y','F2 sin θ2'],['cRx','FRx','F1x + F2x'],['cRy','FRy','F1y + F2y'],['cR','FR (g)','√(FRx² + FRy²)'],['cT','θR (°)','tan⁻¹(FRy/FRx)'],['cE','FE (g)','FE = FR'],['cTE','θE (°)','θR ± 180°']];
+function stComp(){return `${given()}<p>${esc(t('compQ'))}</p><div class="fields">${CF.map(([k,l,f])=>`<label class="${['cR','cT','cE','cTE'].includes(k)?'tb':''}"><span dir="ltr">${l}${ex()?'':` <span class="mut">= ${f}</span>`}</span><input data-k="${k}" inputmode="decimal" value="${V(k)}"></label>`).join('')}</div><div class="btns"><button class="go" data-a="comp">${esc(t('checkC'))}</button></div>`}
+function stErr(){const e=ex(),Rr=S.errRes;return `<p class="q">${esc(t('errQ'))}</p>${e?'':`<div class="defs">${['P','S','R'].map(c=>`<p class="def">${esc(t('def_'+c))}</p>`).join('')}</div>`}
+ ${S.errOrder.map(i=>{const x=ERRS[i],pk=S.inp['e'+i],r=Rr&&!e?Rr[i]:null;return `<div class="erow ${r===true?'okr':r===false?'nor':''}" data-i="${i}"><p>${esc(L2(x.t))}</p><div class="seg3">${['P','S','R'].map(c=>`<button class="${pk===c?'on':''}" data-a="epick" data-v="${i}:${c}" aria-pressed="${pk===c}">${esc(L2(CATL[c]))}</button>`).join('')}</div>${r===false?`<p class="not" style="margin:8px 0 0">✗ ${esc(t('errWrong'))}</p>`:r===true?`<p class="okt" style="margin:8px 0 0">✓ ${esc(L2(x.w))}</p>`:''}</div>`}).join('')}
+ <div class="btns"><button class="go" data-a="errs">${esc(t(e?'submitB':'check'))}</button></div>`}
+function stSub(){return `<p>${esc(t(S.mode==='demo'?'s_demo':'s_done'))}</p>${S.mode==='demo'?'':`<div class="btns"><button class="go" data-a="submit">${esc(t('subExp'))}</button></div>`}`}
+function stageHTML(){const s=S.st,b={aim:stAim,ident:stIdent,select:stSel,P1:stTable,P2:stTable,bal:stTable,rec:stRec,graph:stGraph,comp:stComp,errors:stErr,submit:stSub}[s]();return `<h2 class="st">${esc(title(s))}</h2>${b}`}
+function tablesHTML(){const r=S.rec,row=(l,a,b)=>`<tr><td>${l}</td><td class="num">${esc(a??'')}</td><td class="num">${esc(b??'')}</td></tr>`;
+ return `<h3 style="margin-top:0">${esc(t('sumT'))}</h3><div class="scroll" dir="ltr"><table><thead><tr><th>Method</th><th>F (g)</th><th>θ (°)</th></tr></thead><tbody>${row('Force table — FE',r.FE,r.TE)}${row('Force table — FR',r.FR,r.TR)}${row('Graphical — FR',r.gF,r.gA)}${row('Graphical — FE',r.gE,r.gT)}${row('Components — FR',r.cR,r.cT)}${row('Components — FE',r.cE,r.cTE)}</tbody></table></div><p class="mut" style="margin-top:8px">${esc(t('simNote'))}</p>
+ ${S.mode!=='demo'&&STAGES.indexOf(S.st)<3?`<div class="btns"><button data-a="vals" data-v="1" ${S.vals.manual?'disabled':''}>${esc(t('valsMan'))}</button><button data-a="vals" data-v="0">${esc(t('valsNew'))}</button></div>`:''}`}
+function stepsHTML(){const i=STAGES.indexOf(S.st),cs=Object.values(S.checks),mis=cs.filter(c=>!c.ok||c.retry).length;
+ return `<h3 style="margin-top:0">${esc(t(ex()?'examProg':'proc'))}</h3><ol class="sl">${STAGES.map((s,j)=>`<li class="${j<i?'d':j===i?'c':''}">${j<i?'✓ ':''}${esc(title(s))}</li>`).join('')}</ol>${S.mode==='guided'?`<p class="mut" style="margin-top:8px">${esc(t('progress',i,STAGES.length,mis))}</p>`:''}<div class="btns"><button data-a="restart">${esc(t('restartB'))}</button></div>`}
+
+/* ---------- guidance ---------- */
+function instrKey(){const s=S.st,v=S.vals;if(s==='aim')return['i_aim'];if(s==='ident')return['i_ident'];if(s==='select')return['i_sel'];
+ if(s==='P1'||s==='P2'){const i=pIdx(),p=S.P[i],F=i?v.F2:v.F1,A=i?v.t2:v.t1;if(!p.clamp)return['i_pang','P'+(i+1),A];if(!p.hanger)return['i_phang'];if(Fp(i)!==F)return['i_pload',F];return['i_pdone']}
+ if(s==='bal'){const p=S.P[2];if(!p.clamp)return['i_bmove'];if(!p.hanger)return['i_phang'];if(!centred())return['i_bload'];return['i_bcheck']}
+ if(s==='rec')return['i_rec'];
+ if(s==='graph'){const g=S.g;if(!g.scale)return['i_gscale'];if(!g.F1)return['i_gF1'];if(!g.F2)return['i_gF2'];if(!g.FR)return['i_gFR'];if(!g.ruler||!g.prot)return['i_gtools'];return['i_gread']}
+ if(s==='comp')return['i_comp'];if(s==='errors')return['i_err'];return['i_sub']}
+const WHY={i_pang:'w_pang',i_pload:'w_pload',i_bload:'w_bload',i_bcheck:'w_bload',i_rec:'w_rec',i_gF2:'w_gF2',i_comp:'w_comp'};
+function hint(){const s=S.st;return t({aim:'h_aim',ident:'h_ident',select:'h_sel',P1:'h_P',P2:'h_P',bal:'h_bal',rec:'h_rec',graph:'h_graph',comp:'h_comp',errors:'h_err'}[s]||'i_sub')}
+function subsHTML(){const s=S.st;let a=null;
+ if(s==='P1'||s==='P2'||s==='bal'){const i=pIdx(),p=S.P[i];a=[['ss_set',p.clamp],['ss_hang',p.hanger],['ss_load',p.m.length>0]];if(s==='bal')a.push(['ss_center',p.hanger&&centred()]);a.push(['ss_check',false])}
+ if(s==='graph'){const g=S.g;a=[['ss_scale',!!g.scale],['ss_F1',!!g.F1],['ss_F2',!!g.F2],['ss_FR',g.FR],['ss_ruler',g.ruler&&g.prot],['ss_read',false]]}
+ if(!a)return'';const cur=a.findIndex(x=>!x[1]);return `<div class="chips">${a.map((x,j)=>`<span class="chip ${x[1]?'d':j===cur?'c':''}">${x[1]?'✓ ':''}${esc(t(x[0]))}</span>`).join('')}</div>`}
+function nextTarget(){const s=S.st;
+ if(s==='aim')return S.aimDone?['[data-a=next]']:['.opts'];if(s==='ident')return S.identDone?['[data-a=next]']:['select[data-k]','[data-a=ident]'];if(s==='select')return S.benchDone?['[data-a=next]']:[S.bench.size?'[data-a=bench]':'.shelf'];
+ if(s==='P1'||s==='P2'||s==='bal'){const i=pIdx(),p=S.P[i],v=S.vals;if(!p.clamp)return['#fz','[data-a=pmove]','[data-a=pclamp]'];if(!p.hanger)return['[data-a=phang]'];
+  if(s!=='bal'){const F=i?v.F2:v.F1;return Fp(i)===F?['[data-a=pdone]']:['[data-a=padd]','#fh']}return centred()?['[data-a=bcheck]']:['[data-a=padd]','#fh']}
+ if(s==='rec')return['#fz','#fh','[data-k=FE]','[data-k=TE]','[data-k=FR]','[data-k=TR]','[data-a=rec]'];
+ if(s==='graph'){const g=S.g;if(!g.scale)return['[data-k=gs]','[data-a=gscale]'];if(!g.F1)return['[data-k=g1L]','[data-k=g1a]','[data-a=gF1]'];if(!g.F2)return['[data-k=g2s]','[data-k=g2L]','[data-k=g2a]','[data-a=gF2]'];if(!g.FR)return['[data-a=gFR]'];if(!g.ruler)return['[data-a=gruler]'];if(!g.prot)return['[data-a=gprot]'];return['[data-k=gmL]','[data-k=gmA]','[data-k=gmF]','[data-k=gmE]','[data-k=gmT]','[data-a=gcheck]']}
+ if(s==='comp')return[...CF.map(c=>`[data-k=${c[0]}]`),'[data-a=comp]'];
+ if(s==='errors'){const u=S.errOrder.find(i=>!S.inp['e'+i]||(S.errRes&&S.errRes[i]===false));return u!=null?[`.erow[data-i="${u}"] .seg3`]:['[data-a=errs]']}
+ return['[data-a=submit]']}
+function applyGlow(){document.querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'));if(!S||S.mode!=='guided'||$('#lab').hidden)return;const root=$('#stage');
+ for(const sel of nextTarget()){let stop=false;for(let e of root.querySelectorAll(sel)){const fill=(e.tagName==='INPUT'&&e.type!=='range')||e.tagName==='SELECT';
+  if(fill){if(!e.disabled&&!e.value){e.classList.add('glow');stop=true;break}}else{if(e.tagName.toLowerCase()==='svg')e=e.parentElement;e.classList.add('glow')}}if(stop)break}}
+function modeBar(){if(S.mode==='demo'){const n=DEMO.length,i=S.demoI;return `<div class="mb"><div class="lhead"><span class="tag">${esc(t('demoStep',i,n))}</span><div class="pbar"><i style="width:${i/n*100}%"></i></div></div>${subsHTML()}<p class="say">${esc(M(S.say))}</p><div class="btns"><button class="go" data-a="dnext" ${i>=n||busy?'disabled':''}>${esc(t(i===0?'startDemo':i>=n?'finished':'nextStep'))}</button><button data-a="restart">${esc(t('restartDemo'))}</button></div></div>`}
+ if(ex())return `<div class="mb exam"><p class="tag">${esc(t('examTag'))}</p><p class="say">${esc(t('examTxt'))}</p></div>`;
+ const si=STAGES.indexOf(S.st),k=instrKey(),w=WHY[k[0]],h=S.hint||S.fails>=2;
+ return `<div class="mb"><div class="lhead"><span class="tag">${esc(t('stepOf',si+1,STAGES.length))}</span><div class="pbar"><i style="width:${si/STAGES.length*100}%"></i></div></div>${subsHTML()}
+ <p class="tag">${esc(t('nowDo'))}</p><p class="say">${esc(t(...k))}</p><p class="mut">${esc(t('glowNote'))}</p>
+ <div class="btns">${w?`<button class="whyb" data-a="why">${esc(t('whyQ'))}</button>`:''}${h?'':`<button class="whyb" data-a="hint">${esc(t('showHint'))}</button>`}</div>${w&&S.why?`<p class="why">${esc(t(w))}</p>`:''}${h?`<p class="hint"><b>${esc(t('hintL'))}</b> ${esc(hint())}</p>`:''}</div>`}
+function drawInst(){const g=id=>document.getElementById(id),s=S.st,i=s==='rec'?2:pIdx();
+ if(g('ft'))g('ft').innerHTML=tableSVG();if(g('fz')&&i!=null)g('fz').innerHTML=zoomSVG(S.P[i].ang,S.P[i].ang);if(g('fh'))g('fh').innerHTML=hangSVG();if(g('gp'))g('gp').innerHTML=graphSVG();
+ const rs=g('ringst');if(rs&&s!=='rec'){const any=S.P.some(q=>q.hanger),c=centred();rs.className=any&&c?'okt':'mut';rs.textContent=any?t(c?'ringOk':'ringBad'):''}
+ if(S.mode==='guided'&&!$('#lab').hidden){$('#modebar').innerHTML=modeBar();applyGlow()}}
+function render(){$('#modebar').innerHTML=modeBar();$('#stage').innerHTML=stageHTML();$('#tables').innerHTML=tablesHTML();$('#steps').innerHTML=stepsHTML();drawFb();drawInst();applyGlow()}
+
+/* ---------- actions ---------- */
+const A={
+lang(){LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('labLang',LANG)}catch(e){}applyLang();if(S&&!$('#lab').hidden)render();if(!$('#rep').hidden)showReport()},
+tab(v){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));const isL=v==='learn';$('#learn').hidden=!isL;$('#lab').hidden=isL;if(!isL)newRun(v,true);window.scrollTo({top:0})},
+restart(){newRun(S.mode,S.vals.manual)},vals(v){newRun(S.mode,v==='1')},
+hint(){S.hint=true;render()},why(){S.why=!S.why;$('#modebar').innerHTML=modeBar();applyGlow()},
+next(){S.st=STAGES[STAGES.indexOf(S.st)+1];S.fails=0;S.hint=false;S.why=false;S.hl='';render()},
+aim(i){i=+i;if(S.aimDone)return;S.aimPick=i;const o=S.aimOpts[i];fbl([ck('name','aim',!!o.ok,['aimOk'],['aimBad'])]);if(o.ok||ex())S.aimDone=true;render()},
+ident(){const r=[];S.identOrder.forEach((id,i)=>{r.push(ck('ident','id_'+id,S.inp['id_'+id]===IDS[id],['idOk',i+1,IDS[id]],['idBad',i+1,t('hn_'+id)]));r.push(ck('ident','fn_'+id,S.inp['fn_'+id]==='fn_'+id,['fOk',i+1],['fBad',i+1]))});fbl(r);if(r.every(x=>x[0])||ex())S.identDone=true;render()},
+shelf(id){if(S.benchDone)return;S.bench.has(id)?S.bench.delete(id):S.bench.add(id);render()},
+bench(){const miss=APP.filter(a=>a.need&&!S.bench.has(a.id)).length,extra=APP.filter(a=>!a.need&&S.bench.has(a.id)).map(a=>a.name),ok=!miss&&!extra.length;
+ fbl([ck('select','bench',ok,['benchOk'],[miss?t('benchMiss',miss):'',extra.length?t('benchExtra',extra.join(', ')):''].join(' ').trim())]);if(ok||ex())S.benchDone=true;render()},
+pmove(d){const p=S.P[pIdx()];if(p.clamp){info(['pLocked']);return}p.ang=md(p.ang+ +d);drawInst()},
+pclamp(){const p=S.P[pIdx()];p.clamp=!p.clamp;render()},
+phang(){const i=pIdx(),p=S.P[i];if(p.hanger){p.hanger=false;p.m=[];render();return}if(!p.clamp){fbl([ck('proc','clampFirst'+i,false,['cl_ok'],['unclampLoad'])]);if(!ex())return}else chk('proc','clampFirst'+i,true,['cl_ok'],'');p.hanger=true;render()},
+padd(m){const i=pIdx(),p=S.P[i];if(!p.hanger){info(['noHanger']);return}p.m.push(+m);drawInst();$('#fh')&&($('#fh').innerHTML=hangSVG())},
+prm(){const p=S.P[pIdx()];p.m.pop();drawInst()},
+pdone(){const i=pIdx(),p=S.P[i],v=S.vals,F=i?v.F2:v.F1,A0=i?v.t2:v.t1;if(!p.clamp){info(['needClamp']);return}if(!p.hanger||!p.m.length){info(['needLoad']);return}
+ const tot=Fp(i),r=[ck('setup','ang'+i,p.ang===A0,['angOk',A0],['angBad',A0]),ck('setup','mass'+i,tot===F,['massOk',F],tot===F+50?['massHang',tot,F]:['massBad',F])];
+ fbl(r);if(r.every(x=>x[0])||ex())A.next();else render()},
+bcheck(){const p=S.P[2];if(!p.clamp||!p.hanger||!p.m.length){info(['balNeedP3']);return}const n=net(),ok=n.mag<=TOL;
+ fbl(ok?[ck('setup','bal',true,['balOk'],['balBad'])]:[ck('setup','bal',false,['balOk'],['balBad']),[false,['balDir',Math.round(n.ang)]]]);if(ok||ex())A.next();else render()},
+rec(){const k=['FE','TE','FR','TR'].map(x=>num(S.inp[x]));if(k.some(x=>!Number.isFinite(x))){info(['fill4']);return}const [fe,te,fr,tr]=k,p=S.P[2],tot=Fp(2),T=theo(S.vals);
+ const r=[ck('rec','FE',fe===tot,['fe_ok',tot],fe===tot-50?['fe_hang']:['fe_bad']),ck('read','TE',angNear(te,p.ang,0.5),['te_ok',p.ang],['te_bad']),ck('rec','FR',near(fr,fe,0.01),['fr_ok'],['fr_bad']),ck('calc','TR',angNear(tr,te-180,0.5),['tr_ok'],angNear(tr,te,0.5)?['tr_same']:['tr_bad'])];
+ chk('setup','balRec',centred(),['bal_k'],['bal_kb']);r.push(ck('final','finFT',near(tot,T.FR,10)&&angNear(p.ang,T.tE,3),['fin_ok'],['fin_bad']));
+ fbl(r);if(r.slice(0,4).every(x=>x[0])||ex()){Object.assign(S.rec,{FE:S.inp.FE,TE:S.inp.TE,FR:S.inp.FR,TR:S.inp.TR});A.next()}else render()},
+gscale(){const sc=num(S.inp.gs);if(!sc){info(['sc_need']);return}const v=S.vals,a=gvec(v.F1/sc,v.t1),b=gvec(v.F2/sc,v.t2),pts=[a,[a[0]+b[0],a[1]+b[1]]],fit=pts.every(q=>Math.abs(q[0])<=9.6&&Math.abs(q[1])<=7.2);
+ fbl([ck('setup','gscale',fit,['sc_ok'],['sc_bad'])]);if(fit||ex()){S.g.scale=sc}render()},
+gF1(){const L=num(S.inp.g1L),a=num(S.inp.g1a);if(!Number.isFinite(L)||!Number.isFinite(a)){info(['gNeed']);return}const v=S.vals,ok=near(L,v.F1/S.g.scale,0.05)&&angNear(a,v.t1,0.5);
+ fbl([ck('calc','g1',ok,['g1_ok'],['g1_bad2'])]);S.g.F1={L,a};if(!ok&&!ex()){S.g.F1=null;render();return}render()},
+gF2(){const L=num(S.inp.g2L),a=num(S.inp.g2a),from=S.inp.g2s;if(!Number.isFinite(L)||!Number.isFinite(a)||!from){info(['gNeed']);return}const v=S.vals,ok=near(L,v.F2/S.g.scale,0.05)&&angNear(a,v.t2,0.5);
+ const r=[ck('proc','t2h',from==='head',['t2h_ok'],['t2h_bad']),ck('calc','g2',ok,['g2_ok'],['g2_bad'])];fbl(r);if(r.every(x=>x[0])||ex()){S.g.F2={L,a,from}}render()},
+gFR(){S.g.FR=true;render()},gruler(){S.g.ruler=true;render()},gprot(){S.g.prot=true;render()},
+gcheck(){const k=['gmL','gmA','gmF','gmE','gmT'].map(x=>num(S.inp[x]));if(k.some(x=>!Number.isFinite(x))){info(['fillG']);return}const [L,a,F,Fe,Te]=k,E=gEnds(S.g),sc=S.g.scale,T=theo(S.vals);
+ const r=[ck('read','gl',near(L,E.FRL,0.1),['gl_ok'],['gl_bad']),ck('read','ga',angNear(a,E.FRa,1.2),['ga_ok'],['ga_bad']),ck('calc','gc',near(F,L*sc,1),['gc_ok'],['gc_bad']),ck('calc','ge',near(Fe,F,1)&&angNear(Te,a+180,1),['ge_ok'],['ge_bad'])];
+ r.push(ck('final','gfin',near(F,T.FR,12)&&angNear(a,T.tR,3),['gf_ok'],['gf_bad']));fbl(r);if(r.slice(0,4).every(x=>x[0])||ex()){Object.assign(S.rec,{gF:S.inp.gmF,gA:S.inp.gmA,gE:S.inp.gmE,gT:S.inp.gmT});A.next()}else render()},
+comp(){const x={};for(const [k] of CF){x[k]=num(S.inp[k]);if(!Number.isFinite(x[k])){info(['fillC']);return}}const v=S.vals,c=(a,b)=>near(a,b,0.6),r=[];
+ const part=(k,lab,exp,f,rad,typo)=>{let bad=['c_bad',lab,f];if(rad!=null&&c(x[k],rad))bad=['c_rad',lab];if(typo!=null&&c(x[k],typo))bad=['c_typo'];r.push(ck('calc','c_'+k,c(x[k],exp),['c_ok',lab],bad))};
+ part('c1x','F1x',v.F1*Math.cos(v.t1*DEG),'F1 cos θ1',v.F1*Math.cos(v.t1));part('c1y','F1y',v.F1*Math.sin(v.t1*DEG),'F1 sin θ1',v.F1*Math.sin(v.t1),v.F2*Math.sin(v.t1*DEG));
+ part('c2x','F2x',v.F2*Math.cos(v.t2*DEG),'F2 cos θ2',v.F2*Math.cos(v.t2));part('c2y','F2y',v.F2*Math.sin(v.t2*DEG),'F2 sin θ2',v.F2*Math.sin(v.t2));
+ part('cRx','FRx',x.c1x+x.c2x,'F1x + F2x');part('cRy','FRy',x.c1y+x.c2y,'F1y + F2y');
+ const Rm=Math.hypot(x.cRx,x.cRy),Ra=md(Math.atan2(x.cRy,x.cRx)/DEG),raw=Math.atan(x.cRy/x.cRx)/DEG;
+ r.push(ck('calc','c_cR',near(x.cR,Rm,0.6),['c_ok','FR'],['c_mag']));
+ r.push(ck('calc','c_cT',angNear(x.cT,Ra,0.6),['c_ok','θR'],near(x.cT,raw,0.6)?(x.cRx<0?['c_quad',rd(raw,1)]:['c_quad4']):['c_bad','θR','tan⁻¹(FRy/FRx)']));
+ r.push(ck('calc','c_cE',near(x.cE,x.cR,0.6)&&angNear(x.cTE,x.cT+180,0.6),['c_ok','FE, θE'],['c_eq']));
+ const T=theo(v);r.push(ck('final','cfin',near(x.cR,T.FR,1)&&angNear(x.cT,T.tR,1),['c_ok','FR, θR'],['c_bad','FR, θR','√(FRx² + FRy²), tan⁻¹']));
+ fbl(r.filter(z=>!z[0]).length?r.filter(z=>!z[0]):[[true,['c_ok','FR, θR, FE, θE']]]);if(r.every(z=>z[0])||ex()){Object.assign(S.rec,{cR:S.inp.cR,cT:S.inp.cT,cE:S.inp.cE,cTE:S.inp.cTE});A.next()}else render()},
+epick(v){const [i,c]=v.split(':');S.inp['e'+i]=c;if(S.errRes)S.errRes[i]=null;render()},
+errs(){const n=ERRS.length;if(S.errOrder.some(i=>!S.inp['e'+i])){info(['errAll']);return}const res={};let right=0;ERRS.forEach((x,i)=>{res[i]=S.inp['e'+i]===x.c;if(res[i])right++});const all=right===n,c=S.checks.sources;
+ if(!c)S.checks.sources={cat:'final',ok:all,credit:right/n,good:['er_ok3'],bad:['er_rep',n-right,n],retry:false};else if(!ex()&&!c.ok&&all){c.ok=true;c.credit=Math.max(c.credit,.5);c.retry=true}
+ if(!all)S.fails++;S.errRes=res;fbl([[all,all?['er_ok3']:['er_some',n-right]]]);if(all||ex())A.next();else render()},
+submit(){showReport()},close(){$('#rep').hidden=true},
+async dnext(){if(busy||S.demoI>=DEMO.length)return;busy=true;const d=DEMO[S.demoI];S.say=d.say;render();try{await d.run()}catch(err){console.error(err)}S.demoI++;busy=false;render()}
+};
+
+/* ---------- report ---------- */
+function showReport(){const cs=Object.values(S.checks);const cats=CATS.map(([k,w])=>{const c=cs.filter(x=>x.cat===k),f=c.length?avg(c.map(x=>x.credit)):0;return {k,w,f,s:rd(w*f,1)}});
+ const tot=Math.round(cats.reduce((a,c)=>a+c.s,0)),group=a=>{const m=new Map;a.forEach(x=>m.set(x,(m.get(x)||0)+1));return [...m].map(([x,n])=>`<li>${esc(x)}${n>1?` (×${n})`:''}</li>`).join('')};
+ const good=group(cs.filter(c=>c.ok&&!c.retry&&c.good).map(c=>M(c.good))),bad=group(cs.filter(c=>(!c.ok||c.retry)&&c.bad).map(c=>(c.retry?t('retry'):'')+M(c.bad)));
+ const weak=cats.filter(c=>c.f<0.8),ready=tot>=85&&cats.every(c=>c.f>=0.6),verdict=t(ready?'ready':tot>=70?'almost':'notready');
+ $('#rep').innerHTML=`<div class="rc" role="dialog" aria-label="Report"><p class="tag">${esc(t(ex()?'r_exam':'r_guided'))} · <span dir="ltr">Experiment # 2 Force Table</span> · ${esc(t('r_sim'))}</p><div class="score">${tot}<span style="font-size:.4em"> / 100</span></div>
+ <p class="verdict" style="background:${ready?'color-mix(in srgb,var(--ok) 18%,var(--bg))':'color-mix(in srgb,var(--hi) 40%,var(--bg))'}">${esc(verdict)}</p>
+ ${cats.map(c=>`<div class="bar"><div>${esc(t('c_'+c.k))}<div class="t"><i style="width:${c.f*100}%"></i></div></div><b>${c.s} / ${c.w}</b></div>`).join('')}
+ <h3>${esc(t('r_good'))}</h3><ul class="good-l">${good||`<li>${esc(t('r_none'))}</li>`}</ul><h3>${esc(t('r_bad'))}</h3><ul class="bad-l">${bad||`<li>${esc(t('r_nobad'))}</li>`}</ul>
+ <h3>${esc(t('r_rep'))}</h3><ul>${weak.length?weak.map(c=>`<li>${esc(t('R_'+c.k))}</li>`).join(''):`<li>${esc(t('r_norep'))}</li>`}</ul>
+ <div class="btns"><button class="go" data-a="restart">${esc(t('restartB'))}</button>${!ex()?`<button data-a="tab" data-v="exam">${esc(t('r_take'))}</button>`:''}<button data-a="close">${esc(t('r_close'))}</button></div></div>`;$('#rep').hidden=false}
+
+/* ---------- demo ---------- */
+function anim(from,to,ms,set){return new Promise(res=>{if(REDUCE||ms<=0){set(to);drawInst();res();return}const t0=performance.now();const f=tt=>{const p=Math.min(1,(tt-t0)/ms),e=p<.5?2*p*p:1-2*(1-p)**2;set(from+(to-from)*e);drawInst();p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
+function massesFor(extra){const out=[];for(const m of [200,100,50,20,10,5]){while(extra>=m){out.push(m);extra-=m}}return out}
+const DX={
+d1:['Purpose first: verify the parallelogram law of vector addition by using a force table.','الهدف أولاً: التحقّق من قانون متوازي الأضلاع لجمع المتجهات باستخدام طاولة القوى.'],
+d2:['Identify the apparatus: force table (angle scale on the rim), pulley + clamp, mass hanger (50 g itself), protractor.','تعرّف على الأدوات: طاولة القوى (مقياس الزوايا على الحافة)، البكرة مع المشبك، حامل الأثقال (وزنه 50 g)، والمنقلة.'],
+d3:['Select the 8 items from the manual. Stopwatch, vernier, spring balance and thermometer are not needed.','اختر الأدوات الثمانية من الدليل. ما نحتاج ساعة إيقاف ولا ورنية ولا ميزان نابضي ولا ميزان حرارة.'],
+d4:['Force 1: move pulley P1 around the rim to {0}°. Watch the zoom: the red string line sits exactly on {0}.','القوة الأولى: حرّك البكرة P1 على الحافة إلى {0}°. شوف التكبير: خط الخيط الأحمر على {0} بالضبط.'],
+d5:['Tighten the clamp, then hang the hanger. It is already 50 g, so add {0} g to make {1} g in total.','اشدد المشبك، بعدين علّق الحامل. هو نفسه 50 g، فأضف {0} g عشان يصير المجموع {1} g.'],
+d6:['Force 2: pulley P2 to {0}°, clamp, hanger 50 g + {1} g = {2} g. The ring is now pulled against the peg.','القوة الثانية: البكرة P2 إلى {0}°، تثبيت، حامل 50 g + {1} g = {2} g. الحلقة الحين مسحوبة على المسمار.'],
+d7:['Pulley P3 goes on the opposite side. Move it to about {0}° and clamp it.','البكرة P3 تروح للجهة المعاكسة. حرّكها لحوالي {0}° وثبّتها.'],
+d8:['Hang the hanger and add masses little by little. At {0} g in total the ring floats in the middle, not touching the peg — balanced!','علّق الحامل وأضف الأثقال شوي شوي. عند {0} g بالمجموع الحلقة تصير بالوسط وما تلمس المسمار — اتّزنت!'],
+d9:['Record: FE = {0} g at θE = {1}°. The resultant is the same size, opposite way: FR = {0} g at θR = {1} − 180 = {2}°.','سجّل: FE = {0} g عند θE = {1}°. المحصّلة نفس المقدار بس عكس الاتجاه: FR = {0} g عند θR = {1} − 180 = {2}°.'],
+d10:['Graphical method: scale 1 cm = 20 g. F1 = {0} ÷ 20 = {1} cm at {2}°. F2 starts at the HEAD of F1: {3} ÷ 20 = {4} cm at {5}°.','الطريقة البيانية: المقياس 1 cm = 20 g. F1 = {0} ÷ 20 = {1} cm عند {2}°. F2 تبدأ من رأس F1: {3} ÷ 20 = {4} cm عند {5}°.'],
+d11:['Draw FR from the tail of F1 to the head of F2, then measure it with the ruler and protractor: {0} cm at {1}°. So FR = {0} × 20 = {2} g, and FE = {2} g at {3}°.','ارسم FR من ذيل F1 لرأس F2، بعدين قِسها بالمسطرة والمنقلة: {0} cm عند {1}°. إذن FR = {0} × 20 = {2} g، و FE = {2} g عند {3}°.'],
+d12:['Component method (calculator in DEG): F1x = {0}, F1y = {1}, F2x = {2}, F2y = {3}. FRx = {4}, FRy = {5}. FR = √(FRx² + FRy²) = {6} g. tan⁻¹ gives {7}°; FRx is negative so add 180° → θR = {8}°. FE = {6} g at {9}°.','طريقة المركّبات (الآلة على DEG): F1x = {0}، F1y = {1}، F2x = {2}، F2y = {3}. FRx = {4}، FRy = {5}. FR = √(FRx² + FRy²) = {6} g. tan⁻¹ تعطي {7}°؛ و FRx سالبة فنضيف 180° ← θR = {8}°. FE = {6} g عند {9}°.'],
+d13:['Sources of error in 3 groups. Personal: parallax, forgetting the hanger, careless setup or drawing. Systematic: pulley friction, inaccurate masses, table not level. Random: judging “centred”, vibrations, estimating between marks.','مصادر الخطأ 3 مجموعات. Personal: Parallax، نسيان الحامل، تجهيز أو رسم بإهمال. Systematic: احتكاك البكرات، كتل مو دقيقة، طاولة مو مستوية. Random: الحكم على «بالوسط»، اهتزازات، التقدير بين العلامات.'],
+d14:['Demonstration complete. Your turn: open Guided practice — the next thing to touch will glow yellow.','انتهى العرض. دورك الحين: افتح التدريب الموجّه — الشي اللي تلمسه بعدين راح يلمع بالأصفر.']};
+Object.assign(TX,DX);
+function buildDemo(){const D=[],P=(say,run)=>D.push({say,run}),go=s=>{S.st=s;S.hl='';render()},v=S.vals,T=theo(v);
+ const setP=async(i,A0,F)=>{S.hl='pulley';const p=S.P[i];await anim(p.ang,A0+(Math.abs(A0-p.ang)>180?(A0>p.ang?-360:360):0),1100,a=>{p.ang=md(Math.round(a))});p.ang=A0;drawInst()};
+ const load=i=>{const p=S.P[i];p.clamp=true;p.hanger=true;chk('proc','clampFirst'+i,true,['cl_ok'],'');};
+ P(['d1'],()=>{go('aim');A.aim(S.aimOpts.findIndex(o=>o.ok))});
+ P(['d2'],()=>{go('ident');S.identOrder.forEach(id=>{S.inp['id_'+id]=IDS[id];S.inp['fn_'+id]='fn_'+id});A.ident()});
+ P(['d3'],()=>{go('select');APP.forEach(a=>{if(a.need)S.bench.add(a.id)});A.bench()});
+ P(['d4',v.t1],async()=>{go('P1');await setP(0,v.t1)});
+ P(['d5',v.F1-50,v.F1],()=>{load(0);S.P[0].m=massesFor(v.F1-50);render();A.pdone()});
+ P(['d6',v.t2,v.F2-50,v.F2],async()=>{await setP(1,v.t2);load(1);S.P[1].m=massesFor(v.F2-50);render();A.pdone()});
+ const tE=Math.round(T.tE),mE=Math.round(T.FR/5)*5;
+ P(['d7',tE],async()=>{await setP(2,tE);S.P[2].clamp=true;render()});
+ P(['d8',mE],async()=>{load(2);render();const ms=massesFor(mE-50);for(const m of ms){S.P[2].m.push(m);drawInst();await new Promise(r=>setTimeout(r,REDUCE?0:350))}A.bcheck()});
+ P(['d9',mE,tE,md(tE-180)],()=>{Object.assign(S.inp,{FE:String(mE),TE:String(tE),FR:String(mE),TR:String(md(tE-180))});A.rec()});
+ const L1=rd(v.F1/20,2),L2_=rd(v.F2/20,2);
+ P(['d10',v.F1,L1,v.t1,v.F2,L2_,v.t2],()=>{S.inp.gs='20';A.gscale();Object.assign(S.inp,{g1L:String(L1),g1a:String(v.t1)});A.gF1();Object.assign(S.inp,{g2s:'head',g2L:String(L2_),g2a:String(v.t2)});A.gF2()});
+ D.push({get say(){const E=gEnds(S.g)||{FRL:T.FR/20,FRa:T.tR};const L=rd(E.FRL,1),a=Math.round(E.FRa);return ['d11',L,a,rd(L*20,0),md(a+180)]},run:()=>{A.gFR();A.gruler();A.gprot();const E=gEnds(S.g),L=rd(E.FRL,1),a=Math.round(E.FRa);Object.assign(S.inp,{gmL:String(L),gmA:String(a),gmF:String(rd(L*20,0)),gmE:String(rd(L*20,0)),gmT:String(md(a+180))});A.gcheck()}});
+ const cx={c1x:rd(v.F1*Math.cos(v.t1*DEG),1),c1y:rd(v.F1*Math.sin(v.t1*DEG),1),c2x:rd(v.F2*Math.cos(v.t2*DEG),1),c2y:rd(v.F2*Math.sin(v.t2*DEG),1)};cx.cRx=rd(cx.c1x+cx.c2x,1);cx.cRy=rd(cx.c1y+cx.c2y,1);cx.cR=rd(Math.hypot(cx.cRx,cx.cRy),1);const raw=rd(Math.atan(cx.cRy/cx.cRx)/DEG,1);cx.cT=rd(md(Math.atan2(cx.cRy,cx.cRx)/DEG),1);cx.cE=cx.cR;cx.cTE=rd(md(cx.cT+180),1);
+ P(['d12',cx.c1x,cx.c1y,cx.c2x,cx.c2y,cx.cRx,cx.cRy,cx.cR,raw,cx.cT,cx.cTE],()=>{for(const k in cx)S.inp[k]=String(cx[k]);A.comp()});
+ P(['d13'],()=>{ERRS.forEach((e,i)=>S.inp['e'+i]=e.c);A.errs()});
+ P(['d14'],()=>{});return D}
+
+/* ---------- lesson ---------- */
+const LS={i:0,q:{},r:{},ck:{}};
+try{const s=JSON.parse(localStorage.getItem('exp2lesson')||'null');if(s){LS.i=s.i||0;LS.ck=s.ck||{}}}catch(e){}
+function saveLS(){try{localStorage.setItem('exp2lesson',JSON.stringify({i:LS.i,ck:LS.ck}))}catch(e){}}
+function miniTable(P){return `<figure class="inst"><svg viewBox="0 0 720 720">${tableSVG({P})}</svg></figure>`}
+const MANP=(m3)=>[{ang:30,clamp:true,hanger:true,m:[50]},{ang:155,clamp:true,hanger:true,m:[100,50]},m3||{ang:305,clamp:false,hanger:false,m:[]}];
+function vecPic(){return `<svg viewBox="0 0 600 260" role="img"><line x1="40" y1="200" x2="560" y2="200" stroke="#888"/><line x1="300" y1="250" x2="300" y2="20" stroke="#888"/><line x1="300" y1="200" x2="480" y2="96" stroke="#1d5fa8" stroke-width="4" marker-end="url(#ah)"/><path d="M370 200A70 70 0 0 0 360 166" fill="none" stroke="#c42d1e" stroke-width="2"/><text x="382" y="190" font-size="16" fill="#c42d1e">θ</text><text x="400" y="128" font-size="16" font-weight="700" fill="#1d5fa8">F</text><text x="470" y="80" font-size="14" class="svgt">${esc(L2(['length = magnitude','الطول = المقدار']))}</text><text x="380" y="232" font-size="14" class="svgt">${esc(L2(['θ = direction from +x','θ = الاتجاه من +x']))}</text></svg>`}
+function reqPic(){return `<svg viewBox="0 0 600 240" role="img"><line x1="300" y1="120" x2="420" y2="40" stroke="#c42d1e" stroke-width="4" marker-end="url(#ah)"/><line x1="300" y1="120" x2="180" y2="200" stroke="#0f7a55" stroke-width="4" marker-end="url(#ah)"/><circle cx="300" cy="120" r="5" fill="#333"/><text x="430" y="40" font-size="16" font-weight="700" fill="#c42d1e">FR</text><text x="140" y="222" font-size="16" font-weight="700" fill="#0f7a55">FE</text><text x="440" y="70" font-size="14" class="svgt">${esc(L2(['same length','نفس الطول']))}</text><text x="40" y="180" font-size="14" class="svgt">${esc(L2(['opposite way (180°)','عكس الاتجاه (180°)']))}</text></svg>`}
+function t2hPic(){const g={scale:20,F1:{L:5,a:30},F2:{L:10,a:155,from:'head'},FR:true};return `<svg viewBox="0 0 600 450">${graphSVG(g)}</svg>`}
+function quadPic(){return `<svg viewBox="0 0 600 280" role="img"><line x1="60" y1="140" x2="540" y2="140" stroke="#888"/><line x1="300" y1="20" x2="300" y2="260" stroke="#888"/>${[['II  (+180°)',150,70,'FRx < 0, FRy > 0'],['I  (as is)',420,70,'FRx > 0, FRy > 0'],['III  (+180°)',150,210,'FRx < 0, FRy < 0'],['IV  (+360°)',420,210,'FRx > 0, FRy < 0']].map(([a,x,y,b])=>`<text x="${x}" y="${y}" font-size="16" font-weight="700" text-anchor="middle" class="svgt">${a}</text><text x="${x}" y="${y+22}" font-size="13" text-anchor="middle" class="svgt">${b}</text>`).join('')}</svg>`}
+const LES=[
+{h:['Today: one big idea','اليوم: فكرة وحدة كبيرة'],b:[`<ol class="big"><li>Two strings pull a ring with two forces.</li><li>Find <b>one</b> force that does the same job → the <b>resultant</b>.</li><li>Do it <b>3 ways</b>: force table, drawing, calculator.</li></ol>`,`<ol class="big"><li>خيطين يسحبون حلقة بقوتين.</li><li>أوجد قوة <b>وحدة</b> تسوي نفس الشغل ← <b>المحصّلة</b>.</li><li>سوّها بـ<b>3 طرق</b>: طاولة القوى، الرسم، الآلة الحاسبة.</li></ol>`],v:()=>miniTable(MANP())},
+{h:['A force is an arrow','القوة = سهم'],b:[`<ul class="big"><li>Arrow <b>length</b> = how strong (magnitude).</li><li>Arrow <b>direction</b> = angle θ, measured from +x counter-clockwise.</li><li>Here force is written in <b>grams</b>: “a 100 g force”.</li></ul>`,`<ul class="big"><li><b>طول</b> السهم = قوّتها (المقدار).</li><li><b>اتجاه</b> السهم = الزاوية θ، من +x عكس عقارب الساعة.</li><li>هنا القوة مكتوبة بـ<b>الجرام</b>: «قوة 100 g».</li></ul>`],v:vecPic},
+{h:['Resultant vs equilibrant','المحصّلة والموازِنة'],b:[`<ul class="big"><li><b>Resultant FR</b> = the two forces added.</li><li><b>Equilibrant FE</b> = the force that <b>cancels</b> them (balances the ring).</li><li>Same size, <b>opposite</b> direction.</li></ul><p class="key">θR = θE − 180°</p>`,`<ul class="big"><li><b>المحصّلة FR</b> = مجموع القوتين.</li><li><b>الموازِنة FE</b> = القوة اللي <b>تلغيهم</b> (توازن الحلقة).</li><li>نفس المقدار، و<b>عكس</b> الاتجاه.</li></ul><p class="key">${F('θR = θE − 180°')}</p>`],v:reqPic,
+ quiz:{q:['FE is 165 g at 305°. What is FR?','FE = 165 g عند 305°. كم FR؟'],o:['165 g at 125°','165 g at 305°','330 g at 125°'],ok:0,why:['Same size, and 305 − 180 = 125°.','نفس المقدار، و 305 − 180 = 125°.']}},
+{h:['The apparatus','الأدوات'],b:[`<ul class="big"><li><b>Force table</b>: round, with a 0–360° scale.</li><li><b>Pulleys + clamps</b>: set each string’s angle.</li><li><b>Mass hangers</b>: <b>each one is already 50 g!</b></li><li><b>Ruler + protractor + paper</b>: for the drawing.</li></ul>`,`<ul class="big"><li><b>Force table</b>: دائرية، عليها مقياس 0–360°.</li><li><b>Pulleys + clamps</b>: تضبط زاوية كل خيط.</li><li><b>Mass hangers</b>: <b>كل حامل وزنه 50 g من الأساس!</b></li><li><b>Ruler + protractor + paper</b>: للرسم.</li></ul>`],
+ v:()=>`<div class="mission">${['table','pulley','hanger','masses'].map(id=>`<div class="mi">${PIC[id]}<div style="font-size:14px">${APP.find(a=>a.id===id).name}</div></div>`).join('')}</div>`,
+ quiz:{q:['A hanger with one 50 g mass on it pulls with…','حامل عليه ثقل 50 g يسحب بـ…'],o:['50 g','100 g','150 g'],ok:1,why:['Hanger 50 g + 50 g = 100 g.','الحامل 50 g + 50 g = 100 g.']}},
+{h:['Step 1: the first force','خطوة 1: القوة الأولى'],b:[`<ol class="big"><li>Move pulley P1 to <b>30°</b> and clamp it.</li><li>Hang a hanger (50 g).</li><li>Add <b>50 g</b> → total <b>100 g</b>.</li></ol>`,`<ol class="big"><li>حرّك البكرة P1 إلى <b>30°</b> وثبّتها.</li><li>علّق حامل (50 g).</li><li>أضف <b>50 g</b> ← المجموع <b>100 g</b>.</li></ol>`],v:()=>`<figure class="inst"><svg viewBox="0 0 600 120">${zoomSVG(30,30)}</svg><figcaption>${esc(L2(['The red string line exactly on 30','خط الخيط الأحمر على 30 بالضبط']))}</figcaption></figure>${miniTable([{ang:30,clamp:true,hanger:true,m:[50]},{ang:90,clamp:false,hanger:false,m:[]},{ang:200,clamp:false,hanger:false,m:[]}])}`},
+{h:['Step 2: the second force','خطوة 2: القوة الثانية'],b:[`<ol class="big"><li>Pulley P2 at <b>155°</b>, clamp.</li><li>Hanger (50 g) + <b>150 g</b> → total <b>200 g</b>.</li></ol>`,`<ol class="big"><li>البكرة P2 عند <b>155°</b>، ثبّتها.</li><li>الحامل (50 g) + <b>150 g</b> ← المجموع <b>200 g</b>.</li></ol>`],v:()=>miniTable(MANP()),
+ quiz:{q:['To make 200 g in total, what do you put on the hanger?','عشان يصير المجموع 200 g، وش تحط على الحامل؟'],o:['200 g','150 g','250 g'],ok:1,why:['50 g (hanger) + 150 g = 200 g.','50 g (الحامل) + 150 g = 200 g.']}},
+{h:['Step 3: balance the ring','خطوة 3: وازِن الحلقة'],b:[`<ul class="big"><li>The ring is now pulled to one side (touching the peg).</li><li>Put P3 on the <b>opposite</b> side and add masses.</li><li>Adjust angle and mass little by little until the ring is <b>in the middle</b>, <b>not touching</b> the peg.</li></ul>`,`<ul class="big"><li>الحلقة الحين مسحوبة لجهة (تلمس المسمار).</li><li>حط P3 في الجهة <b>المعاكسة</b> وأضف أثقال.</li><li>عدّل الزاوية والثقل شوي شوي لين الحلقة تصير <b>بالوسط</b> و<b>ما تلمس</b> المسمار.</li></ul>`],
+ v:()=>`<div class="pair"><div>${miniTable(MANP({ang:305,clamp:true,hanger:true,m:[50]}))}<p class="noc">${esc(L2(['Touching the peg ✗','تلمس المسمار ✗']))}</p></div><div>${miniTable(MANP({ang:305,clamp:true,hanger:true,m:[100,10,5]}))}<p class="okc">${esc(L2(['In the middle ✓','بالوسط ✓']))}</p></div></div>`},
+{h:['Step 4: read the answer','خطوة 4: اقرأ الجواب'],b:[`<ol class="big"><li><b>FE</b> = total mass on P3 (<b>with</b> the 50 g hanger).</li><li><b>θE</b> = angle of P3 on the scale.</li><li><b>FR</b> = same size; <b>θR = θE − 180°</b>.</li></ol><p class="key">FE = 165 g at 305° → FR = 165 g at 125°</p>`,`<ol class="big"><li><b>FE</b> = مجموع الكتلة على P3 (<b>مع</b> الحامل 50 g).</li><li><b>θE</b> = زاوية P3 على المقياس.</li><li><b>FR</b> = نفس المقدار؛ <b>θR = θE − 180°</b>.</li></ol><p class="key">${F('FE = 165 g at 305° → FR = 165 g at 125°')}</p>`],v:()=>`<figure class="inst"><svg viewBox="0 0 600 120">${zoomSVG(305,305)}</svg></figure>`},
+{h:['Method 2: draw it (graphical)','الطريقة 2: ارسمها (بيانياً)'],b:[`<ol class="big"><li>Pick a scale: <b>1 cm = 20 g</b>.</li><li>Draw F1 from the origin: 100 ÷ 20 = <b>5 cm</b> at 30°.</li><li>Draw F2 from the <b>head</b> of F1: 200 ÷ 20 = <b>10 cm</b> at 155°.</li><li><b>FR</b> = from the start of F1 to the head of F2.</li></ol>`,`<ol class="big"><li>اختر مقياس: <b>1 cm = 20 g</b>.</li><li>ارسم F1 من الأصل: 100 ÷ 20 = <b>5 cm</b> عند 30°.</li><li>ارسم F2 من <b>رأس</b> F1: 200 ÷ 20 = <b>10 cm</b> عند 155°.</li><li><b>FR</b> = من بداية F1 لرأس F2.</li></ol>`],v:t2hPic},
+{h:['Measure the drawing','قِس الرسمة'],b:[`<ul class="big"><li>Ruler → FR length in cm.</li><li>Protractor at the origin → angle from +x.</li><li>Convert: <b>cm × scale = grams</b>.</li></ul>`,`<ul class="big"><li>المسطرة ← طول FR بالـ cm.</li><li>المنقلة عند الأصل ← الزاوية من +x.</li><li>حوّل: <b>cm × المقياس = جرام</b>.</li></ul>`],
+ rv:[['FR length = 8.2 cm',F('FR = 8.2 cm')],['8.2 × 20 = 164 g',F('8.2 × 20 = 164 g')],['angle ≈ 125°',F('θR ≈ 125°')],['FE = 164 g at 125 + 180 = 305°',F('FE = 164 g at 305°')]]},
+{h:['Method 3: components','الطريقة 3: المركّبات'],b:[`<p class="big">Split each force into an x part and a y part:</p><p class="key">Fx = F cos θ</p><p class="key">Fy = F sin θ</p><p class="warn">⚠ Calculator in <b>DEG</b> mode, not RAD!</p>`,`<p class="big">قسّم كل قوة لجزء x وجزء y:</p><p class="key">${F('Fx = F cos θ')}</p><p class="key">${F('Fy = F sin θ')}</p><p class="warn">⚠ الآلة الحاسبة على <b>DEG</b> مو RAD!</p>`],
+ rv:[['F1x = 100 cos30 = 86.6',F('F1x = 100 cos30 = 86.6')],['F1y = 100 sin30 = 50.0',F('F1y = 100 sin30 = 50.0')],['F2x = 200 cos155 = −181.3',F('F2x = 200 cos155 = −181.3')],['F2y = 200 sin155 = 84.5',F('F2y = 200 sin155 = 84.5')]]},
+{h:['Add them, then Pythagoras','اجمعهم، وبعدين فيثاغورس'],b:[`<p class="big">x with x, y with y. Then join them back into one arrow.</p>`,`<p class="big">x مع x، و y مع y. وبعدين رجّعهم سهم واحد.</p>`],
+ rv:[['FRx = 86.6 + (−181.3) = −94.7',F('FRx = 86.6 + (−181.3) = −94.7')],['FRy = 50.0 + 84.5 = 134.5',F('FRy = 50.0 + 84.5 = 134.5')],['FR = √(94.7² + 134.5²) = 164.5 g',F('FR = √(94.7² + 134.5²) = 164.5 g')],['tan⁻¹(134.5 ÷ −94.7) = −54.9° → +180° → θR = 125.1°',F('tan⁻¹(134.5 ÷ −94.7) = −54.9° → +180° = 125.1°')],['FE = 164.5 g at 305.1°',F('FE = 164.5 g at 305.1°')]]},
+{h:['The angle trap','فخّ الزاوية'],b:[`<ul class="big"><li>tan⁻¹ on the calculator only gives −90° to 90°.</li><li>If <b>FRx is negative</b> → add <b>180°</b>.</li><li>If FRx > 0 and FRy < 0 → add <b>360°</b>.</li></ul>`,`<ul class="big"><li>tan⁻¹ في الآلة تعطي بس من −90° إلى 90°.</li><li>إذا <b>FRx سالبة</b> ← أضف <b>180°</b>.</li><li>إذا FRx موجبة و FRy سالبة ← أضف <b>360°</b>.</li></ul>`],v:quadPic,
+ quiz:{q:['FRx = −94.7, FRy = +134.5. The calculator says −54.9°. What is θR?','FRx = −94.7 و FRy = +134.5. الآلة تقول −54.9°. كم θR؟'],o:['−54.9°','125.1°','305.1°'],ok:1,why:['FRx is negative → add 180°: −54.9 + 180 = 125.1°.','FRx سالبة ← أضف 180°: −54.9 + 180 = 125.1°.']}},
+{h:['Sources of error — 3 types','مصادر الخطأ — 3 أنواع'],b:[`<ul class="big"><li><b>Personal</b> = from <b>you</b>: careless reading, recording, calculating.</li><li><b>Systematic</b> = from the <b>instrument or method</b>: always the same way.</li><li><b>Random</b> = <b>unpredictable</b>: sometimes up, sometimes down.</li></ul>`,`<ul class="big"><li><b>Personal</b> (شخصي) = <b>منك</b>: قراءة أو تسجيل أو حساب بإهمال.</li><li><b>Systematic</b> (منتظم) = من <b>الأداة أو الطريقة</b>: دائماً بنفس الاتجاه.</li><li><b>Random</b> (عشوائي) = <b>ما تتوقعه</b>: مرة فوق ومرة تحت.</li></ul>`],
+ v:()=>`<div class="tri">${['P','S','R'].map(c=>`<div class="mi"><div>${esc(L2(CATL[c]))}</div><ul>${ERRS.filter(x=>x.c===c).map(x=>`<li>${esc(L2(x.s))}</li>`).join('')}</ul></div>`).join('')}</div>`,
+ quiz:{q:['Friction in the pulleys is which type?','الاحتكاك في البكرات من أي نوع؟'],o:['Personal','Systematic','Random'],ok:1,why:['It comes from the apparatus itself.','سببه الجهاز نفسه.']}},
+{h:['Your exam checklist','قائمة الامتحان حقّتك'],b:[`<p class="big">Tick each one when you can do it without looking.</p>`,`<p class="big">علّم على كل وحدة لما تقدر تسويها بدون ما تشوف.</p>`],
+ ck:[['Write the purpose','اكتب الهدف (Purpose)'],['Pick the 8 items','اختر الأدوات الثمانية'],['P1 exactly on θ1 → clamp','P1 على θ1 بالضبط ← ثبّت'],['Hanger 50 g + masses = F1','الحامل 50 g + الأثقال = F1'],['Same for P2','نفس الشي لـ P2'],['P3 opposite → adjust until the ring is centred','P3 بالعكس ← عدّل لين الحلقة بالوسط'],['Read FE (with hanger) and θE','اقرأ FE (مع الحامل) و θE'],['FR = FE, θR = θE − 180°','FR = FE، θR = θE − 180°'],['Graph: scale, tail-to-head, measure FR','الرسم: المقياس، الذيل على الرأس، قِس FR'],['Components in DEG mode + quadrant rule','المركّبات على DEG + قاعدة الربع'],['Sort sources of error: Personal / Systematic / Random','صنّف مصادر الخطأ: Personal / Systematic / Random']]}];
+function lessonHTML(){const n=LES.length,i=LS.i,c=LES[i];let side='',txt=L2(c.b);if(c.v)side+=c.v();
+ if(c.rv){const k=LS.r[i]||0;side+=`<ol class="rv">${c.rv.slice(0,k).map(l=>`<li>${L2(l)}</li>`).join('')}</ol>${k<c.rv.length?`<div class="btns"><button class="go" data-a="lreveal">${esc(t('reveal'))} (${k+1}/${c.rv.length})</button></div>`:''}`}
+ if(c.quiz){const q=c.quiz,pk=LS.q[i];txt+=`<div class="quiz"><p class="tag">${esc(t('qcheck'))}</p><p class="q">${esc(L2(q.q))}</p><div class="btns" dir="ltr">${q.o.map((o,j)=>`<button class="${pk===j?(j===q.ok?'okb':'nob'):''}" data-a="lq" data-v="${j}">${o}</button>`).join('')}</div>${pk!=null?(pk===q.ok?`<p class="okt">✓ ${esc(L2(q.why))}</p>`:`<p class="not">✗ ${esc(t('tryagain'))}</p>`):''}</div>`}
+ if(c.ck)txt+=`<div class="errs">${c.ck.map((x,j)=>`<label><input type="checkbox" data-k="lk${j}" ${LS.ck['lk'+j]?'checked':''}>${esc(L2(x))}</label>`).join('')}</div>`;
+ const last=i===n-1;return `<div class="lhead"><span class="tag">${esc(t('lcount',i+1,n))}</span><div class="pbar"><i style="width:${(i+1)/n*100}%"></i></div></div><div class="ldots">${LES.map((x,j)=>`<button class="dot ${j===i?'on':j<i?'d':''}" data-a="lgo" data-v="${j}" aria-label="${j+1}"></button>`).join('')}</div>
+ <article class="lcard"><h2>${esc(L2(c.h))}</h2><div class="l2"><div class="ltext">${txt}</div><div class="lvis">${side}</div></div></article>
+ <div class="btns lnav"><button data-a="lprev" ${i===0?'disabled':''}>${esc(t('lback'))}</button>${last?`<button class="go" data-a="tab" data-v="demo">${esc(t('ldemo'))}</button><button class="go" data-a="tab" data-v="guided">${esc(t('lguided'))}</button>`:`<button class="go" data-a="lnext">${esc(t('lnext'))}</button>`}</div>`}
+function renderLesson(){LS.i=clamp(LS.i,0,LES.length-1);$('#lesson').innerHTML=lessonHTML();saveLS()}
+function lgoto(i){LS.i=i;renderLesson();$('#lesson').scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'})}
+Object.assign(A,{lnext(){if(LS.i<LES.length-1)lgoto(LS.i+1)},lprev(){if(LS.i>0)lgoto(LS.i-1)},lgo(v){lgoto(+v)},lq(v){LS.q[LS.i]=+v;renderLesson()},lreveal(){LS.r[LS.i]=(LS.r[LS.i]||0)+1;renderLesson()}});
+
+/* ---------- language & events ---------- */
+function applyLang(){const h=document.documentElement;h.lang=LANG;h.dir=LANG==='ar'?'rtl':'ltr';renderLesson()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(!f)return;if(S&&S.mode==='demo'&&!['tab','restart','dnext','close','lang'].includes(b.dataset.a)&&!$('#lab').hidden){info(['demoGuard']);return}f(b.dataset.v,b)});
+const onInput=e=>{const el=e.target,k=el.dataset&&el.dataset.k;if(k&&k.startsWith('lk')){LS.ck[k]=el.checked;saveLS();return}if(!k||!S)return;S.inp[k]=el.value;applyGlow()};
+document.addEventListener('input',onInput);document.addEventListener('change',onInput);
+document.addEventListener('keydown',e=>{if($('#learn').hidden||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;const r=LANG==='ar';if(e.key===(r?'ArrowLeft':'ArrowRight'))A.lnext();else if(e.key===(r?'ArrowRight':'ArrowLeft'))A.lprev()});
+document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('[data-drag]');if(!g||!S||S.mode==='demo')return;const i=+g.dataset.drag.slice(1);if(i!==pIdx())return;if(S.P[i].clamp){info(['pLocked']);return}drag={i,svg:g.ownerSVGElement};e.preventDefault()});
+document.addEventListener('pointermove',e=>{if(!drag)return;const m=drag.svg.getScreenCTM();if(!m)return;const p=drag.svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());S.P[drag.i].ang=md(Math.round(Math.atan2(C-q.y,q.x-C)/DEG));drawInst()});
+document.addEventListener('pointerup',()=>{drag=null});
+applyLang();newRun('guided',true);
+}
+</script>
+</body>
+</html>

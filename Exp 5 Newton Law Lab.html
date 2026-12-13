@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exp 5 Newton Law Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient lab instructor — plain words, practical, encouraging, exact about numbers
+   IDEA: the student's own lab manual, highlighted in yellow, lying open on a black epoxy lab bench
+   PICTURE: the working instruments themselves — vernier caliper, micrometer, ruler, wooden disk — large, with magnified scales
+   COLOUR and TYPE: white paper, bench black #1b1f22, highlighter yellow #ffe14a, brushed steel; Source Sans 3 / IBM Plex Sans Arabic + IBM Plex Mono for readings
+   LAYOUT: bench band with mode tabs; instrument stage + data tables/procedure side column; stacks below 960px; full RTL in Arabic */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15181b,#e8eaec);--mut:light-dark(#596068,#9ba3ab);--line:light-dark(#dde1e5,#2c3136);--card:light-dark(#f3f4f5,#1a1d20);--bench:#1b1f22;--hi:#ffe14a;--ok:light-dark(#137a43,#57c98c);--no:light-dark(#c42d1e,#ff8070)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html[lang=ar] [data-l=en],html:not([lang=ar]) [data-l=ar]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Sans 3","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--bench);color:#eef0f2;padding:clamp(22px,3.5vw,44px) max(5vw,16px) 0}
+.top .in{max-width:1320px;margin:0 auto}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.kick{font-size:14px;color:#aab2b9;margin:0}
+.langb{background:var(--hi);color:#15181b;border:0;font-weight:700;border-radius:999px;padding:8px 18px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h1 mark{background:linear-gradient(transparent 14%,var(--hi) 14%,var(--hi) 90%,transparent 90%);color:#15181b;padding:0 .12em}
+.aim{max-width:68ch;color:#cdd3d8;margin:0 0 12px;font-size:17px}
+.badge{display:inline-block;font-size:13px;border:1px solid #4a5258;border-radius:999px;padding:3px 12px;color:#dde2e6}
+.tabs{display:flex;gap:4px;margin-top:22px;overflow-x:auto}
+.tabs button{background:transparent;color:#cfd5da;border:0;border-radius:12px 12px 0 0;padding:12px 18px;font-weight:700;font-size:16px;min-height:46px;cursor:pointer;flex:none}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+main{padding:clamp(18px,3vw,36px) max(5vw,16px) 64px;max-width:1320px;margin:0 auto}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:28px 0 10px;text-wrap:balance}
+h2.st{margin-top:6px}
+h3{font-size:19px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--mut)}
+button:disabled{opacity:.45;cursor:default}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+input,select{font:16px "IBM Plex Mono",monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+input[inputmode]{direction:ltr;text-align:left}
+input[type=range]{direction:ltr;padding:0}
+select{font-family:"Source Sans 3","IBM Plex Sans Arabic",sans-serif}
+input:disabled{background:var(--card)}
+svg{direction:ltr}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;margin:12px 0}
+.fields label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.fields label.tb input{background:color-mix(in srgb,var(--hi) 35%,var(--bg))}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+@media(max-width:960px){.lab{grid-template-columns:minmax(0,1fr)}}
+.side{display:grid;gap:18px}
+@media(min-width:961px){.side{position:sticky;top:12px}}
+.mb{background:var(--card);border-radius:14px;padding:14px 16px;border-inline-start:6px solid var(--hi)}
+.mb.exam{border-inline-start-color:var(--ink)}
+.tag{font-size:13px;font-weight:700;color:var(--mut);margin:0 0 4px}
+.say{font-size:17px;margin:0}
+.hint{margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--hi) 28%,var(--bg))}
+#fb{margin:12px 0;min-height:10px}
+#fb p{display:flex;gap:10px;align-items:flex-start;margin:0 0 6px;padding:8px 12px;border-radius:10px;background:var(--card)}
+#fb p span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+#fb p.ok span{background:var(--ok)}#fb p.no span{background:var(--no)}#fb p.nt span{background:var(--mut)}
+#fb p.no{outline:1px solid color-mix(in srgb,var(--no) 45%,transparent)}
+figure.inst{margin:0 0 10px;background:var(--card);border-radius:14px;padding:10px}
+figure.inst svg{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+svg.drag{touch-action:none}
+.svgt{fill:var(--ink);font-family:"Source Sans 3","IBM Plex Sans Arabic",sans-serif}
+.hl{filter:drop-shadow(0 0 5px #ffe14a) drop-shadow(0 0 2px #ffe14a)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{text-align:start;padding:12px 14px}
+.opt.good{border:2px solid var(--ok)}.opt.bad{border:2px solid var(--no)}.opt.pick{border:2px solid var(--ink)}
+.choice,.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.pick{display:grid;gap:4px;justify-items:center;text-align:center;font-weight:600;padding:10px}
+.pick .pic svg{width:120px;height:70px}
+.pick.on{border:2px solid var(--ink);background:color-mix(in srgb,var(--hi) 40%,var(--card))}
+.idc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.idc .card{background:var(--card);border-radius:14px;padding:12px;display:grid;gap:8px}
+.idc svg{width:100%;height:90px}
+.errs label{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--card);margin-bottom:6px;min-height:44px;cursor:pointer}
+.errs input{width:22px;height:22px;min-height:0;flex:none}
+.sl{margin:0;padding-inline-start:22px;font-size:14px}
+.sl li{padding:2px 0;color:var(--mut)}
+.sl li.d{color:var(--ok)}
+.sl li.c{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--hi) 45%,transparent);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:start;font-weight:700;margin-bottom:6px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:start}
+th{background:var(--card);font-size:14px}
+td.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap;direction:ltr}
+td.act{background:var(--hi);color:#15181b}
+tr.off td{opacity:.35}
+tr.mean td{font-weight:700}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.q{font-weight:700;font-size:17px}
+.rec{font-weight:600}
+#rep{position:fixed;inset:0;background:rgba(10,12,14,.62);display:grid;place-items:center;padding:16px;z-index:9}
+#rep[hidden]{display:none}
+.rc{background:var(--bg);border-radius:18px;max-width:820px;width:100%;max-height:92vh;overflow:auto;padding:clamp(18px,3vw,32px)}
+.score{font:800 clamp(52px,9vw,84px)/1 "Source Sans 3",sans-serif;direction:ltr;text-align:start}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.bar .t{height:10px;background:var(--card);border-radius:5px;overflow:hidden;margin-top:3px}
+.bar .t i{display:block;height:100%;background:var(--ink)}
+.bar b{text-align:end;font-family:"IBM Plex Mono",monospace;font-size:14px;direction:ltr}
+.verdict{padding:12px 14px;border-radius:12px;font-weight:700;margin:14px 0}
+.good-l li{color:var(--ok)}.bad-l li{color:var(--no)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lgrid .card{background:var(--card);border-radius:14px;padding:12px}
+.lgrid svg{width:100%;height:100px}
+.lgrid h4{margin:6px 0 2px;font-size:17px}
+.f{font-family:"IBM Plex Mono",monospace;font-size:15px;direction:ltr;unicode-bidi:isolate}
+.note{border-inline-start:6px solid var(--hi);background:var(--card);padding:12px 14px;border-radius:10px;margin:12px 0}
+.walk{padding-inline-start:22px}.walk li{margin-bottom:8px}
+.scroll{overflow-x:auto}
+.pairT{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px}@media(max-width:760px){.pairT{grid-template-columns:minmax(0,1fr)}}
+.defs{display:grid;gap:6px;margin:0 0 12px}.def{margin:0;padding:8px 12px;border-radius:10px;background:var(--card);font-size:15px}
+.erow{background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px;border:2px solid transparent}.erow p{margin:0 0 8px}.erow.okr{border-color:var(--ok)}.erow.nor{border-color:var(--no)}
+.seg3{display:flex;flex-wrap:wrap;gap:6px}.seg3 button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tri .mi{font-size:16px;text-align:start}.tri ul{margin:6px 0 0;padding-inline-start:18px;font-weight:400;font-size:15px}
+
+#lesson{max-width:1120px}
+.lhead{display:flex;align-items:center;gap:12px;margin-bottom:8px}.lhead .tag{margin:0;white-space:nowrap}
+.pbar{flex:1;height:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--hi);transition:width .3s}
+#lesson .pbar{background:var(--card)}
+.ldots{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.dot{width:22px;height:22px;min-height:0;padding:0;border-radius:50%;background:var(--line);border:0}.dot.d{background:var(--ok)}.dot.on{background:var(--hi);outline:2px solid var(--ink)}
+.lcard{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,32px);border-inline-start:8px solid var(--hi)}
+.lcard h2{margin-top:0}
+.l2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:start}
+@media(max-width:820px){.l2{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:19px;line-height:1.85}.big li{margin-bottom:8px}
+.key{font:600 19px/1.5 "IBM Plex Mono",monospace;background:color-mix(in srgb,var(--hi) 45%,var(--bg));color:var(--ink);display:table;padding:6px 14px;border-radius:10px;margin:6px 0;unicode-bidi:plaintext}
+.warn{background:color-mix(in srgb,var(--no) 14%,var(--bg));padding:10px 14px;border-radius:10px;font-weight:600}
+.lvis svg{width:100%;height:auto;display:block}
+.lvis figure.inst,.lvis .mi{background:var(--bg)}
+.mission{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.mi{border-radius:14px;padding:12px;text-align:center;font-size:20px;font-weight:700}.mi svg{height:80px}
+.cl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.okc{color:var(--ok);font-weight:700;text-align:center}.noc{color:var(--no);font-weight:700;text-align:center}
+.rv{font:17px/1.9 "IBM Plex Mono",monospace;padding-inline-start:24px}.rv li{unicode-bidi:plaintext;margin-bottom:4px}
+.quiz,.prac{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.okb{border:2px solid var(--ok)!important}.nob{border:2px solid var(--no)!important}
+.okt{color:var(--ok);font-weight:700}.not{color:var(--no);font-weight:700}
+.ref{margin-top:40px;border-top:1px solid var(--line);padding-top:8px}
+.ref summary{font-weight:700;font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.lnav{margin-top:16px}.lnav button{min-width:130px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:14px;padding:4px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.chip.d{color:var(--ok);border-color:var(--ok)}.chip.c{background:var(--hi);color:#15181b;border-color:var(--hi);font-weight:700}
+.mb .say{font-size:19px;font-weight:600}
+.whyb{background:transparent;border:1px dashed var(--mut);min-height:36px;padding:4px 12px;font-size:14px}
+.why{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--bg)}
+.glow{outline:3px solid var(--hi)!important;outline-offset:3px;box-shadow:0 0 0 8px color-mix(in srgb,var(--hi) 35%,transparent)!important;border-radius:10px}
+@media(prefers-reduced-motion:no-preference){.glow{animation:glw 1.3s ease-in-out infinite}@keyframes glw{50%{box-shadow:0 0 0 2px color-mix(in srgb,var(--hi) 20%,transparent)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset=".55" stop-color="#c3c9ce"/><stop offset="1" stop-color="#9aa2a9"/></linearGradient>
+<linearGradient id="al" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf0"/><stop offset="1" stop-color="#a9b2ba"/></linearGradient>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker>
+</defs></svg>
+
+<header class="top"><div class="in">
+<div class="toprow"><p class="kick">Experimental Lab Physics 281 · <span data-l="en">Practical exam trainer</span><span data-l="ar">مدرّب الامتحان العملي</span></p>
+<button class="langb" data-a="lang" lang="ar"><span data-l="en">العربية</span><span data-l="ar">English</span></button></div>
+<h1 dir="ltr" style="text-align:start">Experiment # 5 · <mark>Newton's Law</mark></h1>
+<p class="aim"><b><span data-l="en">Purpose:</span><span data-l="ar">الهدف (Purpose):</span></b> <span dir="ltr">to verify Newton's Second Law by investigation of acceleration as a function of the total mass of the system.</span></p>
+<span class="badge"><span data-l="en">All readings here are simulated — they are not real laboratory readings</span><span data-l="ar">جميع القراءات هنا محاكاة — وليست قراءات مختبر حقيقية</span></span>
+<nav class="tabs" role="tablist">
+<button role="tab" data-a="tab" data-v="learn" aria-selected="true"><span data-l="en">1 · Start here</span><span data-l="ar">1 · ابدأ هنا (الشرح)</span></button>
+<button role="tab" data-a="tab" data-v="demo" aria-selected="false"><span data-l="en">2 · Demonstration</span><span data-l="ar">2 · عرض توضيحي</span></button>
+<button role="tab" data-a="tab" data-v="guided" aria-selected="false"><span data-l="en">3 · Guided practice</span><span data-l="ar">3 · تدريب موجّه</span></button>
+<button role="tab" data-a="tab" data-v="exam" aria-selected="false"><span data-l="en">4 · Practical exam</span><span data-l="ar">4 · الامتحان العملي</span></button>
+</nav></div></header>
+
+<main>
+<section id="learn"><div id="lesson"></div>
+<details class="ref"><summary><span data-l="en">Full reference — formulas and the manual's answer sheet</span><span data-l="ar">المرجع الكامل — القوانين وورقة الإجابة في الدليل</span></summary>
+<div class="scroll"><table>
+<thead><tr><th><span data-l="en">Quantity</span><span data-l="ar">الكمية</span></th><th><span data-l="en">Formula</span><span data-l="ar">القانون</span></th><th><span data-l="en">Unit</span><span data-l="ar">الوحدة</span></th></tr></thead>
+<tbody>
+<tr><td><span data-l="en">Newton's second law</span><span data-l="ar">قانون نيوتن الثاني</span></td><td class="f">F = m a</td><td>N</td></tr>
+<tr><td><span data-l="en">Velocity at a photogate (eq. 5.1)</span><span data-l="ar">السرعة عند البوابة (معادلة 5.1)</span></td><td class="f">v = Δx / Δt</td><td>cm/s</td></tr>
+<tr><td><span data-l="en">Acceleration (eq. 5.1)</span><span data-l="ar">التسارع (معادلة 5.1)</span></td><td class="f">a = Δv / Δt</td><td>cm/s²</td></tr>
+<tr><td><span data-l="en">Theory (eq. 5.2)</span><span data-l="ar">النظرية (معادلة 5.2)</span></td><td class="f">a = M g / (M + m)</td><td>cm/s²</td></tr>
+<tr><td><span data-l="en">g from the graph (eq. 5.3)</span><span data-l="ar">g من الرسم (معادلة 5.3)</span></td><td class="f">g = (M + m) × slope</td><td>cm/s²</td></tr>
+<tr><td><span data-l="en">Percent error (accepted g = 980 cm/s²)</span><span data-l="ar">الخطأ المئوي (g المقبولة = 980 cm/s²)</span></td><td class="f">|g − 980| / 980 × 100 %</td><td>%</td></tr>
+</tbody></table></div>
+<div class="note"><span data-l="en">The manual's procedure gives 4 runs (step c, step e, then e two more times); its results table prints 3 rows. The simulator follows the procedure and uses 4 rows.</span><span data-l="ar">إجراء الدليل فيه 4 تشغيلات (الخطوة c، والخطوة e، وبعدين e مرتين)؛ وجدول النتائج فيه 3 صفوف. المحاكاة تمشي على الإجراء وتستخدم 4 صفوف.</span></div>
+<h3><span data-l="en">Answer sheet questions (manual p. 24)</span><span data-l="ar">أسئلة ورقة الإجابة (الدليل ص 24)</span></h3>
+<ol class="walk" dir="ltr" style="text-align:start"><li>The aim.</li><li>Fill the table (m + M, x, and M, t1, v1, t2, v2, Δv, t, a for each run).</li><li>Graph a versus M and find the slope.</li><li>Evaluate g.</li><li>Percent error of g (accepted 980 cm/s²).</li></ol>
+</details>
+</section>
+
+<section id="lab" hidden>
+<div class="lab">
+<div>
+<div id="modebar"></div>
+<div id="fb" aria-live="polite"></div>
+<div id="stage" class="panel"></div>
+</div>
+<aside class="side">
+<div id="tables" class="panel"></div>
+<div id="steps" class="panel"></div>
+</aside>
+</div>
+</section>
+</main>
+<div id="rep" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rd=(x,n)=>Math.round(x*10**n)/10**n;
+const num=v=>{v=String(v??'').trim().replace(',','.').replace('−','-').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));return v===''?NaN:Number(v)};
+const near=(a,b,t)=>Number.isFinite(a)&&Math.abs(a-b)<=t+1e-9;
+const rel=(a,b,r,abs=0)=>Number.isFinite(a)&&Math.abs(a-b)<=Math.max(Math.abs(b)*r,abs)+1e-9;
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F=s=>'⁦'+s+'⁩';
+let LANG='en';
+try{const l=localStorage.getItem('labLang')||localStorage.getItem('exp1lang');if(l==='ar')LANG='ar'}catch(e){}
+
+const TX={
+act:['Action recorded.','تم تسجيل الإجراء.'],cont:['Continue ▶','متابعة ◀'],choose:['— choose —','— اختر —'],check:['Check','تحقّق'],
+demoGuard:['This is the demonstration — press “Next step” to watch. Use Guided practice to do it yourself.','هذا عرض توضيحي — اضغط «الخطوة التالية» للمشاهدة. استخدم التدريب الموجّه لتنفّذها بنفسك.'],
+demoIntro:['Press “Start demonstration”. Each press does one real step on the air track and explains it.','اضغط «ابدأ العرض». كل ضغطة تنفّذ خطوة حقيقية على مسار الهواء وتشرحها.'],
+t_aim:['Purpose','الهدف (Purpose)'],t_ident:['Identify the apparatus','تعرّف على الأدوات'],t_select:['Select the apparatus','اختر الأدوات'],t_weigh:['Step a · Weigh with the balance','خطوة a · الوزن بالميزان'],t_flag:['Step b · Flag length x','خطوة b · طول العلم x'],t_setup:['Set up the air track','جهّز مسار الهواء'],
+t_run:['Run {0} · M = {1} g','التشغيل {0} · M = {1} g'],t_graph:['Graph a versus M','ارسم a مقابل M'],t_gval:['g and percent error','قيمة g والخطأ المئوي'],t_errors:['Sources of error','مصادر الخطأ'],t_submit:['Submit','التسليم'],
+aimQ:['What is the purpose of this experiment?','ما هو هدف هذه التجربة؟'],aimOk:['Correct: verify Newton’s second law by studying acceleration with the total mass kept constant.','صحيح: التحقّق من قانون نيوتن الثاني بدراسة التسارع مع ثبات الكتلة الكلية.'],aimBad:['Not this one. Think: a glider is pulled by a falling mass, and you measure its acceleration.','ليس هذا. فكّر: عربة تنسحب بثقل نازل، وأنت تقيس تسارعها.'],
+identQ:['Name each piece of apparatus and choose what it does.','اختر اسم كل أداة ووظيفتها.'],pic:['Picture {0}','الصورة {0}'],name:['Name','الاسم'],fnL:['What it does','وظيفتها'],
+idOk:['Picture {0}: {1} ✓','الصورة {0}: {1} ✓'],idBad:['Picture {0}: wrong name. {1}','الصورة {0}: الاسم غلط. {1}'],fOk:['Picture {0}: function ✓','الصورة {0}: الوظيفة ✓'],fBad:['Picture {0}: wrong function.','الصورة {0}: الوظيفة غلط.'],
+hn_track:['It is the long metal track with many tiny holes.','هو المسار المعدني الطويل اللي فيه فتحات صغيرة كثيرة.'],hn_glider:['It is the cart that sits on the track with a flag on top.','هي العربة اللي على المسار وفوقها علم.'],hn_gate:['It is the U-shaped sensor with a light beam.','هو الحسّاس اللي على شكل U وفيه شعاع ضوء.'],hn_pump:['It is the box that blows air through a hose.','هو الصندوق اللي ينفخ هواء من خرطوم.'],
+fn_track:['Lets the glider float on air with almost no friction','يخلّي العربة تطفو على الهواء بدون احتكاك تقريباً'],fn_glider:['The moving mass m; carries the flag','الكتلة المتحركة m؛ وتحمل العلم'],fn_gate:['Times the flag passing through its light beam','يقيس زمن مرور العلم من شعاع الضوء'],fn_pump:['Blows air into the track to make the air cushion','ينفخ هواء في المسار عشان يسوّي وسادة هوائية'],
+selQ:['Click every item this experiment needs, then put them on the bench.','اضغط على كل أداة تحتاجها التجربة، ثم ضعها على الطاولة.'],avail:['Available apparatus. ','الأدوات المتوفرة. '],bench:['Put on bench','ضعها على الطاولة'],
+benchOk:['All 9 items are correct (manual 5.3).','الأدوات التسع صحيحة (الدليل 5.3).'],benchMiss:['You are missing {0} item(s).','ينقصك {0} من الأدوات.'],benchExtra:['Not used in this experiment: {0}.','غير مستخدمة في هذه التجربة: {0}.'],
+balCap:['Electronic balance. It must read 0.0 g with nothing on it.','ميزان إلكتروني. لازم يقرأ 0.0 g وهو فاضي.'],tareB:['TARE (zero)','TARE (تصفير)'],onGl:['Put the glider on the balance','حط العربة على الميزان'],onPan:['Put the mass pan (with its masses) on the balance','حط حامل الأثقال (مع أثقاله) على الميزان'],offB:['Take it off','شيله'],
+mL:['m — glider mass (g)','m — كتلة العربة (g)'],ML:['M — hanging mass: pan + masses (g)','M — الكتلة المعلّقة: الحامل + الأثقال (g)'],mML:['m + M (g)','m + M (g)'],recB:['Record','سجّل'],
+tareOff:['Take it off the balance first, then press TARE (with the pan empty).','شيله من الميزان أول، بعدين اضغط TARE والكفّة فاضية.'],notTared:['The balance shows {0} g with nothing on it. Press TARE first.','الميزان يقرأ {0} g وهو فاضي. اضغط TARE أول.'],tare_ok:['Balance zeroed before weighing ✓','صفّرت الميزان قبل الوزن ✓'],tare_bad:['You weighed without zeroing the balance first.','وزنت بدون ما تصفّر الميزان أول.'],
+m_ok:['m = {0} g ✓','m = {0} g ✓'],m_off:['That reading includes the {0} g the balance showed when empty — zero it (TARE) first.','هذي القراءة فيها الـ {0} g اللي كان الميزان يقرأها وهو فاضي — صفّره (TARE) أول.'],m_bad:['Copy the balance display for the glider.','انقل قراءة الميزان للعربة.'],
+M_ok:['M = {0} g ✓ (pan included)','M = {0} g ✓ (والحامل محسوب)'],M_bad:['M is the whole hanging mass: pan + all its slotted masses. Weigh it.','M هي كل الكتلة المعلّقة: الحامل + كل الأثقال. وزّنها.'],
+sum_ok:['m + M ✓ — this stays constant in every run.','m + M ✓ — وهذي تبقى ثابتة في كل تشغيل.'],sum_bad:['Add m and M.','اجمع m و M.'],fill3:['Fill in all three boxes first.','املأ الخانات الثلاث أول.'],
+flagCap:['The glider’s flag over a ruler (cm). The flag does NOT start at 0.','علم العربة فوق مسطرة (cm). العلم ما يبدأ من الصفر.'],xL:['x — flag length (cm)','x — طول العلم (cm)'],
+x_ok:['x = {0} cm ✓','x = {0} cm ✓'],x_end:['You read where the flag ends. It starts at {0} cm, so subtract: x = end − start.','قرأت مكان نهاية العلم. هو يبدأ عند {0} cm، فاطرح: x = النهاية − البداية.'],x_bad:['x = right edge − left edge of the flag.','x = الحافة اليمين − الحافة اليسار للعلم.'],
+trkCap:['Air track (side view). Glider m on the track, string over the pulley to the mass pan M.','مسار الهواء (منظر جانبي). العربة m على المسار، والخيط فوق البكرة للحامل M.'],
+hoseB:['Connect the air hose to the track','وصّل خرطوم الهواء بالمسار'],cableB:['Connect the photogate cables to the timer','وصّل أسلاك البوابات الضوئية بالمؤقّت'],stringB:['Hook the string over the pulley (hang the pan)','حط الخيط على البكرة (علّق الحامل)'],holdB:['Put the glider at the start and hold it','حط العربة عند البداية وامسكها'],pumpOn:['Air pump: switch ON','مضخة الهواء: شغّل'],pumpOff:['Air pump: switch OFF','مضخة الهواء: طفّي'],setDone:['Setup done — check','خلّصت التجهيز — افحص'],
+done_ok:['Everything connected and the pump is on ✓','كل شي موصول والمضخة شغّالة ✓'],needAll:['Not ready: {0}','مو جاهز: {0}'],nd_hose:['air hose','خرطوم الهواء'],nd_cable:['photogate cables','أسلاك البوابات'],nd_string:['string over the pulley','الخيط على البكرة'],nd_glider:['glider held at start','العربة عند البداية'],nd_pump:['pump ON','تشغيل المضخة'],
+pumpNoHose:['The hose is not connected — the air just blows into the room. Connect the hose first.','الخرطوم مو موصول — الهواء يطلع في الغرفة. وصّل الخرطوم أول.'],hose_ok:['Hose connected before the pump ✓','وصّلت الخرطوم قبل المضخة ✓'],
+ranAway:['The glider ran off: the pump was on and the pan was hanging, but nobody held the glider. Always hold it at the start.','العربة شردت: المضخة شغّالة والحامل معلّق، بس محد ماسك العربة. دايماً امسكها عند البداية.'],hold_ok:['Glider held until release ✓','مسكت العربة لين أطلقتها ✓'],
+moveB:['Move 10 g: pan → glider','انقل 10 g: من الحامل ← للعربة'],returnB:['Return the glider to the start and hold it','رجّع العربة للبداية وامسكها'],resetB:['Reset timer','صفّر المؤقّت'],releaseB:['Release the glider','أطلق العربة'],
+timerCap:['Photogate timer: t1 = flag at gate 1, t2 = flag at gate 2, t = time from gate 1 to gate 2.','مؤقّت البوابات: t1 = العلم عند البوابة 1، t2 = العلم عند البوابة 2، t = الزمن من البوابة 1 للبوابة 2.'],
+notHeld:['Put the glider at the start (hold it) first.','حط العربة عند البداية (امسكها) أول.'],pumpOffRun:['The air pump is OFF — the glider rubs on the track and hardly moves. Switch the pump on.','المضخة مطفّية — العربة تحتك بالمسار وما تتحرك تقريباً. شغّل المضخة.'],
+noReset:['Reset the timer first — otherwise it keeps the old times.','صفّر المؤقّت أول — وإلا يحتفظ بالأزمنة القديمة.'],reset_ok:['Timer reset before the run ✓','صفّرت المؤقّت قبل التشغيل ✓'],reset_bad:['You ran without resetting the timer — it kept old times.','شغّلت بدون تصفير المؤقّت — احتفظ بالأزمنة القديمة.'],
+noMove:['Step e: move 10 g from the pan to the glider before this run.','خطوة e: انقل 10 g من الحامل للعربة قبل هذا التشغيل.'],move_ok:['10 g moved from the pan to the glider ✓ (m + M unchanged)','نقلت 10 g من الحامل للعربة ✓ (m + M ما تغيّرت)'],move_bad:['You did not move 10 g from the pan to the glider.','ما نقلت 10 g من الحامل للعربة.'],
+moveOnce:['Only 10 g per run.','بس 10 g في كل تشغيل.'],noRun:['Release the glider first to get the times.','أطلق العربة أول عشان تطلع الأزمنة.'],
+fill8:['Fill in all 8 boxes of this row first.','املأ الخانات الثمان في هذا الصف أول.'],
+rM_ok:['M ✓','M ✓'],rM_bad:['M is the mass hanging now (pan + masses). Each run it is 10 g less.','M هي الكتلة المعلّقة الحين (الحامل + الأثقال). كل تشغيل تنقص 10 g.'],
+rt_ok:['{0} copied from the timer ✓','{0} منقولة من المؤقّت ✓'],rt_bad:['{0}: copy the number exactly from the timer display.','{0}: انقل الرقم من شاشة المؤقّت بالضبط.'],
+rv_ok:['{0} = x ÷ {1} ✓','{0} = x ÷ {1} ✓'],rv_bad:['{0} = x ÷ {1} (x in cm, time in s → cm/s).','{0} = x ÷ {1} (x بالـ cm، والزمن بالـ s ← cm/s).'],rv_m:['{0}: x must be in cm (not m) — the table uses cm/s.','{0}: x لازم بالـ cm (مو m) — الجدول بالـ cm/s.'],
+rdv_ok:['Δv = v2 − v1 ✓','Δv = v2 − v1 ✓'],rdv_bad:['Δv = v2 − v1.','Δv = v2 − v1.'],ra_ok:['a = Δv ÷ t ✓','a = Δv ÷ t ✓'],ra_bad:['a = Δv ÷ t (use t, the time between the gates).','a = Δv ÷ t (استخدم t، الزمن بين البوابتين).'],ra_t1:['Use t (time between the gates), not t1 or t2.','استخدم t (الزمن بين البوابتين)، مو t1 ولا t2.'],
+grCap:['Graph of a (cm/s²) against M (g). Drag the two round handles to lay your best straight line through the points.','رسم a (cm/s²) مقابل M (g). اسحب الدائرتين عشان تحط أفضل خط مستقيم يمر بين النقاط.'],
+slopeL:['Slope of your line (cm/s² per g)','ميل خطّك (cm/s² لكل g)'],lineB:['Check line + slope','افحص الخط + الميل'],
+line_ok:['Your line follows the points ✓','خطّك يمشي مع النقاط ✓'],line_bad:['Your line does not follow the points. Move the handles so the line passes through the middle of the points.','خطّك ما يمشي مع النقاط. حرّك الدوائر لين يمر الخط من وسط النقاط.'],
+slope_ok:['Slope = Δa ÷ ΔM from two points on your line ✓','الميل = Δa ÷ ΔM من نقطتين على خطّك ✓'],slope_bad:['Slope = (a2 − a1) ÷ (M2 − M1) using the two handle points on YOUR line.','الميل = (a2 − a1) ÷ (M2 − M1) باستخدام نقطتي الدوائر على خطّك.'],fillS:['Type the slope first.','اكتب الميل أول.'],
+gSum:['m + M (g)','m + M (g)'],gL:['g = (M + m) × slope','g = (M + m) × الميل'],gU:['Unit of g','وحدة g'],pcL:['Percent error (%)','الخطأ المئوي (%)'],gB:['Check','تحقّق'],fillG:['Fill in all boxes first.','املأ كل الخانات أول.'],
+gs_ok:['m + M ✓','m + M ✓'],gs_bad:['Use the m + M you recorded at the start.','استخدم m + M اللي سجّلتها في البداية.'],gg_ok:['g = (M + m) × slope ✓','g = (M + m) × الميل ✓'],gg_bad:['g = (M + m) × slope (eq. 5.3).','g = (M + m) × الميل (معادلة 5.3).'],
+gu_ok:['Unit cm/s² ✓ (g in g × cm/s² per g = cm/s²)','الوحدة cm/s² ✓'],gu_bad:['g is an acceleration: cm/s².','g تسارع: cm/s².'],gp_ok:['Percent error ✓','الخطأ المئوي ✓'],gp_bad:['Percent error = |g − 980| ÷ 980 × 100.','الخطأ المئوي = |g − 980| ÷ 980 × 100.'],
+gq_ok:['Your g is within 5 % of 980 cm/s² — good work ✓','قيمة g ضمن 5 % من 980 cm/s² — شغل ممتاز ✓'],gq_bad:['Your g is more than 5 % from 980 cm/s² — check the table and the line.','قيمة g تبعد أكثر من 5 % عن 980 cm/s² — راجع الجدول والخط.'],
+errQ:['Put each source of error in the right group.','حط كل مصدر خطأ في مجموعته الصحيحة.'],def_P:['Personal error — comes from the person: careless reading, recording or calculating.','Personal error (شخصي) — سببه الشخص نفسه: قراءة أو تسجيل أو حساب بإهمال.'],def_S:['Systematic error — comes from the instrument or the method: it pushes every result the same way.','Systematic error (منتظم) — سببه الأداة أو الطريقة: يزيح كل النتائج بنفس الاتجاه.'],def_R:['Random error — unpredictable: sometimes too big, sometimes too small. Repeating and averaging reduces it.','Random error (عشوائي) — ما تقدر تتوقعه: مرة أكبر ومرة أصغر. التكرار وأخذ المتوسط يقلّله.'],
+errWrong:['Not this group. Ask: is it the person? the instrument/method (always the same way)? or unpredictable?','مو هذي المجموعة. اسأل نفسك: سببه الشخص؟ ولا الأداة/الطريقة (دائماً بنفس الاتجاه)؟ ولا شي ما تتوقعه؟'],errAll:['Choose a group for every item first.','اختر مجموعة لكل عنصر أول.'],
+er_ok3:['All sources of error classified correctly ✓','صنّفت كل مصادر الخطأ صح ✓'],er_some:['{0} item(s) are in the wrong group — fix the red ones.','{0} في المجموعة الغلط — صحّح اللي بالأحمر.'],er_rep:['{0} of {1} sources of error were put in the wrong group (Personal / Systematic / Random).','{0} من {1} مصادر خطأ انحطّت في المجموعة الغلط (Personal / Systematic / Random).'],
+submitB:['Submit','تسليم'],s_demo:['The demonstration is complete. Open Guided practice to do it yourself.','انتهى العرض التوضيحي. افتح «التدريب الموجّه» لتنفّذها بنفسك.'],s_done:['You have finished every part. Submit to get your score out of 100 and a full report.','أنهيت جميع الأجزاء. سلّم لتحصل على درجتك من 100 وتقرير كامل.'],subExp:['Submit experiment','سلّم التجربة'],
+simNote:['Simulated readings — they change every time you restart.','قراءات محاكاة — تتغيّر في كل مرة تعيد فيها التجربة.'],sumT:['Results table (manual p. 24)','جدول النتائج (الدليل ص 24)'],
+examProg:['Exam progress','تقدّم الامتحان'],proc:['Procedure','خطوات العمل'],progress:['Progress {0}/{1} · mistakes so far: {2}','التقدّم {0}/{1} · الأخطاء حتى الآن: {2}'],restartB:['Restart experiment','أعد التجربة من البداية'],
+demoStep:['Demonstration · step {0} of {1}','العرض التوضيحي · الخطوة {0} من {1}'],startDemo:['Start demonstration ▶','ابدأ العرض ◀'],finished:['Finished','انتهى'],nextStep:['Next step ▶','الخطوة التالية ◀'],restartDemo:['Restart demo','أعد العرض'],
+examTag:['Practical exam','الامتحان العملي'],examTxt:['Work on your own: no hints and no right/wrong marks until you submit. Every action is recorded.','اعمل بمفردك: لا تلميحات ولا علامات صح/خطأ حتى تسلّم. كل إجراء يُسجَّل.'],
+stepOf:['Step {0} of {1}','الخطوة {0} من {1}'],nowDo:['Do this now','سوِّ هذا الحين'],glowNote:['The yellow glow shows what to touch next.','اللي يلمع بالأصفر هو اللي تلمسه الحين.'],whyQ:['Why?','ليش؟'],hintL:['Hint:','تلميح:'],showHint:['Show a hint','أظهر تلميحاً'],
+ss_tare:['TARE','تصفير'],ss_wg:['Weigh glider','وزن العربة'],ss_wp:['Weigh pan','وزن الحامل'],ss_rec:['Record','سجّل'],ss_hose:['Hose','الخرطوم'],ss_cable:['Cables','الأسلاك'],ss_string:['String','الخيط'],ss_hold:['Hold glider','امسك العربة'],ss_pump:['Pump ON','شغّل المضخة'],
+ss_move:['Move 10 g','انقل 10 g'],ss_ret:['Back to start','رجّعها للبداية'],ss_reset:['Reset timer','صفّر المؤقّت'],ss_rel:['Release','أطلق'],ss_row:['Fill the row','املأ الصف'],
+i_aim:['Choose the correct purpose of this experiment.','اختر الهدف الصحيح لهذه التجربة.'],i_ident:['Choose the name and the job of each picture, then press Check.','اختر اسم ووظيفة كل صورة، ثم اضغط «تحقّق».'],i_sel:['Click the 9 items this experiment needs, then press “Put on bench”.','اضغط على الأدوات التسع اللي تحتاجها التجربة، ثم «ضعها على الطاولة».'],
+i_tare:['The empty balance does not read 0.0. Press TARE.','الميزان وهو فاضي ما يقرأ 0.0. اضغط TARE.'],i_wg:['Put the glider on the balance and copy the reading into m.','حط العربة على الميزان وانقل القراءة في m.'],i_wp:['Now weigh the mass pan with its masses and copy it into M.','الحين وزّن حامل الأثقال مع أثقاله وانقله في M.'],i_wrec:['Add m + M, then press Record.','اجمع m + M، بعدين اضغط «سجّل».'],
+i_flag:['Read the flag’s left and right edges on the ruler. x = right − left. Press Record.','اقرأ حافة العلم اليسار واليمين على المسطرة. x = اليمين − اليسار. اضغط «سجّل».'],
+i_setup:['Connect the hose and the cables, hook the string, hold the glider at the start, then switch the pump ON.','وصّل الخرطوم والأسلاك، علّق الخيط، امسك العربة عند البداية، وبعدين شغّل المضخة.'],i_setdone:['Everything is ready. Press “Setup done — check”.','كل شي جاهز. اضغط «خلّصت التجهيز — افحص».'],
+i_move:['Step e: move 10 g from the pan to the glider.','خطوة e: انقل 10 g من الحامل للعربة.'],i_ret:['Return the glider to the start and hold it.','رجّع العربة للبداية وامسكها.'],i_reset:['Reset the timer.','صفّر المؤقّت.'],i_rel:['Release the glider.','أطلق العربة.'],
+i_row:['Copy t1, t2, t from the timer. Then v1 = x ÷ t1, v2 = x ÷ t2, Δv = v2 − v1, a = Δv ÷ t. Press Record row.','انقل t1 و t2 و t من المؤقّت. بعدين v1 = x ÷ t1، و v2 = x ÷ t2، و Δv = v2 − v1، و a = Δv ÷ t. اضغط «سجّل الصف».'],
+i_graph:['Drag the two handles so your line goes through the middle of the points. Then slope = (a2 − a1) ÷ (M2 − M1).','اسحب الدائرتين لين يمر خطّك من وسط النقاط. بعدين الميل = (a2 − a1) ÷ (M2 − M1).'],
+i_gval:['g = (M + m) × slope, then percent error = |g − 980| ÷ 980 × 100.','g = (M + m) × الميل، بعدين الخطأ المئوي = |g − 980| ÷ 980 × 100.'],i_err:['Put each source of error in its group: Personal, Systematic or Random. Then press Check.','حط كل مصدر خطأ في مجموعته: Personal أو Systematic أو Random. بعدين اضغط «تحقّق».'],i_sub:['Submit to get your score and report.','سلّم التجربة لتحصل على درجتك وتقريرك.'],
+w_tare:['If the empty balance reads 0.4 g, every mass you weigh is 0.4 g too big (a zero error).','إذا الميزان وهو فاضي يقرأ 0.4 g، كل كتلة توزنها تطلع أكبر بـ 0.4 g (خطأ صفري).'],w_setup:['No air = friction. A loose glider runs off before the timer is ready.','بدون هواء = احتكاك. والعربة اللي محد ماسكها تشرد قبل ما يجهز المؤقّت.'],w_move:['Moving 10 g from the pan to the glider keeps m + M the same — only the pulling force changes.','نقل 10 g من الحامل للعربة يخلّي m + M ثابتة — بس قوة السحب تتغيّر.'],
+w_row:['The flag is x long, so the time it blocks a gate gives the speed there: v = x ÷ time.','العلم طوله x، فالزمن اللي يقطع فيه الشعاع يعطيك السرعة هناك: v = x ÷ الزمن.'],w_graph:['a = (g ÷ (M + m)) × M is a straight line: its slope is g ÷ (M + m).','a = (g ÷ (M + m)) × M خط مستقيم: ميله g ÷ (M + m).'],w_gval:['slope = g ÷ (M + m), so g = (M + m) × slope.','الميل = g ÷ (M + m)، إذن g = (M + m) × الميل.'],
+h_aim:['A glider is pulled by a falling mass while the total mass stays constant.','عربة تنسحب بثقل نازل والكتلة الكلية ثابتة.'],h_ident:['Track = long with holes. Glider = cart with flag. Photogate = U with a light beam. Pump = box with hose.','المسار = طويل بفتحات. العربة = عليها علم. البوابة = شكل U فيها ضوء. المضخة = صندوق بخرطوم.'],h_sel:['Check 5.3 Equipments in the manual: 9 items.','راجع 5.3 Equipments في الدليل: 9 أدوات.'],
+h_weigh:['TARE until it reads 0.0, then weigh. M = pan + every slotted mass on it.','صفّر لين يقرأ 0.0، بعدين وزّن. M = الحامل + كل الأثقال اللي عليه.'],h_flag:['The flag starts at a whole-cm mark, not at 0. Subtract.','العلم يبدأ عند رقم مو صفر. اطرح.'],h_setup:['Order: hose → pump. Hold the glider before the pump is on with the pan hanging.','الترتيب: الخرطوم ← المضخة. امسك العربة قبل ما تشغّل المضخة والحامل معلّق.'],
+h_run:['Keep x in cm and times in s. v1 = x/t1, v2 = x/t2, Δv = v2 − v1, a = Δv/t.','خلّ x بالـ cm والأزمنة بالـ s. v1 = x/t1، v2 = x/t2، Δv = v2 − v1، a = Δv/t.'],h_graph:['Read the two handle coordinates (shown next to them). slope = Δa ÷ ΔM.','اقرأ إحداثيات الدائرتين (مكتوبة جنبهم). الميل = Δa ÷ ΔM.'],h_gval:['Example: 250 g × 3.86 = 965 cm/s²; |965 − 980| ÷ 980 × 100 = 1.5 %.','مثال: 250 g × 3.86 = 965 cm/s²؛ |965 − 980| ÷ 980 × 100 = 1.5 %.'],h_err:['From the person → Personal. From the instrument/method, always the same way → Systematic. Unpredictable → Random.','من الشخص ← Personal. من الأداة/الطريقة ودائماً بنفس الاتجاه ← Systematic. ما تتوقعه ← Random.'],
+r_exam:['Practical exam','الامتحان العملي'],r_guided:['Guided practice','التدريب الموجّه'],r_sim:['simulated readings','قراءات محاكاة'],ready:['Ready — you can perform this experiment independently in the real lab.','جاهز — يمكنك إجراء هذه التجربة بمفردك في المختبر الحقيقي.'],almost:['Almost ready — repeat the steps listed below, then try the exam mode again.','جاهز تقريباً — كرّر الخطوات المذكورة أدناه، ثم جرّب الامتحان مرة أخرى.'],notready:['Not ready yet — go through Guided practice again, then retake the exam.','لست جاهزاً بعد — أعد التدريب الموجّه، ثم أعد الامتحان.'],
+r_good:['What you did correctly','ما فعلته بشكل صحيح'],r_none:['Nothing correct on the first try yet.','لا شيء صحيح من المحاولة الأولى بعد.'],r_bad:['What you did incorrectly','ما فعلته بشكل خاطئ'],r_nobad:['No mistakes — excellent.','لا أخطاء — ممتاز.'],r_rep:['Practical steps to repeat','الخطوات العملية التي يجب تكرارها'],r_norep:['None — you are confident on every part.','لا شيء — أنت متمكّن من كل الأجزاء.'],retry:['Corrected after a retry — ','صُحّح بعد إعادة المحاولة — '],r_take:['Take the practical exam','ادخل الامتحان العملي'],r_close:['Close','إغلاق'],
+c_name:['Experiment name & purpose','اسم التجربة والهدف'],c_ident:['Apparatus identification','التعرّف على الأدوات'],c_select:['Equipment selection','اختيار الأدوات'],c_setup:['Experimental setup','تجهيز التجربة'],c_proc:['Correct procedure','الإجراء الصحيح'],c_read:['Instrument readings','قراءة الأدوات'],c_rec:['Data recording','تسجيل البيانات'],c_calc:['Formulas & calculations','القوانين والحسابات'],c_final:['Final results & units','النتائج النهائية والوحدات'],
+R_name:['Learn the purpose: verify Newton’s second law with the total mass kept constant.','تعلّم الهدف: التحقّق من قانون نيوتن الثاني مع ثبات الكتلة الكلية.'],R_ident:['Revise what each piece of apparatus looks like and does.','راجع شكل ووظيفة كل أداة.'],R_select:['Practise picking the 9 items from 5.3 Equipments.','تدرّب على اختيار الأدوات التسع من 5.3 Equipments.'],
+R_setup:['Repeat: TARE the balance, connect hose and cables, hook the string, pump ON.','كرّر: تصفير الميزان، توصيل الخرطوم والأسلاك، تعليق الخيط، تشغيل المضخة.'],R_proc:['Repeat the run order: move 10 g → glider to start and hold → reset timer → release.','كرّر ترتيب التشغيل: انقل 10 g ← العربة للبداية وامسكها ← صفّر المؤقّت ← أطلق.'],R_read:['Practise copying the timer and reading the flag length on the ruler.','تدرّب على نقل أرقام المؤقّت وقراءة طول العلم على المسطرة.'],
+R_rec:['Practise recording m, M and m + M correctly (M changes by 10 g each run).','تدرّب على تسجيل m و M و m + M صح (M تتغيّر 10 g كل تشغيل).'],R_calc:['Practise v = x/t, Δv, a = Δv/t, the slope and g = (M + m) × slope.','تدرّب على v = x/t، و Δv، و a = Δv/t، والميل، و g = (M + m) × الميل.'],R_final:['Check g, its unit (cm/s²) and percent error; sort sources of error into Personal / Systematic / Random.','راجع g ووحدتها (cm/s²) والخطأ المئوي؛ وصنّف مصادر الخطأ إلى Personal / Systematic / Random.'],
+lcount:['Card {0} of {1}','بطاقة {0} من {1}'],lback:['◀ Back','السابق ▶'],lnext:['Next ▶','التالي ◀'],ldemo:['Watch the demonstration','شاهد العرض التوضيحي'],lguided:['Start guided practice','ابدأ التدريب الموجّه'],reveal:['Show next line','أظهر السطر اللي بعده'],qcheck:['Quick check','سؤال سريع'],tryagain:['Not this one — try again.','مو هذي — جرّب مرة ثانية.']
+};
+function t(k,...a){const e=TX[k];let s=e?(LANG==='ar'?e[1]:e[0]):k;s=s.replace(/\{(\d)\}/g,(m,i)=>a[i]);if(LANG==='ar')s=s.replace(/(−?-?\d+(?:\.\d+)?\s?°)/g,'\u2066$1\u2069');return s}
+const L2=a=>LANG==='ar'?a[1]:a[0];
+const M_=m=>Array.isArray(m)?t(...m):m;
+
+const PIC={
+track:`<svg viewBox="0 0 120 70"><rect x="4" y="30" width="112" height="12" fill="url(#al)" stroke="#6b737a"/>${Array.from({length:14},(_,i)=>`<circle cx="${10+i*7.6}" cy="33" r="1" fill="#555"/>`).join('')}<rect x="20" y="42" width="6" height="18" fill="#59636b"/><rect x="94" y="42" width="6" height="18" fill="#59636b"/></svg>`,
+glider:`<svg viewBox="0 0 120 70"><path d="M24 50L36 30H84L96 50Z" fill="#d6dde3" stroke="#59636b"/><rect x="56" y="10" width="10" height="20" fill="#333"/><rect x="10" y="50" width="100" height="6" fill="url(#al)" stroke="#6b737a"/></svg>`,
+gate:`<svg viewBox="0 0 120 70"><path d="M40 60V14H80V60H70V24H50V60Z" fill="#2c3e50"/><line x1="50" y1="44" x2="70" y2="44" stroke="#e0342a" stroke-width="2" stroke-dasharray="3 2"/><circle cx="74" cy="18" r="2" fill="#5f5"/></svg>`,
+pump:`<svg viewBox="0 0 120 70"><rect x="14" y="22" width="54" height="38" rx="4" fill="#5a6b7c" stroke="#2c3e50"/><circle cx="30" cy="40" r="6" fill="#c42d1e"/><path d="M68 34C90 34 92 20 112 20" fill="none" stroke="#333" stroke-width="5"/></svg>`,
+pan:`<svg viewBox="0 0 120 70"><path d="M60 4v10a5 5 0 1 0 5 5" fill="none" stroke="#59636b" stroke-width="2.5"/><line x1="60" y1="24" x2="60" y2="54" stroke="#59636b" stroke-width="3"/><rect x="40" y="54" width="40" height="7" rx="2" fill="#8d959c"/></svg>`,
+masses:`<svg viewBox="0 0 120 70"><rect x="34" y="50" width="52" height="12" rx="3" fill="#b08d57" stroke="#7a5f35"/><rect x="38" y="38" width="44" height="12" rx="3" fill="#c7a36a" stroke="#7a5f35"/><rect x="42" y="28" width="36" height="10" rx="3" fill="#d6b67f" stroke="#7a5f35"/></svg>`,
+balance:`<svg viewBox="0 0 120 70"><rect x="20" y="40" width="80" height="22" rx="4" fill="#dfe3e6" stroke="#59636b"/><rect x="32" y="46" width="34" height="10" fill="#1d2b1d"/><text x="49" y="54" font-size="8" fill="#7f7" text-anchor="middle">0.0 g</text><rect x="30" y="34" width="60" height="6" rx="2" fill="#9aa2a9"/></svg>`,
+watch:`<svg viewBox="0 0 120 70"><rect x="56" y="4" width="8" height="8" rx="1" fill="#59636b"/><circle cx="60" cy="38" r="24" fill="#fff" stroke="#3b4248" stroke-width="4"/><line x1="60" y1="38" x2="60" y2="22" stroke="#c42d1e" stroke-width="2"/></svg>`,
+ruler:`<svg viewBox="0 0 120 70"><rect x="4" y="24" width="112" height="22" rx="2" fill="#f2efe4" stroke="#9b9585"/>${Array.from({length:21},(_,i)=>`<line x1="${8+i*5.2}" y1="24" x2="${8+i*5.2}" y2="${i%5?30:35}" stroke="#333" stroke-width=".7"/>`).join('')}</svg>`,
+table:`<svg viewBox="0 0 120 70"><rect x="57" y="40" width="6" height="26" fill="#6b737a"/><ellipse cx="60" cy="36" rx="46" ry="20" fill="#d9dee2" stroke="#6b737a"/><circle cx="60" cy="36" r="2.5" fill="#333"/></svg>`,
+vern:`<svg viewBox="0 0 120 70"><rect x="6" y="16" width="108" height="9" rx="1" fill="url(#st)" stroke="#6b737a"/><path d="M10 25h8v36h-3l-5-22z" fill="url(#st)" stroke="#6b737a"/><rect x="44" y="12" width="28" height="17" rx="2" fill="#a9b1b8" stroke="#59636b"/></svg>`,
+thermo:`<svg viewBox="0 0 120 70"><rect x="55" y="4" width="10" height="50" rx="5" fill="#fff" stroke="#59636b"/><rect x="58" y="24" width="4" height="34" fill="#c42d1e"/><circle cx="60" cy="58" r="8" fill="#c42d1e" stroke="#59636b"/></svg>`,
+spring:`<svg viewBox="0 0 120 70"><rect x="50" y="4" width="20" height="50" rx="3" fill="#d9dde0" stroke="#59636b"/>${[12,20,28,36,44].map(y=>`<line x1="52" y1="${y}" x2="58" y2="${y}" stroke="#333"/>`).join('')}</svg>`};
+const APP=[{id:'track',name:'Air track',need:1},{id:'pump',name:'Air pump',need:1},{id:'pan',name:'Mass pan',need:1},{id:'masses',name:'Slotted masses',need:1},{id:'balance',name:'Balance',need:1},{id:'glider',name:'Glider',need:1},{id:'gate',name:'Photogates',need:1},{id:'watch',name:'Stop watch',need:1},{id:'ruler',name:'Metric ruler',need:1},{id:'table',name:'Force table',need:0},{id:'vern',name:'Vernier caliper',need:0},{id:'thermo',name:'Thermometer',need:0},{id:'spring',name:'Spring balance',need:0}];
+const IDS={track:'Air track',glider:'Glider',gate:'Photogate',pump:'Air pump'};
+const AIMS=[{t:'To verify Newton’s second law by investigation of acceleration as a function of the total mass of the system.',ok:1},{t:'To find the coefficient of kinetic friction of the glider.',ok:0},{t:'To verify the parallelogram law of vector addition.',ok:0},{t:'To measure the spring constant of the string.',ok:0}];
+const ERRS=[
+{c:'P',s:['Copying the timer wrongly','نقل المؤقّت غلط'],t:['Copying a number wrongly from the timer display','نقل رقم غلط من شاشة المؤقّت'],w:['A recording mistake by the person.','خطأ تسجيل من الشخص.']},
+{c:'P',s:['Forgetting to move 10 g','نسيان نقل 10 g'],t:['Forgetting to move the 10 g, so M in the table is wrong','نسيان نقل الـ 10 g، فتصير M في الجدول غلط'],w:['A careless procedure mistake by the person.','خطأ إهمال في الإجراء من الشخص.']},
+{c:'P',s:['Careless best-fit line','خط أفضل ملاءمة بإهمال'],t:['Drawing the best-fit line carelessly on the graph','رسم خط أفضل ملاءمة بإهمال على الرسم'],w:['A drawing mistake by the person.','خطأ رسم من الشخص.']},
+{c:'P',s:['Rounding too early','التقريب بدري'],t:['Rounding numbers too early / not keeping significant figures','تقريب الأرقام بدري / عدم الحفاظ على الأرقام المعنوية'],w:['The manual’s own example of personal error.','وهذا مثال الدليل نفسه على Personal error.']},
+{c:'S',s:['Track not level','المسار مو مستوي'],t:['The air track is not perfectly level','مسار الهواء مو مستوي تماماً'],w:['It pushes the glider the same way in every run.','يأثّر على العربة بنفس الاتجاه في كل تشغيل.']},
+{c:'S',s:['Pulley friction + air drag','احتكاك البكرة + مقاومة الهواء'],t:['Friction in the pulley and air resistance always slow the glider','الاحتكاك في البكرة ومقاومة الهواء دائماً تبطّئ العربة'],w:['Always the same direction: a comes out a bit smaller.','دائماً بنفس الاتجاه: يطلع a أصغر شوي.']},
+{c:'S',s:['String/pulley mass ignored','إهمال كتلة الخيط/البكرة'],t:['The mass of the string and pulley is not included in m + M','كتلة الخيط والبكرة مو محسوبة في m + M'],w:['A method simplification that shifts every result the same way.','تبسيط في الطريقة يزيح كل النتائج بنفس الاتجاه.']},
+{c:'R',s:['Small push at release','دفعة بسيطة عند الإطلاق'],t:['A tiny push or pull when you release the glider','دفعة أو سحبة بسيطة لما تطلق العربة'],w:['Different each time — unpredictable.','تختلف كل مرة — ما تتوقعها.']},
+{c:'R',s:['Air flow changes','تغيّر تدفّق الهواء'],t:['The air pump flow changing a little during a run','تدفّق هواء المضخة يتغيّر شوي أثناء التشغيل'],w:['Unpredictable fluctuations — the manual’s type of random error.','تذبذبات ما تتوقعها — من نوع Random error في الدليل.']},
+{c:'R',s:['Vibrations','اهتزازات'],t:['Vibrations of the bench during a run','اهتزازات الطاولة أثناء التشغيل'],w:['The manual’s example of random error.','وهذا مثال الدليل على Random error.']}];
+const CATL={P:['Personal','Personal (شخصي)'],S:['Systematic','Systematic (منتظم)'],R:['Random','Random (عشوائي)']};
+const CATS=[['name',10],['ident',10],['select',10],['setup',15],['proc',15],['read',15],['rec',10],['calc',10],['final',5]];
+const STAGES=['aim','ident','select','weigh','flag','setup','run0','run1','run2','run3','graph','gval','errors','submit'];
+const S1=40,DG=60,TRK=150;
+
+let S,DEMO=[],busy=false,drag=null,animT=0;
+function newRun(mode){
+ const m0=rd(185+Math.random()*35,1),gs=965+Math.random()*20,fs=[1,2,3][Math.floor(Math.random()*3)];
+ S={mode,st:'aim',sim:{m0,pan:10,hang:[10,10,10,10],gl:[],x:5.0,flagStart:fs,g:gs},bal:{off:rd(0.2+Math.random()*0.5,1),tared:false,on:null},
+  ap:{hose:false,cable:false,string:false,pump:false,glider:'off',armed:false,disp:null,pos:0,moved:{},stale:false},rows:[{},{},{},{}],rec:{},gl:{h:[[5,40],[55,120]]},
+  aimOpts:shuffle(AIMS),aimPick:-1,aimDone:false,identDone:false,benchDone:false,identOrder:shuffle(['track','glider','gate','pump']),errOrder:shuffle(ERRS.map((e,i)=>i)),errRes:null,bench:new Set(),checks:{},inp:{},fails:0,hint:false,why:false,hl:'',demoI:0,say:null,fb:null};
+ $('#rep').hidden=true;if(mode==='demo'){DEMO=buildDemo();S.say=['demoIntro']}render()}
+const Mh=()=>S.sim.pan+S.sim.hang.reduce((a,b)=>a+b,0);
+const Mg=()=>S.sim.m0+S.sim.gl.reduce((a,b)=>a+b,0);
+const runK=()=>/^run\d$/.test(S.st)?+S.st[3]:-1;
+const ex=()=>S.mode==='exam';
+const V=k=>esc(S.inp[k]??'');
+function title(s){if(/^run\d$/.test(s)){const k=+s[3];return t('t_run',k+1,50-10*k)}return t('t_'+s)}
+function balRead(){const b=S.bal,base=b.tared?0:b.off;return rd(base+(b.on==='glider'?S.sim.m0:b.on==='pan'?Mh():0),1)}
+function doRun(){const a=Mh()*S.sim.g/(Mh()+Mg()),x=S.sim.x,tt=s=>Math.sqrt(2*s/a),nz=()=>(Math.random()-.5)*0.00006,s2=S1+DG;
+ return {a,t1:rd(tt(S1+x)-tt(S1)+nz(),4),t2:rd(tt(s2+x)-tt(s2)+nz(),4),t:rd(tt(s2)-tt(S1)+nz(),4)}}
+
+/* ---------- scoring & feedback ---------- */
+function chk(cat,key,ok,good,bad){const c=S.checks[key];if(!c)S.checks[key]={cat,ok,credit:ok?1:0,good,bad,retry:false};else if(!ex()&&!c.ok&&ok){c.ok=true;c.credit=.5;c.retry=true}if(!ok)S.fails++;return ok}
+function ck(cat,key,ok,good,bad){chk(cat,key,ok,good,bad);return [ok,ok?good:bad]}
+function fbl(list){S.fb=ex()?{x:1}:{l:list};drawFb()}
+function info(m){S.fb={i:m};drawFb()}
+function drawFb(){const f=S&&S.fb,el=$('#fb');if(!f){el.innerHTML='';return}if(f.x){el.innerHTML=`<p class="nt"><span>✎</span>${esc(t('act'))}</p>`;return}if(f.i){el.innerHTML=`<p class="nt"><span>i</span>${esc(M_(f.i))}</p>`;return}el.innerHTML=f.l.map(([ok,m])=>`<p class="${ok?'ok':'no'}"><span>${ok?'✓':'✗'}</span>${esc(M_(m))}</p>`).join('')}
+
+/* ---------- drawings ---------- */
+const TX0=70,TK=4.6,MC={10:['#b38d4f',8]};
+function trackSVG(st){st=st||S;const ap=st.ap,sim=st.sim,pos=ap.pos,gx=TX0+(10+pos)*TK,top=170;let s='';
+ s+=`<rect x="0" y="300" width="900" height="8" fill="#8a6a45"/><rect x="${TX0-10}" y="${top}" width="${TRK*TK+20}" height="18" fill="url(#al)" stroke="#6b737a"/>`;
+ for(let i=0;i<70;i++)s+=`<circle cx="${TX0+i*10}" cy="${top+4}" r="1.2" fill="#556"/>`;
+ for(let c=0;c<=TRK;c+=10){const x=TX0+c*TK;s+=`<line x1="${x}" y1="${top+18}" x2="${x}" y2="${top+(c%50?24:30)}" stroke="#333"/>`;if(c%50===0)s+=`<text x="${x}" y="${top+44}" font-size="13" text-anchor="middle" class="svgt">${c} cm</text>`}
+ s+=`<rect x="${TX0+20}" y="${top+18}" width="10" height="112" fill="#59636b"/><rect x="${TX0+TRK*TK-30}" y="${top+18}" width="10" height="112" fill="#59636b"/>`;
+ [S1,S1+DG].forEach((g,i)=>{const x=TX0+(10+g)*TK;s+=`<path d="M${x-14} ${top}V${top-80}H${x+14}V${top}H${x+8}V${top-70}H${x-8}V${top}Z" fill="#2c3e50"/><line x1="${x-8}" y1="${top-46}" x2="${x+8}" y2="${top-46}" stroke="#e0342a" stroke-width="2" stroke-dasharray="3 2"/><text x="${x}" y="${top-88}" font-size="13" text-anchor="middle" font-weight="700" class="svgt">gate ${i+1}</text>`});
+ const gw=20*TK,onTrack=ap.glider!=='off';
+ if(onTrack){s+=`<g class="${st.hl==='glider'?'hl':''}"><path d="M${gx-gw/2} ${top}L${gx-gw/2+16} ${top-26}H${gx+gw/2-16}L${gx+gw/2} ${top}Z" fill="#d6dde3" stroke="#59636b"/><rect x="${gx-sim.x*TK/2}" y="${top-60}" width="${sim.x*TK}" height="34" fill="#222"/>`;
+  sim.gl.forEach((m,i)=>{s+=`<rect x="${gx+gw/2-30-i*8}" y="${top-34-6}" width="6" height="14" fill="#b38d4f" stroke="#5e4620"/>`});
+  if(ap.glider==='held'&&pos===0)s+=`<rect x="${gx-gw/2-14}" y="${top-22}" width="12" height="20" rx="5" fill="#e7b48b" stroke="#9a6b45"/><text x="${gx-gw/2-18}" y="${top-6}" font-size="12" text-anchor="end" class="svgt">held</text>`;s+='</g>'}
+ const px=TX0+TRK*TK+26,py=top+6;s+=`<circle cx="${px}" cy="${py}" r="16" fill="#c3c9ce" stroke="#3c444b" stroke-width="3"/><circle cx="${px}" cy="${py}" r="3" fill="#333"/>`;
+ const panY=ap.string?py+50+pos*0.5:0;
+ if(ap.string&&onTrack){s+=`<line x1="${gx+gw/2}" y1="${top-10}" x2="${px}" y2="${py-16}" stroke="#3a3020" stroke-width="1.5"/><line x1="${px+16}" y1="${py}" x2="${px+16}" y2="${panY}" stroke="#3a3020" stroke-width="1.5"/>`;
+  s+=`<g class="${st.hl==='pan'?'hl':''}"><rect x="${px}" y="${panY}" width="32" height="5" fill="#8d959c"/>${sim.hang.map((m,i)=>`<rect x="${px+2}" y="${panY-8-i*7}" width="28" height="6" rx="1" fill="#b38d4f" stroke="#5e4620"/>`).join('')}<text x="${px+16}" y="${panY+20}" font-size="14" text-anchor="middle" font-weight="700" class="svgt">M</text></g>`}
+ s+=`<g class="${st.hl==='pump'?'hl':''}"><rect x="8" y="232" width="78" height="64" rx="6" fill="#5a6b7c" stroke="#2c3e50"/><circle cx="30" cy="262" r="9" fill="${ap.pump?'#3ad16a':'#5b1f1a'}" stroke="#111"/><text x="47" y="250" font-size="12" fill="#fff">PUMP</text><text x="47" y="276" font-size="12" fill="#fff">${ap.pump?'ON':'OFF'}</text></g>`;
+ s+=ap.hose?`<path d="M86 250C120 250 ${TX0-30} 240 ${TX0-10} ${top+9}" fill="none" stroke="#222" stroke-width="7"/>`:`<path d="M86 262C140 300 170 296 210 294" fill="none" stroke="#222" stroke-width="7"/>`;
+ s+=`<g class="${st.hl==='timer'?'hl':''}"><rect x="300" y="226" width="270" height="70" rx="6" fill="#30363c" stroke="#111"/><text x="435" y="244" font-size="12" text-anchor="middle" fill="#cfd5da">PHOTOGATE TIMER (s)</text>`;
+ const d=ap.disp;['t1','t2','t'].forEach((k,i)=>{s+=`<text x="${310+i*88}" y="280" font-size="13" fill="#7cff8a" font-family="IBM Plex Mono,monospace">${k} ${d?d[k].toFixed(4):'-.----'}</text>`});
+ s+='</g>';
+ if(ap.cable)[S1,S1+DG].forEach(g=>{const x=TX0+(10+g)*TK;s+=`<path d="M${x+14} ${top-60}C${x+60} ${top-40} ${x+40} 220 ${x<435?380:500} 226" fill="none" stroke="#444" stroke-width="2.5"/>`});
+ return s}
+function timerSVG(d){return `<rect x="0" y="0" width="600" height="110" rx="10" fill="#30363c"/><text x="300" y="24" font-size="15" text-anchor="middle" fill="#cfd5da">PHOTOGATE TIMER (s)</text>${['t1','t2','t'].map((k,i)=>`<text x="${30+i*195}" y="78" font-size="30" fill="#7cff8a" font-family="IBM Plex Mono,monospace">${k} ${d?d[k].toFixed(4):'-.----'}</text>`).join('')}`}
+function balanceSVG(st){st=st||S;const b=st.bal,r=b.on==='glider'?(b.tared?0:b.off)+st.sim.m0:b.on==='pan'?(b.tared?0:b.off)+st.sim.pan+st.sim.hang.reduce((a,c)=>a+c,0):(b.tared?0:b.off);let s=`<rect x="80" y="150" width="440" height="80" rx="10" fill="#dfe3e6" stroke="#59636b"/><rect x="150" y="122" width="300" height="16" rx="4" fill="#9aa2a9"/><rect x="290" y="138" width="20" height="12" fill="#6b737a"/><rect x="190" y="168" width="220" height="48" rx="4" fill="#1d2b1d"/><text x="300" y="203" font-size="30" text-anchor="middle" fill="#7cff8a" font-family="IBM Plex Mono,monospace">${rd(r,1).toFixed(1)} g</text>`;
+ if(b.on==='glider')s+=`<path d="M200 122L218 96H382L400 122Z" fill="#d6dde3" stroke="#59636b"/><rect x="290" y="64" width="22" height="32" fill="#222"/>`;
+ if(b.on==='pan')s+=`<rect x="270" y="116" width="60" height="6" fill="#8d959c"/>${st.sim.hang.map((m,i)=>`<rect x="274" y="${106-i*9}" width="52" height="8" rx="2" fill="#b38d4f" stroke="#5e4620"/>`).join('')}<line x1="300" y1="${100-st.sim.hang.length*9}" x2="300" y2="116" stroke="#59636b" stroke-width="3"/>`;return s}
+function flagSVG(st){st=st||S;const a=st.sim.flagStart,x=st.sim.x,c=a+x/2,X=v=>300+(v-c)*60;let s=`<rect x="0" y="70" width="600" height="70" fill="#f2efe4"/>`;
+ for(let m=Math.ceil((c-4.8)*10);m<=Math.floor((c+4.8)*10);m++){if(m<0)continue;const xx=X(m/10),h=m%10===0?28:m%5===0?19:11;s+=`<line x1="${xx}" y1="70" x2="${xx}" y2="${70+h}" stroke="#222" stroke-width="${m%10===0?1.6:1}"/>`;if(m%10===0)s+=`<text x="${xx}" y="118" font-size="16" text-anchor="middle" fill="#222">${m/10}</text>`}
+ s+=`<rect x="${X(a)}" y="8" width="${x*60}" height="60" fill="#222"/><path d="M${X(a)-40} 68H${X(a+x)+40}" stroke="#9aa2a9" stroke-width="4"/>`;return s}
+/* graph */
+const GX=v=>60+v*8,GY=v=>360-v*1.2;
+function graphSVG(st){st=st||S;let s=`<rect x="0" y="0" width="600" height="400" fill="#fff"/>`;
+ for(let m=0;m<=65;m+=5)s+=`<line x1="${GX(m)}" y1="${GY(0)}" x2="${GX(m)}" y2="${GY(270)}" stroke="${m%10?'#eef3f8':'#cbdcec'}"/>`+(m%10?'':`<text x="${GX(m)}" y="${GY(0)+18}" font-size="12" text-anchor="middle" fill="#333">${m}</text>`);
+ for(let a=0;a<=270;a+=10)s+=`<line x1="${GX(0)}" y1="${GY(a)}" x2="${GX(65)}" y2="${GY(a)}" stroke="${a%50?'#eef3f8':'#cbdcec'}"/>`+(a%50?'':`<text x="${GX(0)-8}" y="${GY(a)+4}" font-size="12" text-anchor="end" fill="#333">${a}</text>`);
+ s+=`<line x1="${GX(0)}" y1="${GY(0)}" x2="${GX(65)}" y2="${GY(0)}" stroke="#333"/><line x1="${GX(0)}" y1="${GY(0)}" x2="${GX(0)}" y2="${GY(270)}" stroke="#333"/><text x="${GX(65)}" y="${GY(0)-6}" font-size="13" text-anchor="end" fill="#333">M (g)</text><text x="${GX(0)+6}" y="${GY(270)+12}" font-size="13" fill="#333">a (cm/s²)</text>`;
+ pts(st).forEach(([M,a])=>{s+=`<circle cx="${GX(M)}" cy="${GY(a)}" r="5" fill="#1d5fa8"/>`});
+ const [h0,h1]=st.gl.h,sl=(h1[1]-h0[1])/(h1[0]-h0[0]),y=m=>h0[1]+sl*(m-h0[0]);
+ s+=`<line x1="${GX(0)}" y1="${GY(y(0))}" x2="${GX(65)}" y2="${GY(y(65))}" stroke="#c42d1e" stroke-width="2"/>`;
+ [h0,h1].forEach((h,i)=>{s+=`<g data-drag="h${i}" style="cursor:grab"><circle cx="${GX(h[0])}" cy="${GY(h[1])}" r="11" fill="#ffe14a" stroke="#c42d1e" stroke-width="2"/><text x="${GX(h[0])+14}" y="${GY(h[1])-12}" font-size="13" font-weight="700" fill="#c42d1e">(${rd(h[0],1)}, ${rd(h[1],1)})</text></g>`});return s}
+function pts(st){st=st||S;return st.rows.map(r=>[num(r.M),num(r.a)]).filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1]))}
+function lsq(P){const n=P.length,mx=avg(P.map(p=>p[0])),my=avg(P.map(p=>p[1]));let sxy=0,sxx=0;P.forEach(([x,y])=>{sxy+=(x-mx)*(y-my);sxx+=(x-mx)**2});const b=sxx?sxy/sxx:0;return {b,a0:my-b*mx}}
+
+/* ---------- stage views ---------- */
+const nextBtn=()=>`<div class="btns"><button class="go" data-a="next">${t('cont')}</button></div>`;
+function stAim(){return `<p>${ex()?'<b dir="ltr">Experiment # 5 — Newton\'s Law.</b> ':''}${esc(t('aimQ'))}</p><div class="opts">${S.aimOpts.map((o,i)=>`<button dir="ltr" class="opt ${S.aimPick===i?(ex()?'pick':(o.ok?'good':'bad')):''}" data-a="aim" data-v="${i}" ${S.aimDone?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>${S.aimDone?nextBtn():''}`}
+function stIdent(){const names=['',...Object.values(IDS),'Force table','Spring balance'],fns=['','fn_track','fn_glider','fn_gate','fn_pump'];
+ const sel=(k,o,lab)=>`<select data-k="${k}" ${S.identDone?'disabled':''}>${o.map(x=>`<option ${S.inp[k]===x?'selected':''} value="${x}">${x?(lab?esc(t(x)):x):t('choose')}</option>`).join('')}</select>`;
+ return `<p>${esc(t('identQ'))}</p><div class="idc">${S.identOrder.map((id,i)=>`<div class="card"><b>${esc(t('pic',i+1))}</b>${PIC[id]}<label class="mut">${esc(t('name'))} ${sel('id_'+id,names)}</label><label class="mut">${esc(t('fnL'))} ${sel('fn_'+id,fns,1)}</label></div>`).join('')}</div>${S.identDone?nextBtn():`<div class="btns"><button class="go" data-a="ident">${t('check')}</button></div>`}`}
+function stSel(){return `<p>${ex()?esc(t('avail')):''}${esc(t('selQ'))}</p><div class="shelf">${APP.map(a=>`<button class="pick ${S.bench.has(a.id)?'on':''}" data-a="shelf" data-v="${a.id}" ${S.benchDone?'disabled':''} aria-pressed="${S.bench.has(a.id)}"><span class="pic">${PIC[a.id]}</span>${a.name}</button>`).join('')}</div>${S.benchDone?nextBtn():`<div class="btns"><button class="go" data-a="bench">${t('bench')}</button></div>`}`}
+function stWeigh(){const b=S.bal;return `<div class="pair"><figure class="inst"><svg id="bal" viewBox="0 0 600 250" role="img" aria-label="Balance"></svg><figcaption>${esc(t('balCap'))}</figcaption></figure><div>
+ <div class="btns"><button data-a="tare">${esc(t('tareB'))}</button></div><div class="btns"><button data-a="bon" data-v="glider" ${b.on==='glider'?'disabled':''}>${esc(t('onGl'))}</button><button data-a="bon" data-v="pan" ${b.on==='pan'?'disabled':''}>${esc(t('onPan'))}</button><button data-a="boff" ${b.on?'':'disabled'}>${esc(t('offB'))}</button></div>
+ <div class="fields"><label class="tb">${esc(t('mL'))}<input data-k="m" inputmode="decimal" value="${V('m')}"></label><label class="tb">${esc(t('ML'))}<input data-k="M" inputmode="decimal" value="${V('M')}"></label><label class="tb">${esc(t('mML'))}<input data-k="mM" inputmode="decimal" value="${V('mM')}"></label><button class="go" data-a="wrec">${esc(t('recB'))}</button></div></div></div>`}
+function stFlag(){return `<figure class="inst"><svg id="flg" viewBox="0 0 600 140" role="img" aria-label="Flag over ruler"></svg><figcaption>${esc(t('flagCap'))}</figcaption></figure><div class="fields"><label class="tb">${esc(t('xL'))}<input data-k="x" inputmode="decimal" value="${V('x')}"></label><button class="go" data-a="xrec">${esc(t('recB'))}</button></div>`}
+function stSetup(){const ap=S.ap;return `<figure class="inst"><svg id="trk" viewBox="0 0 900 310" role="img" aria-label="Air track"></svg><figcaption>${esc(t('trkCap'))}</figcaption></figure>
+ <div class="btns"><button data-a="hose" ${ap.hose?'disabled':''}>${esc(t('hoseB'))}</button><button data-a="cable" ${ap.cable?'disabled':''}>${esc(t('cableB'))}</button><button data-a="string" ${ap.string?'disabled':''}>${esc(t('stringB'))}</button><button data-a="hold" ${ap.glider==='held'?'disabled':''}>${esc(t('holdB'))}</button><button data-a="pump">${esc(t(ap.pump?'pumpOff':'pumpOn'))}</button></div>
+ <div class="btns"><button class="go" data-a="setdone">${esc(t('setDone'))}</button></div>`}
+const RC=[['M','M (g)'],['t1','t1 (s)'],['v1','v1 (cm/s)'],['t2','t2 (s)'],['v2','v2 (cm/s)'],['dv','Δv (cm/s)'],['t','t (s)'],['a','a (cm/s²)']];
+function stRun(){const k=runK(),ap=S.ap;return `<figure class="inst"><svg id="trk" viewBox="0 0 900 310" role="img" aria-label="Air track"></svg><figcaption>${esc(t('trkCap'))}</figcaption></figure>
+ <figure class="inst"><svg id="tmr" viewBox="0 0 600 110" role="img" aria-label="Timer"></svg><figcaption>${esc(t('timerCap'))}</figcaption></figure>
+ <div class="btns">${k>0?`<button data-a="move" ${ap.moved[k]?'disabled':''}>${esc(t('moveB'))}</button>`:''}<button data-a="ret" ${ap.glider==='held'?'disabled':''}>${esc(t('returnB'))}</button><button data-a="reset">${esc(t('resetB'))}</button><button class="go" data-a="release">${esc(t('releaseB'))}</button><button data-a="pump">${esc(t(ap.pump?'pumpOff':'pumpOn'))}</button></div>
+ <div class="fields">${RC.map(([c,l])=>`<label class="${c==='a'?'tb':''}"><span dir="ltr">${l}</span><input data-k="r${k}_${c}" inputmode="decimal" value="${V('r'+k+'_'+c)}"></label>`).join('')}<button class="go" data-a="rowrec">${esc(t('recB'))}</button></div>`}
+function stGraph(){return `<figure class="inst"><svg id="gr" class="drag" viewBox="0 0 600 400" role="img" aria-label="Graph of a versus M"></svg><figcaption>${esc(t('grCap'))}</figcaption></figure><div class="fields"><label class="tb">${esc(t('slopeL'))}<input data-k="slope" inputmode="decimal" value="${V('slope')}"></label><button class="go" data-a="gline">${esc(t('lineB'))}</button></div>`}
+function stGval(){return `<div class="fields"><label class="tb">${esc(t('gSum'))}<input data-k="gS" inputmode="decimal" value="${V('gS')}"></label><label class="tb">${esc(t('gL'))}<input data-k="gV" inputmode="decimal" value="${V('gV')}"></label><label>${esc(t('gU'))}<select data-k="gU">${['','cm/s','cm/s²','m/s','g'].map(u=>`<option ${S.inp.gU===u?'selected':''} value="${u}">${u||t('choose')}</option>`).join('')}</select></label><label class="tb">${esc(t('pcL'))}<input data-k="gP" inputmode="decimal" value="${V('gP')}"></label><button class="go" data-a="gval">${esc(t('gB'))}</button></div>`}
+function stErr(){const e=ex(),Rr=S.errRes;return `<p class="q">${esc(t('errQ'))}</p>${e?'':`<div class="defs">${['P','S','R'].map(c=>`<p class="def">${esc(t('def_'+c))}</p>`).join('')}</div>`}
+ ${S.errOrder.map(i=>{const x=ERRS[i],pk=S.inp['e'+i],r=Rr&&!e?Rr[i]:null;return `<div class="erow ${r===true?'okr':r===false?'nor':''}" data-i="${i}"><p>${esc(L2(x.t))}</p><div class="seg3">${['P','S','R'].map(c=>`<button class="${pk===c?'on':''}" data-a="epick" data-v="${i}:${c}" aria-pressed="${pk===c}">${esc(L2(CATL[c]))}</button>`).join('')}</div>${r===false?`<p class="not" style="margin:8px 0 0">✗ ${esc(t('errWrong'))}</p>`:r===true?`<p class="okt" style="margin:8px 0 0">✓ ${esc(L2(x.w))}</p>`:''}</div>`}).join('')}
+ <div class="btns"><button class="go" data-a="errs">${esc(t(e?'submitB':'check'))}</button></div>`}
+function stSub(){return `<p>${esc(t(S.mode==='demo'?'s_demo':'s_done'))}</p>${S.mode==='demo'?'':`<div class="btns"><button class="go" data-a="submit">${esc(t('subExp'))}</button></div>`}`}
+function stageHTML(){const s=S.st,b=/^run\d$/.test(s)?stRun():{aim:stAim,ident:stIdent,select:stSel,weigh:stWeigh,flag:stFlag,setup:stSetup,graph:stGraph,gval:stGval,errors:stErr,submit:stSub}[s]();return `<h2 class="st">${esc(title(s))}</h2>${b}`}
+function tablesHTML(){const r=S.rec,k=runK();return `<h3 style="margin-top:0">${esc(t('sumT'))}</h3><p dir="ltr" class="f">m + M = ${esc(r.mM??'……')} g &nbsp; x = ${esc(r.x??'……')} cm</p>
+ <div class="scroll" dir="ltr"><table style="font-size:13px"><thead><tr>${RC.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${S.rows.map((row,i)=>`<tr>${RC.map(([c])=>`<td class="num ${i===k?'act':''}">${esc(row[c]??(i===k?(S.inp['r'+i+'_'+c]||''):''))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <p dir="ltr" class="f" style="margin-top:8px">slope = ${esc(r.slope??'……')} · g = ${esc(r.g??'……')} cm/s² · error = ${esc(r.pc??'……')} %</p><p class="mut">${esc(t('simNote'))}</p>`}
+function stepsHTML(){const i=STAGES.indexOf(S.st),cs=Object.values(S.checks),mis=cs.filter(c=>!c.ok||c.retry).length;
+ return `<h3 style="margin-top:0">${esc(t(ex()?'examProg':'proc'))}</h3><ol class="sl">${STAGES.map((s,j)=>`<li class="${j<i?'d':j===i?'c':''}">${j<i?'✓ ':''}${esc(title(s))}</li>`).join('')}</ol>${S.mode==='guided'?`<p class="mut" style="margin-top:8px">${esc(t('progress',i,STAGES.length,mis))}</p>`:''}<div class="btns"><button data-a="restart">${esc(t('restartB'))}</button></div>`}
+
+/* ---------- guidance ---------- */
+function instrKey(){const s=S.st,ap=S.ap,b=S.bal,k=runK();if(s==='aim')return['i_aim'];if(s==='ident')return['i_ident'];if(s==='select')return['i_sel'];
+ if(s==='weigh'){if(!b.tared)return['i_tare'];if(!S.inp.m)return['i_wg'];if(!S.inp.M)return['i_wp'];return['i_wrec']}
+ if(s==='flag')return['i_flag'];
+ if(s==='setup')return ap.hose&&ap.cable&&ap.string&&ap.glider==='held'&&ap.pump?['i_setdone']:['i_setup'];
+ if(k>=0){if(k>0&&!ap.moved[k])return['i_move'];if(!ap.disp||ap.stale){if(ap.glider!=='held')return['i_ret'];if(!ap.armed)return['i_reset'];return['i_rel']}return['i_row']}
+ if(s==='graph')return['i_graph'];if(s==='gval')return['i_gval'];if(s==='errors')return['i_err'];return['i_sub']}
+const WHY={i_tare:'w_tare',i_wg:'w_tare',i_setup:'w_setup',i_move:'w_move',i_row:'w_row',i_graph:'w_graph',i_gval:'w_gval'};
+function hint(){const s=S.st;if(runK()>=0)return t('h_run');return t({aim:'h_aim',ident:'h_ident',select:'h_sel',weigh:'h_weigh',flag:'h_flag',setup:'h_setup',graph:'h_graph',gval:'h_gval',errors:'h_err'}[s]||'i_sub')}
+function subsHTML(){const s=S.st,ap=S.ap,k=runK();let a=null;
+ if(s==='weigh')a=[['ss_tare',S.bal.tared],['ss_wg',!!S.inp.m],['ss_wp',!!S.inp.M],['ss_rec',false]];
+ if(s==='setup')a=[['ss_hose',ap.hose],['ss_cable',ap.cable],['ss_string',ap.string],['ss_hold',ap.glider==='held'],['ss_pump',ap.pump]];
+ if(k>=0){a=[];if(k>0)a.push(['ss_move',!!ap.moved[k]]);const ran=!!ap.disp&&!ap.stale;a.push(['ss_ret',ran||ap.glider==='held'],['ss_reset',ran||ap.armed],['ss_rel',ran],['ss_row',false])}
+ if(!a)return'';const cur=a.findIndex(x=>!x[1]);return `<div class="chips">${a.map((x,j)=>`<span class="chip ${x[1]?'d':j===cur?'c':''}">${x[1]?'✓ ':''}${esc(t(x[0]))}</span>`).join('')}</div>`}
+function nextTarget(){const s=S.st,ap=S.ap,b=S.bal,k=runK();
+ if(s==='aim')return S.aimDone?['[data-a=next]']:['.opts'];if(s==='ident')return S.identDone?['[data-a=next]']:['select[data-k]','[data-a=ident]'];if(s==='select')return S.benchDone?['[data-a=next]']:[S.bench.size?'[data-a=bench]':'.shelf'];
+ if(s==='weigh'){if(!b.tared)return['[data-a=tare]'];if(!S.inp.m)return b.on==='glider'?['#bal','[data-k=m]']:['[data-a=bon][data-v=glider]'];if(!S.inp.M)return b.on==='pan'?['#bal','[data-k=M]']:['[data-a=bon][data-v=pan]'];return['[data-k=mM]','[data-a=wrec]']}
+ if(s==='flag')return['#flg','[data-k=x]','[data-a=xrec]'];
+ if(s==='setup'){if(!ap.hose)return['[data-a=hose]'];if(!ap.cable)return['[data-a=cable]'];if(!ap.string)return['[data-a=string]'];if(ap.glider!=='held')return['[data-a=hold]'];if(!ap.pump)return['[data-a=pump]'];return['[data-a=setdone]']}
+ if(k>=0){if(k>0&&!ap.moved[k])return['[data-a=move]'];if(!ap.pump)return['[data-a=pump]'];if(!ap.disp||ap.stale){if(ap.glider!=='held')return['[data-a=ret]'];if(!ap.armed)return['[data-a=reset]'];return['[data-a=release]']}return['#tmr',...RC.map(c=>`[data-k=r${k}_${c[0]}]`),'[data-a=rowrec]']}
+ if(s==='graph')return['#gr','[data-k=slope]','[data-a=gline]'];if(s==='gval')return['[data-k=gS]','[data-k=gV]','[data-k=gU]','[data-k=gP]','[data-a=gval]'];
+ if(s==='errors'){const u=S.errOrder.find(i=>!S.inp['e'+i]||(S.errRes&&S.errRes[i]===false));return u!=null?[`.erow[data-i="${u}"] .seg3`]:['[data-a=errs]']}return['[data-a=submit]']}
+function applyGlow(){document.querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'));if(!S||S.mode!=='guided'||$('#lab').hidden)return;const root=$('#stage');
+ for(const sel of nextTarget()){let stop=false;for(let e of root.querySelectorAll(sel)){const fill=(e.tagName==='INPUT'&&e.type!=='range')||e.tagName==='SELECT';
+  if(fill){if(!e.disabled&&!e.value){e.classList.add('glow');stop=true;break}}else{if(e.tagName.toLowerCase()==='svg')e=e.parentElement;e.classList.add('glow')}}if(stop)break}}
+function modeBar(){if(S.mode==='demo'){const n=DEMO.length,i=S.demoI;return `<div class="mb"><div class="lhead"><span class="tag">${esc(t('demoStep',i,n))}</span><div class="pbar"><i style="width:${i/n*100}%"></i></div></div>${subsHTML()}<p class="say">${esc(M_(S.say))}</p><div class="btns"><button class="go" data-a="dnext" ${i>=n||busy?'disabled':''}>${esc(t(i===0?'startDemo':i>=n?'finished':'nextStep'))}</button><button data-a="restart">${esc(t('restartDemo'))}</button></div></div>`}
+ if(ex())return `<div class="mb exam"><p class="tag">${esc(t('examTag'))}</p><p class="say">${esc(t('examTxt'))}</p></div>`;
+ const si=STAGES.indexOf(S.st),k=instrKey(),w=WHY[k[0]],h=S.hint||S.fails>=2;
+ return `<div class="mb"><div class="lhead"><span class="tag">${esc(t('stepOf',si+1,STAGES.length))}</span><div class="pbar"><i style="width:${si/STAGES.length*100}%"></i></div></div>${subsHTML()}
+ <p class="tag">${esc(t('nowDo'))}</p><p class="say">${esc(t(...k))}</p><p class="mut">${esc(t('glowNote'))}</p>
+ <div class="btns">${w?`<button class="whyb" data-a="why">${esc(t('whyQ'))}</button>`:''}${h?'':`<button class="whyb" data-a="hint">${esc(t('showHint'))}</button>`}</div>${w&&S.why?`<p class="why">${esc(t(w))}</p>`:''}${h?`<p class="hint"><b>${esc(t('hintL'))}</b> ${esc(hint())}</p>`:''}</div>`}
+function drawInst(){const g=id=>document.getElementById(id);if(g('trk'))g('trk').innerHTML=trackSVG();if(g('tmr'))g('tmr').innerHTML=timerSVG(S.ap.disp);if(g('bal'))g('bal').innerHTML=balanceSVG();if(g('flg'))g('flg').innerHTML=flagSVG();if(g('gr'))g('gr').innerHTML=graphSVG();
+ if(S.mode==='guided'&&!$('#lab').hidden){$('#modebar').innerHTML=modeBar();applyGlow()}}
+function render(){$('#modebar').innerHTML=modeBar();$('#stage').innerHTML=stageHTML();$('#tables').innerHTML=tablesHTML();$('#steps').innerHTML=stepsHTML();drawFb();drawInst();applyGlow()}
+
+/* ---------- run animation ---------- */
+function animateRun(a,then){const dist=TRK-30,T=Math.sqrt(2*dist/a),slow=1.6;if(REDUCE){S.ap.pos=dist;drawInst();then();return}
+ const t0=performance.now();busy=true;const f=tt=>{const s=Math.min(T,(tt-t0)/1000/slow);S.ap.pos=0.5*a*s*s;drawInst();if(s<T)requestAnimationFrame(f);else{S.ap.pos=dist;busy=false;then()}};requestAnimationFrame(f)}
+
+/* ---------- actions ---------- */
+const A={
+lang(){LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('labLang',LANG)}catch(e){}applyLang();if(S&&!$('#lab').hidden)render();if(!$('#rep').hidden)showReport()},
+tab(v){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));const isL=v==='learn';$('#learn').hidden=!isL;$('#lab').hidden=isL;if(!isL)newRun(v);window.scrollTo({top:0})},
+restart(){newRun(S.mode)},hint(){S.hint=true;render()},why(){S.why=!S.why;$('#modebar').innerHTML=modeBar();applyGlow()},
+next(){S.st=STAGES[STAGES.indexOf(S.st)+1];S.fails=0;S.hint=false;S.why=false;S.hl='';render()},
+aim(i){i=+i;if(S.aimDone)return;S.aimPick=i;const o=S.aimOpts[i];fbl([ck('name','aim',!!o.ok,['aimOk'],['aimBad'])]);if(o.ok||ex())S.aimDone=true;render()},
+ident(){const r=[];S.identOrder.forEach((id,i)=>{r.push(ck('ident','id_'+id,S.inp['id_'+id]===IDS[id],['idOk',i+1,IDS[id]],['idBad',i+1,t('hn_'+id)]));r.push(ck('ident','fn_'+id,S.inp['fn_'+id]==='fn_'+id,['fOk',i+1],['fBad',i+1]))});fbl(r);if(r.every(x=>x[0])||ex())S.identDone=true;render()},
+shelf(id){if(S.benchDone)return;S.bench.has(id)?S.bench.delete(id):S.bench.add(id);render()},
+bench(){const miss=APP.filter(a=>a.need&&!S.bench.has(a.id)).length,extra=APP.filter(a=>!a.need&&S.bench.has(a.id)).map(a=>a.name),ok=!miss&&!extra.length;
+ fbl([ck('select','bench',ok,['benchOk'],[miss?t('benchMiss',miss):'',extra.length?t('benchExtra',extra.join(', ')):''].join(' ').trim())]);if(ok||ex())S.benchDone=true;render()},
+tare(){if(S.bal.on){info(['tareOff']);return}S.bal.tared=true;render()},
+bon(v){const b=S.bal;if(!b.tared&&!b.on){fbl([ck('setup','tare',false,['tare_ok'],['tare_bad'])]);if(!ex()){info(['notTared',b.off]);return}}else if(b.tared)chk('setup','tare',true,['tare_ok'],'');b.on=v;render()},
+boff(){S.bal.on=null;render()},
+wrec(){const [m,M,mM]=['m','M','mM'].map(k=>num(S.inp[k]));if([m,M,mM].some(x=>!Number.isFinite(x))){info(['fill3']);return}const sim=S.sim,off=S.bal.off;
+ const r=[ck('read','m',near(m,sim.m0,0.05),['m_ok',sim.m0.toFixed(1)],near(m,sim.m0+off,0.05)?['m_off',off]:['m_bad']),ck('rec','M',near(M,50,0.05),['M_ok',50],['M_bad']),ck('calc','mM',near(mM,m+M,0.05),['sum_ok'],['sum_bad'])];
+ fbl(r);if(r.every(x=>x[0])||ex()){S.rec.mM=S.inp.mM;S.rec.m=S.inp.m;S.bal.on=null;A.next()}else render()},
+xrec(){const x=num(S.inp.x);if(!Number.isFinite(x)){info(['fill3']);return}const sim=S.sim;fbl([ck('read','x',near(x,sim.x,0.05),['x_ok',sim.x.toFixed(1)],near(x,sim.flagStart+sim.x,0.05)?['x_end',sim.flagStart]:['x_bad'])]);if(near(x,sim.x,0.05)||ex()){S.rec.x=S.inp.x;A.next()}else render()},
+hose(){S.ap.hose=true;render()},cable(){S.ap.cable=true;render()},
+string(){S.ap.string=true;runaway();render()},
+hold(){S.ap.glider='held';S.ap.pos=0;render()},
+pump(){const ap=S.ap;if(!ap.pump&&!ap.hose){fbl([ck('proc','hoseFirst',false,['hose_ok'],['pumpNoHose'])]);if(!ex())return}else if(!ap.pump)chk('proc','hoseFirst',true,['hose_ok'],'');ap.pump=!ap.pump;runaway();render()},
+setdone(){const ap=S.ap,miss=[];if(!ap.hose)miss.push(t('nd_hose'));if(!ap.cable)miss.push(t('nd_cable'));if(!ap.string)miss.push(t('nd_string'));if(ap.glider!=='held')miss.push(t('nd_glider'));if(!ap.pump)miss.push(t('nd_pump'));
+ const ok=!miss.length;fbl([ck('setup','setup',ok,['done_ok'],['needAll',miss.join(', ')])]);if(ok||ex())A.next();else render()},
+move(){const k=runK(),ap=S.ap;if(ap.moved[k]){info(['moveOnce']);return}const sim=S.sim;if(sim.hang.length){sim.hang.pop();sim.gl.push(10)}ap.moved[k]=true;ap.stale=true;chk('proc','move'+k,true,['move_ok'],['move_bad']);render()},
+ret(){S.ap.glider='held';S.ap.pos=0;S.ap.stale=true;render()},
+reset(){S.ap.armed=true;S.ap.disp=null;S.ap.stale=true;render()},
+release(){const k=runK(),ap=S.ap,e=ex();if(busy)return;if(ap.glider!=='held'){info(['notHeld']);return}
+ if(!ap.pump){fbl([[false,['pumpOffRun']]]);return}
+ if(k>0&&!ap.moved[k]){if(!e){fbl([[false,['noMove']]]);return}chk('proc','move'+k,false,['move_ok'],['move_bad'])}
+ if(!ap.armed){if(!e){fbl([[false,['noReset']]]);return}chk('proc','reset'+k,false,['reset_ok'],['reset_bad'])}else chk('proc','reset'+k,true,['reset_ok'],'');
+ chk('proc','hold',true,['hold_ok'],'');
+ const R=doRun(),wasArmed=ap.armed;ap.glider='moving';ap.armed=false;S.fb=null;drawFb();
+ animateRun(R.a,()=>{ap.glider='end';if(wasArmed)ap.disp={t1:R.t1,t2:R.t2,t:R.t};ap.stale=false;ap.lastM=Mh();render()})},
+rowrec(){const k=runK(),ap=S.ap,v={};for(const [c] of RC){v[c]=num(S.inp['r'+k+'_'+c]);if(!Number.isFinite(v[c])){info(['fill8']);return}}if(!ap.disp){info(['noRun']);return}
+ const d=ap.disp,x=num(S.rec.x)||S.sim.x,curM=Mh(),r=[];
+ r.push(ck('rec','rM'+k,near(v.M,curM,0.01),['rM_ok'],['rM_bad']));
+ ['t1','t2','t'].forEach(c=>r.push(ck('read','r'+c+k,near(v[c],d[c],0.00005),['rt_ok',c],['rt_bad',c])));
+ [['v1','t1'],['v2','t2']].forEach(([vv,tt])=>{const e=x/v[tt];r.push(ck('calc','r'+vv+k,rel(v[vv],e,0.006,0.3),['rv_ok',vv,tt],rel(v[vv],e/100,0.01,0.005)?['rv_m',vv]:['rv_bad',vv,tt]))});
+ r.push(ck('calc','rdv'+k,near(v.dv,v.v2-v.v1,0.3),['rdv_ok'],['rdv_bad']));
+ const ea=v.dv/v.t;r.push(ck('calc','ra'+k,rel(v.a,ea,0.01,0.5),['ra_ok'],(rel(v.a,v.dv/v.t1,0.01)||rel(v.a,v.dv/v.t2,0.01))?['ra_t1']:['ra_bad']));
+ fbl(r.filter(z=>!z[0]).length?r.filter(z=>!z[0]):r.slice(0,1).concat([[true,['ra_ok']]]));
+ if(r.every(z=>z[0])||ex()){const row={};RC.forEach(([c])=>row[c]=S.inp['r'+k+'_'+c]);S.rows[k]=row;ap.disp=null;ap.stale=true;A.next()}else render()},
+gline(){const s=num(S.inp.slope);if(!Number.isFinite(s)){info(['fillS']);return}const P=pts(),L=lsq(P),[h0,h1]=S.gl.h,ls=(h1[1]-h0[1])/(h1[0]-h0[0]),li=h0[1]-ls*h0[0];
+ const rms=Math.sqrt(avg(P.map(([x,y])=>(y-(li+ls*x))**2))),good=P.length>=2&&rms<=6&&rel(ls,L.b,0.1);
+ const r=[ck('calc','line',good,['line_ok'],['line_bad']),ck('calc','slope',rel(s,ls,0.03,0.02),['slope_ok'],['slope_bad'])];fbl(r);if(r.every(z=>z[0])||ex()){S.rec.slope=S.inp.slope;A.next()}else render()},
+gval(){const [gS,gV,gP]=['gS','gV','gP'].map(k=>num(S.inp[k])),u=S.inp.gU||'';if([gS,gV,gP].some(x=>!Number.isFinite(x))||!u){info(['fillG']);return}const sl=num(S.rec.slope),sum=num(S.rec.mM);
+ const r=[ck('rec','gS',near(gS,sum,0.05),['gs_ok'],['gs_bad']),ck('calc','gV',rel(gV,gS*sl,0.01,0.5),['gg_ok'],['gg_bad']),ck('final','gU',u==='cm/s²',['gu_ok'],['gu_bad']),ck('calc','gP',near(gP,Math.abs(gV-980)/980*100,0.15),['gp_ok'],['gp_bad'])];
+ r.push(ck('final','gq',Math.abs(gV-980)/980<=0.05,['gq_ok'],['gq_bad']));fbl(r);if(r.slice(0,4).every(z=>z[0])||ex()){S.rec.g=S.inp.gV;S.rec.pc=S.inp.gP;A.next()}else render()},
+epick(v){const [i,c]=v.split(':');S.inp['e'+i]=c;if(S.errRes)S.errRes[i]=null;render()},
+errs(){const n=ERRS.length;if(S.errOrder.some(i=>!S.inp['e'+i])){info(['errAll']);return}const res={};let right=0;ERRS.forEach((x,i)=>{res[i]=S.inp['e'+i]===x.c;if(res[i])right++});const all=right===n,c=S.checks.sources;
+ if(!c)S.checks.sources={cat:'final',ok:all,credit:right/n,good:['er_ok3'],bad:['er_rep',n-right,n],retry:false};else if(!ex()&&!c.ok&&all){c.ok=true;c.credit=Math.max(c.credit,.5);c.retry=true}
+ if(!all)S.fails++;S.errRes=res;fbl([[all,all?['er_ok3']:['er_some',n-right]]]);if(all||ex())A.next();else render()},
+submit(){showReport()},close(){$('#rep').hidden=true},
+async dnext(){if(busy||S.demoI>=DEMO.length)return;busy=true;const d=DEMO[S.demoI];S.say=d.say;render();try{await d.run()}catch(err){console.error(err)}S.demoI++;busy=false;render()}
+};
+function runaway(){const ap=S.ap;if(ap.pump&&ap.string&&ap.glider==='free'){}}
+
+/* ---------- report ---------- */
+function showReport(){const cs=Object.values(S.checks);const cats=CATS.map(([k,w])=>{const c=cs.filter(x=>x.cat===k),f=c.length?avg(c.map(x=>x.credit)):0;return {k,w,f,s:rd(w*f,1)}});
+ const tot=Math.round(cats.reduce((a,c)=>a+c.s,0)),group=a=>{const m=new Map;a.forEach(x=>m.set(x,(m.get(x)||0)+1));return [...m].map(([x,n])=>`<li>${esc(x)}${n>1?` (×${n})`:''}</li>`).join('')};
+ const good=group(cs.filter(c=>c.ok&&!c.retry&&c.good).map(c=>M_(c.good))),bad=group(cs.filter(c=>(!c.ok||c.retry)&&c.bad).map(c=>(c.retry?t('retry'):'')+M_(c.bad)));
+ const weak=cats.filter(c=>c.f<0.8),ready=tot>=85&&cats.every(c=>c.f>=0.6),verdict=t(ready?'ready':tot>=70?'almost':'notready');
+ $('#rep').innerHTML=`<div class="rc" role="dialog" aria-label="Report"><p class="tag">${esc(t(ex()?'r_exam':'r_guided'))} · <span dir="ltr">Experiment # 5 Newton's Law</span> · ${esc(t('r_sim'))}</p><div class="score">${tot}<span style="font-size:.4em"> / 100</span></div>
+ <p class="verdict" style="background:${ready?'color-mix(in srgb,var(--ok) 18%,var(--bg))':'color-mix(in srgb,var(--hi) 40%,var(--bg))'}">${esc(verdict)}</p>
+ ${cats.map(c=>`<div class="bar"><div>${esc(t('c_'+c.k))}<div class="t"><i style="width:${c.f*100}%"></i></div></div><b>${c.s} / ${c.w}</b></div>`).join('')}
+ <h3>${esc(t('r_good'))}</h3><ul class="good-l">${good||`<li>${esc(t('r_none'))}</li>`}</ul><h3>${esc(t('r_bad'))}</h3><ul class="bad-l">${bad||`<li>${esc(t('r_nobad'))}</li>`}</ul>
+ <h3>${esc(t('r_rep'))}</h3><ul>${weak.length?weak.map(c=>`<li>${esc(t('R_'+c.k))}</li>`).join(''):`<li>${esc(t('r_norep'))}</li>`}</ul>
+ <div class="btns"><button class="go" data-a="restart">${esc(t('restartB'))}</button>${!ex()?`<button data-a="tab" data-v="exam">${esc(t('r_take'))}</button>`:''}<button data-a="close">${esc(t('r_close'))}</button></div></div>`;$('#rep').hidden=false}
+
+/* ---------- demo ---------- */
+Object.assign(TX,{
+d1:['Purpose: verify Newton’s second law by studying the acceleration while the total mass of the system stays the same.','الهدف: التحقّق من قانون نيوتن الثاني بدراسة التسارع والكتلة الكلية للنظام ثابتة.'],
+d2:['Identify: air track (tiny air holes), glider (the moving mass m, with a flag), photogate (light beam timer), air pump.','تعرّف: مسار الهواء (فتحات صغيرة)، العربة (الكتلة المتحركة m وعليها علم)، البوابة الضوئية (مؤقّت بشعاع ضوء)، ومضخة الهواء.'],
+d3:['Select the 9 items from 5.3: air track, air pump, mass pan, slotted masses, balance, glider, photogates, stop watch and metric ruler.','اختر الأدوات التسع من 5.3: مسار الهواء، المضخة، حامل الأثقال، الأثقال، الميزان، العربة، البوابات الضوئية، ساعة الإيقاف، والمسطرة.'],
+d4:['Step a: the empty balance shows {0} g — press TARE so it reads 0.0 g. Then weigh the glider: m = {1} g.','خطوة a: الميزان وهو فاضي يقرأ {0} g — اضغط TARE عشان يقرأ 0.0 g. بعدين وزّن العربة: m = {1} g.'],
+d5:['Weigh the mass pan with its masses: M = 50.0 g. So m + M = {0} g — this stays the same in every run.','وزّن حامل الأثقال مع أثقاله: M = 50.0 g. إذن m + M = {0} g — وهذي تبقى ثابتة في كل تشغيل.'],
+d6:['Step b: the flag goes from {0} cm to {1} cm on the ruler, so x = {1} − {0} = 5.0 cm.','خطوة b: العلم من {0} cm إلى {1} cm على المسطرة، إذن x = {1} − {0} = 5.0 cm.'],
+d7:['Set up: connect the hose, connect the photogate cables to the timer, hook the string over the pulley, hold the glider at the start, then switch the pump ON.','التجهيز: وصّل الخرطوم، ووصّل أسلاك البوابات بالمؤقّت، وحط الخيط على البكرة، وامسك العربة عند البداية، بعدين شغّل المضخة.'],
+d8:['Run 1 (M = 50 g): reset the timer and release the glider. Catch it at the end.','التشغيل 1 (M = 50 g): صفّر المؤقّت وأطلق العربة. امسكها في النهاية.'],
+d9:['Copy the timer: t1 = {0} s, t2 = {1} s, t = {2} s. v1 = 5.0 ÷ {0} = {3} cm/s, v2 = 5.0 ÷ {1} = {4} cm/s, Δv = {5} cm/s, a = Δv ÷ t = {6} cm/s².','انقل المؤقّت: t1 = {0} s و t2 = {1} s و t = {2} s. v1 = 5.0 ÷ {0} = {3} cm/s، v2 = 5.0 ÷ {1} = {4} cm/s، Δv = {5} cm/s، a = Δv ÷ t = {6} cm/s².'],
+d10:['Run {0}: step e — move 10 g from the pan to the glider (M = {1} g, m + M unchanged). Glider back to start, reset, release, and fill the row the same way.','التشغيل {0}: خطوة e — انقل 10 g من الحامل للعربة (M = {1} g، و m + M ما تغيّرت). العربة للبداية، صفّر، أطلق، واملأ الصف بنفس الطريقة.'],
+d11:['Graph a against M: the points make a straight line. Lay the line through them and take two points on it: slope = Δa ÷ ΔM = {0} cm/s² per g.','ارسم a مقابل M: النقاط تطلع خط مستقيم. حط الخط بينها وخذ نقطتين عليه: الميل = Δa ÷ ΔM = {0} cm/s² لكل g.'],
+d12:['g = (M + m) × slope = {0} × {1} = {2} cm/s². Percent error = |{2} − 980| ÷ 980 × 100 = {3} %.','g = (M + m) × الميل = {0} × {1} = {2} cm/s². الخطأ المئوي = |{2} − 980| ÷ 980 × 100 = {3} %.'],
+d13:['Sources of error in 3 groups. Personal: copying wrongly, forgetting the 10 g, careless line, rounding early. Systematic: track not level, pulley friction/air drag, string mass ignored. Random: push at release, air-flow changes, vibrations.','مصادر الخطأ 3 مجموعات. Personal: نقل غلط، نسيان الـ 10 g، خط بإهمال، تقريب بدري. Systematic: مسار مو مستوي، احتكاك البكرة/مقاومة الهواء، إهمال كتلة الخيط. Random: دفعة عند الإطلاق، تغيّر الهواء، اهتزازات.'],
+d14:['Demonstration complete. Your turn: open Guided practice — the next thing to touch will glow yellow.','انتهى العرض. دورك الحين: افتح التدريب الموجّه — الشي اللي تلمسه بعدين راح يلمع بالأصفر.']});
+function buildDemo(){const D=[],P=(say,run)=>D.push({say,run}),go=s=>{S.st=s;S.hl='';render()},sim=S.sim,wait=ms=>new Promise(r=>setTimeout(r,REDUCE?0:ms));
+ const runAndFill=k=>new Promise(res=>{A.ret();A.reset();const R=doRun(),ap=S.ap;ap.glider='moving';ap.armed=false;chk('proc','reset'+k,true,['reset_ok'],'');chk('proc','hold',true,['hold_ok'],'');
+  animateRun(R.a,()=>{ap.glider='end';ap.disp={t1:R.t1,t2:R.t2,t:R.t};ap.stale=false;const v1=rd(sim.x/R.t1,1),v2=rd(sim.x/R.t2,1),dv=rd(v2-v1,1),a=rd(dv/R.t,1);
+   Object.assign(S.inp,{['r'+k+'_M']:String(Mh()),['r'+k+'_t1']:R.t1.toFixed(4),['r'+k+'_v1']:String(v1),['r'+k+'_t2']:R.t2.toFixed(4),['r'+k+'_v2']:String(v2),['r'+k+'_dv']:String(dv),['r'+k+'_t']:R.t.toFixed(4),['r'+k+'_a']:String(a)});S.lastDemo={R,v1,v2,dv,a};render();res()})});
+ P(['d1'],()=>{go('aim');A.aim(S.aimOpts.findIndex(o=>o.ok))});
+ P(['d2'],()=>{go('ident');S.identOrder.forEach(id=>{S.inp['id_'+id]=IDS[id];S.inp['fn_'+id]='fn_'+id});A.ident()});
+ P(['d3'],()=>{go('select');APP.forEach(a=>{if(a.need)S.bench.add(a.id)});A.bench()});
+ P(['d4',S.bal.off,sim.m0.toFixed(1)],async()=>{go('weigh');await wait(600);A.tare();A.bon('glider');S.inp.m=sim.m0.toFixed(1);render()});
+ P(['d5',rd(sim.m0+50,1).toFixed(1)],()=>{A.bon('pan');S.inp.M='50.0';S.inp.mM=rd(sim.m0+50,1).toFixed(1);A.wrec()});
+ P(['d6',sim.flagStart.toFixed(1),(sim.flagStart+5).toFixed(1)],()=>{S.inp.x='5.0';A.xrec()});
+ P(['d7'],async()=>{A.hose();await wait(300);A.cable();await wait(300);A.string();A.hold();await wait(300);A.pump();A.setdone()});
+ P(['d8'],()=>runAndFill(0));
+ D.push({get say(){const L=S.lastDemo;return L?['d9',L.R.t1.toFixed(4),L.R.t2.toFixed(4),L.R.t.toFixed(4),L.v1,L.v2,L.dv,L.a]:['d8']},run:()=>{A.rowrec()}});
+ for(let k=1;k<4;k++)D.push({say:['d10',k+1,50-10*k],run:async()=>{A.move();await runAndFill(k);await wait(500);A.rowrec()}});
+ const fit=()=>lsq(pts());
+ D.push({get say(){return ['d11',rd(fit().b,3)]},run:()=>{const L=fit();S.gl.h=[[5,rd(L.a0+L.b*5,1)],[60,rd(L.a0+L.b*60,1)]];const sl=rd((S.gl.h[1][1]-S.gl.h[0][1])/55,3);S.inp.slope=String(sl);render();A.gline()}});
+ D.push({get say(){const sl=num(S.rec.slope)||fit().b,sum=num(S.rec.mM)||sim.m0+50,g=rd(sum*sl,1);return ['d12',sum,sl,g,rd(Math.abs(g-980)/980*100,2)]},run:()=>{const sl=num(S.rec.slope),sum=num(S.rec.mM),g=rd(sum*sl,1);Object.assign(S.inp,{gS:String(sum),gV:String(g),gU:'cm/s²',gP:String(rd(Math.abs(g-980)/980*100,2))});A.gval()}});
+ P(['d13'],()=>{ERRS.forEach((e,i)=>S.inp['e'+i]=e.c);A.errs()});
+ P(['d14'],()=>{});return D}
+
+/* ---------- lesson ---------- */
+const LS={i:0,q:{},r:{},ck:{}};
+try{const s=JSON.parse(localStorage.getItem('exp5lesson')||'null');if(s){LS.i=s.i||0;LS.ck=s.ck||{}}}catch(e){}
+function saveLS(){try{localStorage.setItem('exp5lesson',JSON.stringify({i:LS.i,ck:LS.ck}))}catch(e){}}
+function demoState(extra){return Object.assign({sim:{m0:200,pan:10,hang:[10,10,10,10],gl:[],x:5,flagStart:1,g:975},bal:{off:0.4,tared:true,on:null},ap:{hose:true,cable:true,string:true,pump:true,glider:'held',pos:0,disp:null},rows:[{},{},{},{}],gl:{h:[[5,20],[60,232]]},hl:''},extra||{})}
+function sysPic(){return `<svg viewBox="0 0 600 240" role="img"><rect x="40" y="120" width="420" height="14" fill="#cfd6dc" stroke="#6b737a"/><rect x="170" y="88" width="110" height="32" rx="4" fill="#d6dde3" stroke="#59636b"/><text x="225" y="110" font-size="18" font-weight="700" text-anchor="middle" fill="#15181b">m</text><circle cx="478" cy="122" r="16" fill="#c3c9ce" stroke="#3c444b" stroke-width="3"/><line x1="280" y1="104" x2="470" y2="107" stroke="#3a3020" stroke-width="2"/><line x1="494" y1="122" x2="494" y2="176" stroke="#3a3020" stroke-width="2"/><rect x="474" y="176" width="40" height="30" rx="3" fill="#b38d4f" stroke="#5e4620"/><text x="494" y="197" font-size="17" font-weight="700" text-anchor="middle" fill="#1b1208">M</text><line x1="540" y1="170" x2="540" y2="226" stroke="#c42d1e" stroke-width="3" marker-end="url(#ah)"/><text x="552" y="208" font-size="15" font-weight="700" fill="#c42d1e">Mg</text><line x1="190" y1="70" x2="290" y2="70" stroke="#1d5fa8" stroke-width="3" marker-end="url(#ah)"/><text x="240" y="60" font-size="15" font-weight="700" text-anchor="middle" fill="#1d5fa8">a</text></svg>`}
+const LES=[
+{h:['Today: find g with a gliding cart','اليوم: نطلّع g بعربة منزلقة'],b:[`<ol class="big"><li>A falling mass <b>M</b> pulls a glider <b>m</b> on an air track.</li><li>Measure the acceleration <b>a</b> 4 times, with a different M each time.</li><li>Graph <b>a vs M</b> → slope → <b>g</b>.</li></ol>`,`<ol class="big"><li>ثقل نازل <b>M</b> يسحب عربة <b>m</b> على مسار هواء.</li><li>قِس التسارع <b>a</b> أربع مرات، وكل مرة M مختلفة.</li><li>ارسم <b>a مقابل M</b> ← الميل ← <b>g</b>.</li></ol>`],v:sysPic},
+{h:['Newton’s 2nd law here','قانون نيوتن الثاني هنا'],b:[`<ul class="big"><li>The pulling force is the weight of M: <b>F = M g</b>.</li><li>It moves <b>both</b> masses: total <b>M + m</b>.</li><li>So <b>F = m a</b> becomes:</li></ul><p class="key">a = M g ÷ (M + m)</p>`,`<ul class="big"><li>قوة السحب هي وزن M: <b>F = M g</b>.</li><li>وهي تحرّك الكتلتين <b>مع بعض</b>: المجموع <b>M + m</b>.</li><li>فيصير <b>F = m a</b>:</li></ul><p class="key">${F('a = M g ÷ (M + m)')}</p>`],v:sysPic},
+{h:['The trick: keep M + m the same','الحيلة: خلّ M + m ثابتة'],b:[`<ul class="big"><li>Each run, move <b>10 g</b> from the pan <b>to the glider</b>.</li><li>M goes down by 10 g, m goes up by 10 g.</li><li><b>M + m stays the same</b> → a depends only on M → a straight line.</li></ul>`,`<ul class="big"><li>كل تشغيل، انقل <b>10 g</b> من الحامل <b>للعربة</b>.</li><li>M تنقص 10 g، و m تزيد 10 g.</li><li><b>M + m تبقى ثابتة</b> ← a يعتمد على M بس ← خط مستقيم.</li></ul>`],
+ rv:[['M = 50 g, m = 200 g → M + m = 250 g',F('M = 50, m = 200 → 250 g')],['M = 40 g, m = 210 g → 250 g',F('M = 40, m = 210 → 250 g')],['M = 30 g, m = 220 g → 250 g',F('M = 30, m = 220 → 250 g')],['M = 20 g, m = 230 g → 250 g',F('M = 20, m = 230 → 250 g')]],
+ quiz:{q:['You move 10 g from the pan to the glider. M + m becomes…','نقلت 10 g من الحامل للعربة. M + m تصير…'],o:['the same','10 g more','10 g less'],ok:0,why:['The 10 g just changed place — the total did not change.','الـ 10 g بس غيّرت مكانها — المجموع ما تغيّر.']}},
+{h:['The apparatus','الأدوات'],b:[`<ul class="big"><li><b>Air track + air pump</b>: the glider floats on air (almost no friction).</li><li><b>Glider</b> with a <b>flag</b> of length x.</li><li><b>Photogates + timer</b>: time the flag.</li><li><b>Balance</b>, <b>mass pan + slotted masses</b>, <b>ruler</b>.</li></ul>`,`<ul class="big"><li><b>Air track + air pump</b>: العربة تطفو على الهواء (بدون احتكاك تقريباً).</li><li><b>Glider</b> وعليها <b>علم</b> طوله x.</li><li><b>Photogates + timer</b>: يقيسون زمن العلم.</li><li><b>Balance</b>، و<b>mass pan + slotted masses</b>، و<b>ruler</b>.</li></ul>`],
+ v:()=>`<div class="mission">${['track','glider','gate','pump'].map(id=>`<div class="mi">${PIC[id]}<div style="font-size:14px">${APP.find(a=>a.id===id).name}</div></div>`).join('')}</div>`,
+ quiz:{q:['What makes the track almost frictionless?','وش يخلّي المسار بدون احتكاك تقريباً؟'],o:['The air pump','The photogates','The balance'],ok:0,why:['The pump blows air through the holes — the glider floats.','المضخة تنفخ هواء من الفتحات — والعربة تطفو.']}},
+{h:['Step a: weigh','خطوة a: الوزن'],b:[`<ol class="big"><li>Empty balance → press <b>TARE</b> until it reads <b>0.0 g</b>.</li><li>Glider → <b>m</b>.</li><li>Mass pan with its masses → <b>M</b>.</li><li>Write <b>m + M</b>.</li></ol>`,`<ol class="big"><li>الميزان فاضي ← اضغط <b>TARE</b> لين يقرأ <b>0.0 g</b>.</li><li>العربة ← <b>m</b>.</li><li>حامل الأثقال مع أثقاله ← <b>M</b>.</li><li>اكتب <b>m + M</b>.</li></ol>`],v:()=>`<figure class="inst"><svg viewBox="0 0 600 250">${balanceSVG(demoState({bal:{off:0.4,tared:true,on:'glider'}}))}</svg></figure>`},
+{h:['Step b: flag length x','خطوة b: طول العلم x'],b:[`<ul class="big"><li>The flag is the black card on top of the glider.</li><li>It does <b>not</b> start at 0 on the ruler.</li><li><b>x = right edge − left edge</b>.</li></ul><p class="key">x = 6.0 − 1.0 = 5.0 cm</p>`,`<ul class="big"><li>العلم هو الكرت الأسود فوق العربة.</li><li>ما يبدأ من <b>الصفر</b> على المسطرة.</li><li><b>x = الحافة اليمين − الحافة اليسار</b>.</li></ul><p class="key">${F('x = 6.0 − 1.0 = 5.0 cm')}</p>`],v:()=>`<figure class="inst"><svg viewBox="0 0 600 140">${flagSVG(demoState())}</svg></figure>`},
+{h:['Set up the track','جهّز المسار'],b:[`<ol class="big"><li>Hose → track.</li><li>Photogate cables → timer.</li><li>String over the pulley, pan hanging.</li><li><b>Hold</b> the glider at the start.</li><li>Pump <b>ON</b>.</li></ol>`,`<ol class="big"><li>الخرطوم ← المسار.</li><li>أسلاك البوابات ← المؤقّت.</li><li>الخيط على البكرة والحامل معلّق.</li><li><b>امسك</b> العربة عند البداية.</li><li>المضخة <b>شغّالة</b>.</li></ol>`],v:()=>`<figure class="inst"><svg viewBox="0 0 900 310">${trackSVG(demoState())}</svg></figure>`},
+{h:['One run','تشغيل واحد'],b:[`<ol class="big"><li><b>Reset</b> the timer.</li><li><b>Release</b> the glider (no push!).</li><li>Catch it at the end.</li><li>Copy <b>t1, t2, t</b> from the timer.</li></ol>`,`<ol class="big"><li><b>صفّر</b> المؤقّت.</li><li><b>أطلق</b> العربة (بدون دفع!).</li><li>امسكها في النهاية.</li><li>انقل <b>t1 و t2 و t</b> من المؤقّت.</li></ol>`],v:()=>`<figure class="inst"><svg viewBox="0 0 600 110">${timerSVG({t1:0.0387,t2:0.0249,t:0.3712})}</svg></figure>`},
+{h:['From times to acceleration','من الأزمنة للتسارع'],b:[`<p class="big">The flag is x long. The time it blocks a gate gives the speed there.</p><p class="key">v = x ÷ time</p><p class="key">a = Δv ÷ t</p>`,`<p class="big">العلم طوله x. الزمن اللي يقطع فيه الشعاع يعطيك السرعة هناك.</p><p class="key">${F('v = x ÷ time')}</p><p class="key">${F('a = Δv ÷ t')}</p>`],
+ rv:[['v1 = 5.0 ÷ 0.0387 = 129.2 cm/s',F('v1 = 5.0 ÷ 0.0387 = 129.2 cm/s')],['v2 = 5.0 ÷ 0.0249 = 200.8 cm/s',F('v2 = 5.0 ÷ 0.0249 = 200.8 cm/s')],['Δv = 200.8 − 129.2 = 71.6 cm/s',F('Δv = 200.8 − 129.2 = 71.6 cm/s')],['a = 71.6 ÷ 0.3712 = 192.9 cm/s²',F('a = 71.6 ÷ 0.3712 = 192.9 cm/s²')]]},
+{h:['Repeat 4 times','كرّر 4 مرات'],b:[`<ul class="big"><li>Move 10 g pan → glider (step e).</li><li>Glider back to start, reset, release, fill the row.</li><li>M: <b>50 → 40 → 30 → 20 g</b>.</li></ul>`,`<ul class="big"><li>انقل 10 g من الحامل للعربة (خطوة e).</li><li>العربة للبداية، صفّر، أطلق، واملأ الصف.</li><li>M: <b>50 ← 40 ← 30 ← 20 g</b>.</li></ul>`],
+ v:()=>`<div class="scroll" dir="ltr"><table style="font-size:13px"><thead><tr><th>M (g)</th><th>t1 (s)</th><th>v1</th><th>t2 (s)</th><th>v2</th><th>Δv</th><th>t (s)</th><th>a</th></tr></thead><tbody>${[[50,'0.0387',129.2,'0.0249',200.8,71.6,'0.3712',192.9],[40,'0.0433',115.5,'0.0278',179.9,64.4,'0.4150',155.2],[30,'0.0500',100.0,'0.0321',155.8,55.8,'0.4792',116.4],[20,'0.0612',81.7,'0.0393',127.2,45.5,'0.5869',77.5]].map(r=>`<tr>${r.map(x=>`<td class="num">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`},
+{h:['Graph a vs M','ارسم a مقابل M'],b:[`<ul class="big"><li>M on the x-axis, a on the y-axis.</li><li>Draw <b>one straight line</b> through the middle of the points.</li><li>Pick <b>two points on the line</b> (not data points): slope = Δa ÷ ΔM.</li></ul>`,`<ul class="big"><li>M على محور x، و a على محور y.</li><li>ارسم <b>خط مستقيم واحد</b> من وسط النقاط.</li><li>خذ <b>نقطتين على الخط</b> (مو نقاط القياس): الميل = Δa ÷ ΔM.</li></ul>`],
+ v:()=>`<figure class="inst"><svg viewBox="0 0 600 400">${graphSVG(demoState({rows:[{M:'50',a:'192.9'},{M:'40',a:'155.2'},{M:'30',a:'116.4'},{M:'20',a:'77.5'}],gl:{h:[[5,1.4],[60,213.9]]}}))}</svg></figure>`},
+{h:['g and percent error','قيمة g والخطأ المئوي'],b:[`<p class="key">g = (M + m) × slope</p><p class="key">error % = |g − 980| ÷ 980 × 100</p><p class="mut">g is in cm/s² (accepted 980 cm/s²).</p>`,`<p class="key">${F('g = (M + m) × slope')}</p><p class="key">${F('error % = |g − 980| ÷ 980 × 100')}</p><p class="mut">g بالـ cm/s² (المقبولة 980 cm/s²).</p>`],
+ rv:[['slope = (213.9 − 1.4) ÷ (60 − 5) = 3.86 cm/s² per g',F('slope = (213.9 − 1.4) ÷ (60 − 5) = 3.86')],['g = 250 × 3.86 = 965 cm/s²',F('g = 250 × 3.86 = 965 cm/s²')],['error = |965 − 980| ÷ 980 × 100 = 1.5 %',F('|965 − 980| ÷ 980 × 100 = 1.5 %')]],
+ quiz:{q:['What is the unit of g here?','وش وحدة g هنا؟'],o:['cm/s','cm/s²','g'],ok:1,why:['g is an acceleration: cm/s².','g تسارع: cm/s².']}},
+{h:['Sources of error — 3 types','مصادر الخطأ — 3 أنواع'],b:[`<ul class="big"><li><b>Personal</b> = from <b>you</b>: careless reading, recording, calculating.</li><li><b>Systematic</b> = from the <b>instrument or method</b>: always the same way.</li><li><b>Random</b> = <b>unpredictable</b>: sometimes up, sometimes down.</li></ul>`,`<ul class="big"><li><b>Personal</b> (شخصي) = <b>منك</b>: قراءة أو تسجيل أو حساب بإهمال.</li><li><b>Systematic</b> (منتظم) = من <b>الأداة أو الطريقة</b>: دائماً بنفس الاتجاه.</li><li><b>Random</b> (عشوائي) = <b>ما تتوقعه</b>: مرة فوق ومرة تحت.</li></ul>`],
+ v:()=>`<div class="tri">${['P','S','R'].map(c=>`<div class="mi"><div>${esc(L2(CATL[c]))}</div><ul>${ERRS.filter(x=>x.c===c).map(x=>`<li>${esc(L2(x.s))}</li>`).join('')}</ul></div>`).join('')}</div>`,
+ quiz:{q:['Friction in the pulley is which type?','الاحتكاك في البكرة من أي نوع؟'],o:['Personal','Systematic','Random'],ok:1,why:['It always slows the glider — same direction every time.','دائماً يبطّئ العربة — بنفس الاتجاه كل مرة.']}},
+{h:['Your exam checklist','قائمة الامتحان حقّتك'],b:[`<p class="big">Tick each one when you can do it without looking.</p>`,`<p class="big">علّم على كل وحدة لما تقدر تسويها بدون ما تشوف.</p>`],
+ ck:[['Write the purpose','اكتب الهدف (Purpose)'],['Pick the 9 items','اختر الأدوات التسع'],['TARE, weigh m and M, write m + M','صفّر، وزّن m و M، اكتب m + M'],['Flag length x = right − left','طول العلم x = اليمين − اليسار'],['Hose, cables, string, hold glider, pump ON','الخرطوم، الأسلاك، الخيط، امسك العربة، شغّل المضخة'],['Reset timer → release → copy t1, t2, t','صفّر المؤقّت ← أطلق ← انقل t1 و t2 و t'],['v = x/t, Δv = v2 − v1, a = Δv/t','v = x/t، Δv = v2 − v1، a = Δv/t'],['Move 10 g pan → glider, repeat (4 rows)','انقل 10 g من الحامل للعربة، وكرّر (4 صفوف)'],['Graph a vs M, slope from 2 points on the line','ارسم a مقابل M، والميل من نقطتين على الخط'],['g = (M + m) × slope in cm/s², % error','g = (M + m) × الميل بالـ cm/s²، والخطأ المئوي'],['Sort sources of error: Personal / Systematic / Random','صنّف مصادر الخطأ: Personal / Systematic / Random']]}];
+function lessonHTML(){const n=LES.length,i=LS.i,c=LES[i];let side='',txt=L2(c.b);if(c.v)side+=c.v();
+ if(c.rv){const k=LS.r[i]||0;side+=`<ol class="rv">${c.rv.slice(0,k).map(l=>`<li>${L2(l)}</li>`).join('')}</ol>${k<c.rv.length?`<div class="btns"><button class="go" data-a="lreveal">${esc(t('reveal'))} (${k+1}/${c.rv.length})</button></div>`:''}`}
+ if(c.quiz){const q=c.quiz,pk=LS.q[i];txt+=`<div class="quiz"><p class="tag">${esc(t('qcheck'))}</p><p class="q">${esc(L2(q.q))}</p><div class="btns" dir="ltr">${q.o.map((o,j)=>`<button class="${pk===j?(j===q.ok?'okb':'nob'):''}" data-a="lq" data-v="${j}">${o}</button>`).join('')}</div>${pk!=null?(pk===q.ok?`<p class="okt">✓ ${esc(L2(q.why))}</p>`:`<p class="not">✗ ${esc(t('tryagain'))}</p>`):''}</div>`}
+ if(c.ck)txt+=`<div class="errs">${c.ck.map((x,j)=>`<label><input type="checkbox" data-k="lk${j}" ${LS.ck['lk'+j]?'checked':''}>${esc(L2(x))}</label>`).join('')}</div>`;
+ const last=i===n-1;return `<div class="lhead"><span class="tag">${esc(t('lcount',i+1,n))}</span><div class="pbar"><i style="width:${(i+1)/n*100}%"></i></div></div><div class="ldots">${LES.map((x,j)=>`<button class="dot ${j===i?'on':j<i?'d':''}" data-a="lgo" data-v="${j}" aria-label="${j+1}"></button>`).join('')}</div>
+ <article class="lcard"><h2>${esc(L2(c.h))}</h2><div class="l2"><div class="ltext">${txt}</div><div class="lvis">${side}</div></div></article>
+ <div class="btns lnav"><button data-a="lprev" ${i===0?'disabled':''}>${esc(t('lback'))}</button>${last?`<button class="go" data-a="tab" data-v="demo">${esc(t('ldemo'))}</button><button class="go" data-a="tab" data-v="guided">${esc(t('lguided'))}</button>`:`<button class="go" data-a="lnext">${esc(t('lnext'))}</button>`}</div>`}
+function renderLesson(){LS.i=clamp(LS.i,0,LES.length-1);$('#lesson').innerHTML=lessonHTML();saveLS()}
+function lgoto(i){LS.i=i;renderLesson();$('#lesson').scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'})}
+Object.assign(A,{lnext(){if(LS.i<LES.length-1)lgoto(LS.i+1)},lprev(){if(LS.i>0)lgoto(LS.i-1)},lgo(v){lgoto(+v)},lq(v){LS.q[LS.i]=+v;renderLesson()},lreveal(){LS.r[LS.i]=(LS.r[LS.i]||0)+1;renderLesson()}});
+
+/* ---------- language & events ---------- */
+function applyLang(){const h=document.documentElement;h.lang=LANG;h.dir=LANG==='ar'?'rtl':'ltr';renderLesson()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(!f)return;if(S&&S.mode==='demo'&&!['tab','restart','dnext','close','lang'].includes(b.dataset.a)&&!$('#lab').hidden){info(['demoGuard']);return}if(busy&&!['lang','tab'].includes(b.dataset.a)&&S.mode!=='demo')return;f(b.dataset.v,b)});
+const onInput=e=>{const el=e.target,k=el.dataset&&el.dataset.k;if(k&&k.startsWith('lk')){LS.ck[k]=el.checked;saveLS();return}if(!k||!S)return;S.inp[k]=el.value;if(/^r\d_/.test(k))$('#tables').innerHTML=tablesHTML();if(S.st==='weigh'||S.st==='graph')$('#modebar').innerHTML=modeBar();applyGlow()};
+document.addEventListener('input',onInput);document.addEventListener('change',onInput);
+document.addEventListener('keydown',e=>{if($('#learn').hidden||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;const r=LANG==='ar';if(e.key===(r?'ArrowLeft':'ArrowRight'))A.lnext();else if(e.key===(r?'ArrowRight':'ArrowLeft'))A.lprev()});
+document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('[data-drag]');if(!g||!S||S.mode==='demo'||S.st!=='graph')return;drag={i:+g.dataset.drag.slice(1),svg:g.ownerSVGElement};e.preventDefault()});
+document.addEventListener('pointermove',e=>{if(!drag)return;const m=drag.svg.getScreenCTM();if(!m)return;const p=drag.svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());
+ const M=clamp(rd((q.x-60)/8,1),0,65),a=clamp(rd((360-q.y)/1.2,1),0,270),h=S.gl.h,o=h[1-drag.i];if(Math.abs(M-o[0])<3)return;h[drag.i]=[M,a];drawInst()});
+document.addEventListener('pointerup',()=>{drag=null});
+applyLang();newRun('guided');
+}
+</script>
+</body>
+</html>

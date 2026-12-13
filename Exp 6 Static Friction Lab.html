@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exp 6 Static Friction Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient lab instructor — plain words, practical, encouraging, exact about numbers
+   IDEA: the student's own lab manual, highlighted in yellow, lying open on a black epoxy lab bench
+   PICTURE: the working instruments themselves — vernier caliper, micrometer, ruler, wooden disk — large, with magnified scales
+   COLOUR and TYPE: white paper, bench black #1b1f22, highlighter yellow #ffe14a, brushed steel; Source Sans 3 / IBM Plex Sans Arabic + IBM Plex Mono for readings
+   LAYOUT: bench band with mode tabs; instrument stage + data tables/procedure side column; stacks below 960px; full RTL in Arabic */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15181b,#e8eaec);--mut:light-dark(#596068,#9ba3ab);--line:light-dark(#dde1e5,#2c3136);--card:light-dark(#f3f4f5,#1a1d20);--bench:#1b1f22;--hi:#ffe14a;--ok:light-dark(#137a43,#57c98c);--no:light-dark(#c42d1e,#ff8070)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html[lang=ar] [data-l=en],html:not([lang=ar]) [data-l=ar]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Sans 3","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--bench);color:#eef0f2;padding:clamp(22px,3.5vw,44px) max(5vw,16px) 0}
+.top .in{max-width:1320px;margin:0 auto}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.kick{font-size:14px;color:#aab2b9;margin:0}
+.langb{background:var(--hi);color:#15181b;border:0;font-weight:700;border-radius:999px;padding:8px 18px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h1 mark{background:linear-gradient(transparent 14%,var(--hi) 14%,var(--hi) 90%,transparent 90%);color:#15181b;padding:0 .12em}
+.aim{max-width:68ch;color:#cdd3d8;margin:0 0 12px;font-size:17px}
+.badge{display:inline-block;font-size:13px;border:1px solid #4a5258;border-radius:999px;padding:3px 12px;color:#dde2e6}
+.tabs{display:flex;gap:4px;margin-top:22px;overflow-x:auto}
+.tabs button{background:transparent;color:#cfd5da;border:0;border-radius:12px 12px 0 0;padding:12px 18px;font-weight:700;font-size:16px;min-height:46px;cursor:pointer;flex:none}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+main{padding:clamp(18px,3vw,36px) max(5vw,16px) 64px;max-width:1320px;margin:0 auto}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:28px 0 10px;text-wrap:balance}
+h2.st{margin-top:6px}
+h3{font-size:19px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--mut)}
+button:disabled{opacity:.45;cursor:default}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+input,select{font:16px "IBM Plex Mono",monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+input[inputmode]{direction:ltr;text-align:left}
+input[type=range]{direction:ltr;padding:0}
+select{font-family:"Source Sans 3","IBM Plex Sans Arabic",sans-serif}
+input:disabled{background:var(--card)}
+svg{direction:ltr}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;margin:12px 0}
+.fields label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.fields label.tb input{background:color-mix(in srgb,var(--hi) 35%,var(--bg))}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+@media(max-width:960px){.lab{grid-template-columns:minmax(0,1fr)}}
+.side{display:grid;gap:18px}
+@media(min-width:961px){.side{position:sticky;top:12px}}
+.mb{background:var(--card);border-radius:14px;padding:14px 16px;border-inline-start:6px solid var(--hi)}
+.mb.exam{border-inline-start-color:var(--ink)}
+.tag{font-size:13px;font-weight:700;color:var(--mut);margin:0 0 4px}
+.say{font-size:17px;margin:0}
+.hint{margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--hi) 28%,var(--bg))}
+#fb{margin:12px 0;min-height:10px}
+#fb p{display:flex;gap:10px;align-items:flex-start;margin:0 0 6px;padding:8px 12px;border-radius:10px;background:var(--card)}
+#fb p span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+#fb p.ok span{background:var(--ok)}#fb p.no span{background:var(--no)}#fb p.nt span{background:var(--mut)}
+#fb p.no{outline:1px solid color-mix(in srgb,var(--no) 45%,transparent)}
+figure.inst{margin:0 0 10px;background:var(--card);border-radius:14px;padding:10px}
+figure.inst svg{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+svg.drag{touch-action:none}
+.svgt{fill:var(--ink);font-family:"Source Sans 3","IBM Plex Sans Arabic",sans-serif}
+.hl{filter:drop-shadow(0 0 5px #ffe14a) drop-shadow(0 0 2px #ffe14a)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{text-align:start;padding:12px 14px}
+.opt.good{border:2px solid var(--ok)}.opt.bad{border:2px solid var(--no)}.opt.pick{border:2px solid var(--ink)}
+.choice,.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.pick{display:grid;gap:4px;justify-items:center;text-align:center;font-weight:600;padding:10px}
+.pick .pic svg{width:120px;height:70px}
+.pick.on{border:2px solid var(--ink);background:color-mix(in srgb,var(--hi) 40%,var(--card))}
+.idc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.idc .card{background:var(--card);border-radius:14px;padding:12px;display:grid;gap:8px}
+.idc svg{width:100%;height:90px}
+.errs label{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--card);margin-bottom:6px;min-height:44px;cursor:pointer}
+.errs input{width:22px;height:22px;min-height:0;flex:none}
+.sl{margin:0;padding-inline-start:22px;font-size:14px}
+.sl li{padding:2px 0;color:var(--mut)}
+.sl li.d{color:var(--ok)}
+.sl li.c{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--hi) 45%,transparent);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:start;font-weight:700;margin-bottom:6px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:start}
+th{background:var(--card);font-size:14px}
+td.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap;direction:ltr}
+td.act{background:var(--hi);color:#15181b}
+tr.off td{opacity:.35}
+tr.mean td{font-weight:700}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.q{font-weight:700;font-size:17px}
+.rec{font-weight:600}
+#rep{position:fixed;inset:0;background:rgba(10,12,14,.62);display:grid;place-items:center;padding:16px;z-index:9}
+#rep[hidden]{display:none}
+.rc{background:var(--bg);border-radius:18px;max-width:820px;width:100%;max-height:92vh;overflow:auto;padding:clamp(18px,3vw,32px)}
+.score{font:800 clamp(52px,9vw,84px)/1 "Source Sans 3",sans-serif;direction:ltr;text-align:start}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.bar .t{height:10px;background:var(--card);border-radius:5px;overflow:hidden;margin-top:3px}
+.bar .t i{display:block;height:100%;background:var(--ink)}
+.bar b{text-align:end;font-family:"IBM Plex Mono",monospace;font-size:14px;direction:ltr}
+.verdict{padding:12px 14px;border-radius:12px;font-weight:700;margin:14px 0}
+.good-l li{color:var(--ok)}.bad-l li{color:var(--no)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lgrid .card{background:var(--card);border-radius:14px;padding:12px}
+.lgrid svg{width:100%;height:100px}
+.lgrid h4{margin:6px 0 2px;font-size:17px}
+.f{font-family:"IBM Plex Mono",monospace;font-size:15px;direction:ltr;unicode-bidi:isolate}
+.note{border-inline-start:6px solid var(--hi);background:var(--card);padding:12px 14px;border-radius:10px;margin:12px 0}
+.walk{padding-inline-start:22px}.walk li{margin-bottom:8px}
+.scroll{overflow-x:auto}
+.defs{display:grid;gap:6px;margin:0 0 12px}.def{margin:0;padding:8px 12px;border-radius:10px;background:var(--card);font-size:15px}
+.erow{background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px;border:2px solid transparent}.erow p{margin:0 0 8px}.erow.okr{border-color:var(--ok)}.erow.nor{border-color:var(--no)}
+.seg3{display:flex;flex-wrap:wrap;gap:6px}.seg3 button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tri .mi{font-size:16px;text-align:start}.tri ul{margin:6px 0 0;padding-inline-start:18px;font-weight:400;font-size:15px}
+
+#lesson{max-width:1120px}
+.lhead{display:flex;align-items:center;gap:12px;margin-bottom:8px}.lhead .tag{margin:0;white-space:nowrap}
+.pbar{flex:1;height:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--hi);transition:width .3s}
+#lesson .pbar{background:var(--card)}
+.ldots{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.dot{width:22px;height:22px;min-height:0;padding:0;border-radius:50%;background:var(--line);border:0}.dot.d{background:var(--ok)}.dot.on{background:var(--hi);outline:2px solid var(--ink)}
+.lcard{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,32px);border-inline-start:8px solid var(--hi)}
+.lcard h2{margin-top:0}
+.l2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:start}
+@media(max-width:820px){.l2{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:19px;line-height:1.85}.big li{margin-bottom:8px}
+.key{font:600 19px/1.5 "IBM Plex Mono",monospace;background:color-mix(in srgb,var(--hi) 45%,var(--bg));color:var(--ink);display:table;padding:6px 14px;border-radius:10px;margin:6px 0;unicode-bidi:plaintext}
+.warn{background:color-mix(in srgb,var(--no) 14%,var(--bg));padding:10px 14px;border-radius:10px;font-weight:600}
+.lvis svg{width:100%;height:auto;display:block}
+.lvis figure.inst,.lvis .mi{background:var(--bg)}
+.mission{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.mi{border-radius:14px;padding:12px;text-align:center;font-size:20px;font-weight:700}.mi svg{height:80px}
+.cl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.okc{color:var(--ok);font-weight:700;text-align:center}.noc{color:var(--no);font-weight:700;text-align:center}
+.rv{font:17px/1.9 "IBM Plex Mono",monospace;padding-inline-start:24px}.rv li{unicode-bidi:plaintext;margin-bottom:4px}
+.quiz,.prac{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.okb{border:2px solid var(--ok)!important}.nob{border:2px solid var(--no)!important}
+.okt{color:var(--ok);font-weight:700}.not{color:var(--no);font-weight:700}
+.ref{margin-top:40px;border-top:1px solid var(--line);padding-top:8px}
+.ref summary{font-weight:700;font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.lnav{margin-top:16px}.lnav button{min-width:130px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:14px;padding:4px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.chip.d{color:var(--ok);border-color:var(--ok)}.chip.c{background:var(--hi);color:#15181b;border-color:var(--hi);font-weight:700}
+.mb .say{font-size:19px;font-weight:600}
+.whyb{background:transparent;border:1px dashed var(--mut);min-height:36px;padding:4px 12px;font-size:14px}
+.why{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--bg)}
+.glow{outline:3px solid var(--hi)!important;outline-offset:3px;box-shadow:0 0 0 8px color-mix(in srgb,var(--hi) 35%,transparent)!important;border-radius:10px}
+@media(prefers-reduced-motion:no-preference){.glow{animation:glw 1.3s ease-in-out infinite}@keyframes glw{50%{box-shadow:0 0 0 2px color-mix(in srgb,var(--hi) 20%,transparent)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset=".55" stop-color="#c3c9ce"/><stop offset="1" stop-color="#9aa2a9"/></linearGradient>
+<linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b27a"/><stop offset="1" stop-color="#a8703a"/></linearGradient>
+<linearGradient id="wd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c99057"/><stop offset="1" stop-color="#8a5a2b"/></linearGradient>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker>
+</defs></svg>
+
+<header class="top"><div class="in">
+<div class="toprow"><p class="kick">Experimental Lab Physics 281 · <span data-l="en">Practical exam trainer</span><span data-l="ar">مدرّب الامتحان العملي</span></p>
+<button class="langb" data-a="lang" lang="ar"><span data-l="en">العربية</span><span data-l="ar">English</span></button></div>
+<h1 dir="ltr" style="text-align:start">Experiment # 6 · <mark>Coefficient of Static Friction</mark></h1>
+<p class="aim"><b><span data-l="en">Purpose:</span><span data-l="ar">الهدف (Purpose):</span></b> <span dir="ltr">to measure the static coefficient of friction (μs) between a wooden block and a wooden surface by measuring its inclination.</span></p>
+<span class="badge"><span data-l="en">All readings here are simulated — they are not real laboratory readings</span><span data-l="ar">جميع القراءات هنا محاكاة — وليست قراءات مختبر حقيقية</span></span>
+<nav class="tabs" role="tablist">
+<button role="tab" data-a="tab" data-v="learn" aria-selected="true"><span data-l="en">1 · Start here</span><span data-l="ar">1 · ابدأ هنا (الشرح)</span></button>
+<button role="tab" data-a="tab" data-v="demo" aria-selected="false"><span data-l="en">2 · Demonstration</span><span data-l="ar">2 · عرض توضيحي</span></button>
+<button role="tab" data-a="tab" data-v="guided" aria-selected="false"><span data-l="en">3 · Guided practice</span><span data-l="ar">3 · تدريب موجّه</span></button>
+<button role="tab" data-a="tab" data-v="exam" aria-selected="false"><span data-l="en">4 · Practical exam</span><span data-l="ar">4 · الامتحان العملي</span></button>
+</nav></div></header>
+
+<main>
+<section id="learn"><div id="lesson"></div>
+<details class="ref"><summary><span data-l="en">Full reference — formulas and the manual's answer sheet</span><span data-l="ar">المرجع الكامل — القوانين وورقة الإجابة في الدليل</span></summary>
+<div class="scroll"><table>
+<thead><tr><th><span data-l="en">Quantity</span><span data-l="ar">الكمية</span></th><th><span data-l="en">Formula</span><span data-l="ar">القانون</span></th><th><span data-l="en">Unit</span><span data-l="ar">الوحدة</span></th></tr></thead>
+<tbody>
+<tr><td><span data-l="en">Static friction (eq. 6.1)</span><span data-l="ar">الاحتكاك السكوني (معادلة 6.1)</span></td><td class="f">fs = μs N</td><td>N</td></tr>
+<tr><td><span data-l="en">Along the ramp (eq. 6.2-a)</span><span data-l="ar">على طول المنحدر (معادلة 6.2-a)</span></td><td class="f">fs = m g sinθ</td><td>N</td></tr>
+<tr><td><span data-l="en">Normal force (eq. 6.2-b)</span><span data-l="ar">القوة العمودية (معادلة 6.2-b)</span></td><td class="f">N = m g cosθ</td><td>N</td></tr>
+<tr><td><span data-l="en">Coefficient (eq. 6.4)</span><span data-l="ar">المعامل (معادلة 6.4)</span></td><td class="f">μs = tanθ</td><td><span data-l="en">no unit</span><span data-l="ar">بلا وحدة</span></td></tr>
+</tbody></table></div>
+<div class="note"><span data-l="en">θ is the angle at which the block JUST starts to slide (the angle of repose). Use m in kg and g = 9.8 m/s² for fs in newtons (or m in g and g = 980 cm/s² for dynes).</span><span data-l="ar">θ هي الزاوية اللي يبدأ عندها القالب ينزلق بالضبط (زاوية الانزلاق). استخدم m بالـ kg و g = 9.8 m/s² عشان fs تطلع بالنيوتن (أو m بالـ g و g = 980 cm/s² للداين).</span></div>
+<h3><span data-l="en">Answer sheet questions (manual p. 27)</span><span data-l="ar">أسئلة ورقة الإجابة (الدليل ص 27)</span></h3>
+<ol class="walk" dir="ltr" style="text-align:start"><li>The aim.</li><li>The mass of the wooden block and the mean value of θ.</li><li>The coefficient of static friction μs, then the friction force.</li><li>The factors that μs depends on.</li></ol>
+</details>
+</section>
+
+<section id="lab" hidden>
+<div class="lab">
+<div>
+<div id="modebar"></div>
+<div id="fb" aria-live="polite"></div>
+<div id="stage" class="panel"></div>
+</div>
+<aside class="side">
+<div id="tables" class="panel"></div>
+<div id="steps" class="panel"></div>
+</aside>
+</div>
+</section>
+</main>
+<div id="rep" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rd=(x,n)=>Math.round(x*10**n)/10**n;
+const num=v=>{v=String(v??'').trim().replace(',','.').replace('−','-').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));return v===''?NaN:Number(v)};
+const near=(a,b,t)=>Number.isFinite(a)&&Math.abs(a-b)<=t+1e-9;
+const rel=(a,b,r,abs=0)=>Number.isFinite(a)&&Math.abs(a-b)<=Math.max(Math.abs(b)*r,abs)+1e-9;
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F=s=>'⁦'+s+'⁩',DEG=Math.PI/180;
+let LANG='en';
+try{const l=localStorage.getItem('labLang')||localStorage.getItem('exp1lang');if(l==='ar')LANG='ar'}catch(e){}
+
+const TX={
+act:['Action recorded.','تم تسجيل الإجراء.'],cont:['Continue ▶','متابعة ◀'],choose:['— choose —','— اختر —'],check:['Check','تحقّق'],
+demoGuard:['This is the demonstration — press “Next step” to watch. Use Guided practice to do it yourself.','هذا عرض توضيحي — اضغط «الخطوة التالية» للمشاهدة. استخدم التدريب الموجّه لتنفّذها بنفسك.'],
+demoIntro:['Press “Start demonstration”. Each press does one real step on the ramp and explains it.','اضغط «ابدأ العرض». كل ضغطة تنفّذ خطوة حقيقية على المنحدر وتشرحها.'],
+t_aim:['Purpose','الهدف (Purpose)'],t_ident:['Identify the apparatus','تعرّف على الأدوات'],t_select:['Select the apparatus','اختر الأدوات'],t_weigh:['Step a · Weigh the block','خطوة a · وزّن القالب'],t_ramp:['Trial {0} · Raise the board until the block slides','المحاولة {0} · ارفع اللوح لين ينزلق القالب'],t_calc:['Mean θ, μs and fs','متوسط θ، و μs، و fs'],t_factors:['What does μs depend on?','μs يعتمد على إيش؟'],t_errors:['Sources of error','مصادر الخطأ'],t_submit:['Submit','التسليم'],
+aimQ:['What is the purpose of this experiment?','ما هو هدف هذه التجربة؟'],aimOk:['Correct: measure μs between a wooden block and a wooden surface from the angle of inclination.','صحيح: قياس μs بين قالب خشب وسطح خشب من زاوية الميل.'],aimBad:['Not this one. Think: a block on a board that you tilt until it slides.','ليس هذا. فكّر: قالب على لوح تميّله لين ينزلق.'],
+identQ:['Name each piece of apparatus and choose what it does.','اختر اسم كل أداة ووظيفتها.'],pic:['Picture {0}','الصورة {0}'],name:['Name','الاسم'],fnL:['What it does','وظيفتها'],
+idOk:['Picture {0}: {1} ✓','الصورة {0}: {1} ✓'],idBad:['Picture {0}: wrong name. {1}','الصورة {0}: الاسم غلط. {1}'],fOk:['Picture {0}: function ✓','الصورة {0}: الوظيفة ✓'],fBad:['Picture {0}: wrong function.','الصورة {0}: الوظيفة غلط.'],
+hn_block:['It is the small wooden box-shaped piece.','هو القطعة الخشبية الصغيرة اللي شكلها صندوق.'],hn_board:['It is the long flat wooden plank.','هو اللوح الخشبي الطويل المسطّح.'],hn_balance:['It is the scale with a digital display.','هو الميزان اللي فيه شاشة رقمية.'],hn_prot:['It is the half-circle with degree marks.','هي نص الدائرة اللي عليها درجات.'],
+fn_block:['The object that slides; its mass is m','الجسم اللي ينزلق؛ كتلته m'],fn_board:['The ramp you tilt slowly','المنحدر اللي تميّله شوي شوي'],fn_balance:['Measures the mass of the block','تقيس كتلة القالب'],fn_prot:['Measures the angle θ of the ramp','تقيس زاوية المنحدر θ'],
+selQ:['Click every item this experiment needs, then put them on the bench.','اضغط على كل أداة تحتاجها التجربة، ثم ضعها على الطاولة.'],avail:['Available apparatus. ','الأدوات المتوفرة. '],bench:['Put on bench','ضعها على الطاولة'],
+benchOk:['All 4 items are correct (manual 6.3): wooden block, flat board, balance, protractor.','الأدوات الأربع صحيحة (الدليل 6.3): القالب الخشبي، اللوح، الميزان، المنقلة.'],benchMiss:['You are missing {0} item(s).','ينقصك {0} من الأدوات.'],benchExtra:['Not used in this experiment: {0}.','غير مستخدمة في هذه التجربة: {0}.'],
+balCap:['Electronic balance. It must read 0.0 g with nothing on it.','ميزان إلكتروني. لازم يقرأ 0.0 g وهو فاضي.'],tareB:['TARE (zero)','TARE (تصفير)'],onB:['Put the block on the balance','حط القالب على الميزان'],offB:['Take it off','شيله'],
+mL:['m — mass of the wooden block (g)','m — كتلة القالب الخشبي (g)'],recB:['Record','سجّل'],tareOff:['Take it off the balance first, then press TARE.','شيله من الميزان أول، بعدين اضغط TARE.'],notTared:['The balance shows {0} g with nothing on it. Press TARE first.','الميزان يقرأ {0} g وهو فاضي. اضغط TARE أول.'],
+tare_ok:['Balance zeroed before weighing ✓','صفّرت الميزان قبل الوزن ✓'],tare_bad:['You weighed without zeroing the balance first.','وزنت بدون ما تصفّر الميزان أول.'],m_ok:['m = {0} g ✓','m = {0} g ✓'],m_off:['That reading includes the {0} g the balance showed when empty — TARE first.','هذي القراءة فيها الـ {0} g اللي كان الميزان يقرأها وهو فاضي — صفّره أول.'],m_bad:['Copy the balance display.','انقل قراءة الميزان.'],fill1:['Type the value first.','اكتب القيمة أول.'],
+rampCap:['Side view: the board is hinged on the left. Raise the right end; the protractor at the hinge shows θ.','منظر جانبي: اللوح مثبّت من اليسار. ارفع الطرف اليمين؛ والمنقلة عند المفصل تبيّن θ.'],zoomCap:['Magnified protractor — the red line is the board’s surface.','تكبير المنقلة — الخط الأحمر هو سطح اللوح.'],
+placeB:['Place the block on the board','حط القالب على اللوح'],up05:['Raise slowly ▲ 0.5°','ارفع ببطء ▲ 0.5°'],up2:['Raise ▲ 2°','ارفع ▲ 2°'],down2:['Lower ▼ 2°','نزّل ▼ 2°'],resetB:['Lower the board and put the block back','نزّل اللوح ورجّع القالب'],
+thL:['θ{0} — angle when the block started to slide (°)','θ{0} — الزاوية لما بدأ القالب ينزلق (°)'],
+slid:['The block just started to slide! Read the angle now.','القالب بدأ ينزلق الحين! اقرأ الزاوية.'],noBlock:['Place the block on the board first.','حط القالب على اللوح أول.'],notSlid:['The block has not slid yet — keep raising slowly.','القالب ما انزلق للحين — كمّل الرفع ببطء.'],slidAlready:['The block has already slid. Read the angle, or lower the board and try again.','القالب انزلق خلاص. اقرأ الزاوية، أو نزّل اللوح وعيد.'],
+flat_ok:['Block placed while the board was horizontal ✓','حطّيت القالب واللوح أفقي ✓'],flat_bad:['Place the block while the board is horizontal (θ = 0), then raise it.','حط القالب واللوح أفقي (θ = 0)، بعدين ارفعه.'],
+slow_ok:['Raised slowly near the end ✓','رفعت ببطء في الأخير ✓'],slow_bad:['You raised too fast (2° steps) when it slid — the angle you read can be up to 2° too big. Lower it and raise slowly (0.5°).','رفعت بسرعة (2°) لما انزلق — الزاوية اللي قرأتها ممكن تكون أكبر بـ 2°. نزّله وارفع ببطء (0.5°).'],
+th_ok:['θ = {0}° ✓ — read correctly.','θ = {0}° ✓ — قراءة صحيحة.'],th_bad:['Read the protractor where the red line (the board) crosses it.','اقرأ المنقلة عند الخط الأحمر (اللوح).'],
+calcQ:['Use your 3 angles. Calculator in DEG mode.','استخدم الزوايا الثلاث. الآلة الحاسبة على DEG.'],mThL:['Mean θ (°)','متوسط θ (°)'],muL:['μs = tan θ','μs = tan θ'],fsL:['fs = m g sinθ','fs = m g sinθ'],fsU:['Unit of fs','وحدة fs'],fillC:['Fill in all boxes first.','املأ كل الخانات أول.'],
+mt_ok:['Mean θ ✓','متوسط θ ✓'],mt_bad:['Mean θ = (θ1 + θ2 + θ3) ÷ 3.','متوسط θ = (θ1 + θ2 + θ3) ÷ 3.'],mu_ok:['μs = tan θ ✓ (no unit)','μs = tan θ ✓ (بلا وحدة)'],mu_rad:['Your calculator is in RAD mode — switch to DEG.','الآلة الحاسبة على RAD — حوّلها إلى DEG.'],mu_bad:['μs = tan(mean θ).','μs = tan(متوسط θ).'],mu_sin:['That is sin θ. μs = tan θ.','هذا sin θ. المطلوب tan θ.'],
+fs_ok:['fs ✓','fs ✓'],fs_g:['With fs in N, m must be in kg (divide by 1000) and g = 9.8 m/s².','لو fs بالنيوتن، m لازم بالـ kg (اقسم على 1000) و g = 9.8 m/s².'],fs_cos:['That is m g cosθ (the normal force N). fs = m g sinθ.','هذا m g cosθ (القوة العمودية N). fs = m g sinθ.'],fs_bad:['fs = m g sinθ: in N use m (kg) × 9.8 × sinθ; in dyne use m (g) × 980 × sinθ.','fs = m g sinθ: بالنيوتن استخدم m (kg) × 9.8 × sinθ؛ وبالداين m (g) × 980 × sinθ.'],
+fu_ok:['Unit ✓','الوحدة ✓'],fu_bad:['fs is a force: N (or dyne).','fs قوة: N (أو dyne).'],muq_ok:['Your μs is close to the real value for wood on wood ✓','قيمة μs قريبة من القيمة الحقيقية لخشب على خشب ✓'],muq_bad:['Your μs is far from the real value — check your angles.','قيمة μs بعيدة عن الحقيقية — راجع زواياك.'],
+facQ:['Tick every factor that μs depends on (manual question 4).','علّم على كل عامل يعتمد عليه μs (سؤال الدليل 4).'],fac_ok:['Correct: μs depends on the two materials and the condition (roughness) of the surfaces ✓','صحيح: μs يعتمد على نوع المادتين وحالة (خشونة) السطحين ✓'],fac_bad:['Not quite. μs depends on what the surfaces are made of and how rough/clean/dry they are — not on mass, area, angle or speed.','مو بالضبط. μs يعتمد على مادة السطحين ومدى خشونتهم/نظافتهم/جفافهم — مو على الكتلة ولا المساحة ولا الزاوية ولا السرعة.'],
+errQ:['Put each source of error in the right group.','حط كل مصدر خطأ في مجموعته الصحيحة.'],def_P:['Personal error — comes from the person: careless reading, recording or calculating.','Personal error (شخصي) — سببه الشخص نفسه: قراءة أو تسجيل أو حساب بإهمال.'],def_S:['Systematic error — comes from the instrument or the method: it pushes every result the same way.','Systematic error (منتظم) — سببه الأداة أو الطريقة: يزيح كل النتائج بنفس الاتجاه.'],def_R:['Random error — unpredictable: sometimes too big, sometimes too small. Repeating and averaging reduces it.','Random error (عشوائي) — ما تقدر تتوقعه: مرة أكبر ومرة أصغر. التكرار وأخذ المتوسط يقلّله.'],
+errWrong:['Not this group. Ask: is it the person? the instrument/method (always the same way)? or unpredictable?','مو هذي المجموعة. اسأل نفسك: سببه الشخص؟ ولا الأداة/الطريقة (دائماً بنفس الاتجاه)؟ ولا شي ما تتوقعه؟'],errAll:['Choose a group for every item first.','اختر مجموعة لكل عنصر أول.'],
+er_ok3:['All sources of error classified correctly ✓','صنّفت كل مصادر الخطأ صح ✓'],er_some:['{0} item(s) are in the wrong group — fix the red ones.','{0} في المجموعة الغلط — صحّح اللي بالأحمر.'],er_rep:['{0} of {1} sources of error were put in the wrong group (Personal / Systematic / Random).','{0} من {1} مصادر خطأ انحطّت في المجموعة الغلط (Personal / Systematic / Random).'],
+submitB:['Submit','تسليم'],s_demo:['The demonstration is complete. Open Guided practice to do it yourself.','انتهى العرض التوضيحي. افتح «التدريب الموجّه» لتنفّذها بنفسك.'],s_done:['You have finished every part. Submit to get your score out of 100 and a full report.','أنهيت جميع الأجزاء. سلّم لتحصل على درجتك من 100 وتقرير كامل.'],subExp:['Submit experiment','سلّم التجربة'],
+simNote:['Simulated readings — they change every time you restart.','قراءات محاكاة — تتغيّر في كل مرة تعيد فيها التجربة.'],sumT:['Your results','نتائجك'],
+examProg:['Exam progress','تقدّم الامتحان'],proc:['Procedure','خطوات العمل'],progress:['Progress {0}/{1} · mistakes so far: {2}','التقدّم {0}/{1} · الأخطاء حتى الآن: {2}'],restartB:['Restart experiment','أعد التجربة من البداية'],
+demoStep:['Demonstration · step {0} of {1}','العرض التوضيحي · الخطوة {0} من {1}'],startDemo:['Start demonstration ▶','ابدأ العرض ◀'],finished:['Finished','انتهى'],nextStep:['Next step ▶','الخطوة التالية ◀'],restartDemo:['Restart demo','أعد العرض'],
+examTag:['Practical exam','الامتحان العملي'],examTxt:['Work on your own: no hints and no right/wrong marks until you submit. Every action is recorded.','اعمل بمفردك: لا تلميحات ولا علامات صح/خطأ حتى تسلّم. كل إجراء يُسجَّل.'],
+stepOf:['Step {0} of {1}','الخطوة {0} من {1}'],nowDo:['Do this now','سوِّ هذا الحين'],glowNote:['The yellow glow shows what to touch next.','اللي يلمع بالأصفر هو اللي تلمسه الحين.'],whyQ:['Why?','ليش؟'],hintL:['Hint:','تلميح:'],showHint:['Show a hint','أظهر تلميحاً'],
+ss_tare:['TARE','تصفير'],ss_weigh:['Weigh','وزّن'],ss_rec:['Record','سجّل'],ss_place:['Place block','حط القالب'],ss_fast:['Raise to ~15°','ارفع لحوالي 15°'],ss_slow:['Raise slowly','ارفع ببطء'],ss_read:['Read θ','اقرأ θ'],
+i_aim:['Choose the correct purpose of this experiment.','اختر الهدف الصحيح لهذه التجربة.'],i_ident:['Choose the name and the job of each picture, then press Check.','اختر اسم ووظيفة كل صورة، ثم اضغط «تحقّق».'],i_sel:['Click the 4 items this experiment needs, then press “Put on bench”.','اضغط على الأدوات الأربع اللي تحتاجها التجربة، ثم «ضعها على الطاولة».'],
+i_tare:['The empty balance does not read 0.0. Press TARE.','الميزان وهو فاضي ما يقرأ 0.0. اضغط TARE.'],i_weigh:['Put the block on the balance, copy the reading into m, press Record.','حط القالب على الميزان، انقل القراءة في m، واضغط «سجّل».'],
+i_place:['The board is flat. Place the block on it.','اللوح أفقي. حط القالب عليه.'],i_fast:['Raise the board (2° steps are fine at the start).','ارفع اللوح (خطوات 2° تمام في البداية).'],i_slow:['Now raise SLOWLY (0.5° steps) and watch the block.','الحين ارفع ببطء (0.5°) وراقب القالب.'],i_read:['It slid! Read θ on the magnified protractor and press Record.','انزلق! اقرأ θ من تكبير المنقلة واضغط «سجّل».'],i_redo:['You raised too fast at the end. Press “Lower the board and put the block back” and try again slowly.','رفعت بسرعة في الأخير. اضغط «نزّل اللوح ورجّع القالب» وعيد ببطء.'],
+i_calc:['Mean θ = (θ1 + θ2 + θ3) ÷ 3, then μs = tan θ and fs = m g sinθ.','متوسط θ = (θ1 + θ2 + θ3) ÷ 3، بعدين μs = tan θ و fs = m g sinθ.'],i_fac:['Tick what μs really depends on, then press Check.','علّم على اللي يعتمد عليه μs فعلاً، بعدين اضغط «تحقّق».'],i_err:['Put each source of error in its group: Personal, Systematic or Random. Then press Check.','حط كل مصدر خطأ في مجموعته: Personal أو Systematic أو Random. بعدين اضغط «تحقّق».'],i_sub:['Submit to get your score and report.','سلّم التجربة لتحصل على درجتك وتقريرك.'],
+w_tare:['A balance that is not zeroed adds the same extra mass to every reading.','الميزان اللي مو مصفّر يزيد نفس الكتلة على كل قراءة.'],w_slow:['The block slides at ONE angle. If you jump 2° past it, you read an angle that is too big.','القالب ينزلق عند زاوية وحدة. لو قفزت 2° بعدها، تقرأ زاوية أكبر من الحقيقية.'],w_calc:['At the slipping angle, friction is at its maximum: μs mg cosθ = mg sinθ, so μs = tanθ.','عند زاوية الانزلاق، الاحتكاك في أقصاه: μs mg cosθ = mg sinθ، إذن μs = tanθ.'],
+h_aim:['A block on a board that you tilt until it starts to slide.','قالب على لوح تميّله لين يبدأ ينزلق.'],h_ident:['Block = small wooden piece. Board = long plank. Balance = digital scale. Protractor = half-circle.','القالب = قطعة خشب صغيرة. اللوح = لوح طويل. الميزان = شاشة رقمية. المنقلة = نص دائرة.'],h_sel:['Check 6.3 Equipments: block, board, balance, protractor.','راجع 6.3 Equipments: القالب، اللوح، الميزان، المنقلة.'],h_weigh:['TARE first so it reads 0.0, then weigh.','صفّر أول لين يقرأ 0.0، بعدين وزّن.'],
+h_ramp:['Wood on wood slides at roughly 20–30°. Use 2° steps up to about 15°, then 0.5° steps.','الخشب على الخشب ينزلق تقريباً بين 20–30°. استخدم 2° لين حوالي 15°، بعدين 0.5°.'],h_calc:['DEG mode! Example: θ = 24.5° → tan = 0.456. fs (N) = 0.200 kg × 9.8 × sin24.5° = 0.81 N.','وضع DEG! مثال: θ = 24.5° ← tan = 0.456. fs (N) = 0.200 kg × 9.8 × sin24.5° = 0.81 N.'],h_fac:['Think: what makes wood slide on wood differently from rubber on wood, or from polished wood?','فكّر: وش يخلّي خشب على خشب ينزلق غير عن مطاط على خشب، أو خشب مصقول؟'],h_err:['From the person → Personal. From the instrument/method, always the same way → Systematic. Unpredictable → Random.','من الشخص ← Personal. من الأداة/الطريقة ودائماً بنفس الاتجاه ← Systematic. ما تتوقعه ← Random.'],
+r_exam:['Practical exam','الامتحان العملي'],r_guided:['Guided practice','التدريب الموجّه'],r_sim:['simulated readings','قراءات محاكاة'],ready:['Ready — you can perform this experiment independently in the real lab.','جاهز — يمكنك إجراء هذه التجربة بمفردك في المختبر الحقيقي.'],almost:['Almost ready — repeat the steps listed below, then try the exam mode again.','جاهز تقريباً — كرّر الخطوات المذكورة أدناه، ثم جرّب الامتحان مرة أخرى.'],notready:['Not ready yet — go through Guided practice again, then retake the exam.','لست جاهزاً بعد — أعد التدريب الموجّه، ثم أعد الامتحان.'],
+r_good:['What you did correctly','ما فعلته بشكل صحيح'],r_none:['Nothing correct on the first try yet.','لا شيء صحيح من المحاولة الأولى بعد.'],r_bad:['What you did incorrectly','ما فعلته بشكل خاطئ'],r_nobad:['No mistakes — excellent.','لا أخطاء — ممتاز.'],r_rep:['Practical steps to repeat','الخطوات العملية التي يجب تكرارها'],r_norep:['None — you are confident on every part.','لا شيء — أنت متمكّن من كل الأجزاء.'],retry:['Corrected after a retry — ','صُحّح بعد إعادة المحاولة — '],r_take:['Take the practical exam','ادخل الامتحان العملي'],r_close:['Close','إغلاق'],
+c_name:['Experiment name & purpose','اسم التجربة والهدف'],c_ident:['Apparatus identification','التعرّف على الأدوات'],c_select:['Equipment selection','اختيار الأدوات'],c_setup:['Experimental setup','تجهيز التجربة'],c_proc:['Correct procedure','الإجراء الصحيح'],c_read:['Instrument readings','قراءة الأدوات'],c_rec:['Data recording','تسجيل البيانات'],c_calc:['Formulas & calculations','القوانين والحسابات'],c_final:['Final results & units','النتائج النهائية والوحدات'],
+R_name:['Learn the purpose: μs from the angle at which the block starts to slide.','تعلّم الهدف: μs من الزاوية اللي يبدأ عندها القالب ينزلق.'],R_ident:['Revise what each piece of apparatus looks like and does.','راجع شكل ووظيفة كل أداة.'],R_select:['Practise picking the 4 items from 6.3 Equipments.','تدرّب على اختيار الأدوات الأربع من 6.3 Equipments.'],R_setup:['Repeat: TARE the balance; place the block while the board is flat.','كرّر: صفّر الميزان؛ وحط القالب واللوح أفقي.'],R_proc:['Repeat raising the board SLOWLY near the slipping angle, 3 times.','كرّر رفع اللوح ببطء قرب زاوية الانزلاق، 3 مرات.'],R_read:['Practise reading the protractor and the balance.','تدرّب على قراءة المنقلة والميزان.'],R_rec:['Practise recording m and the three angles.','تدرّب على تسجيل m والزوايا الثلاث.'],R_calc:['Practise mean θ, μs = tanθ (DEG mode) and fs = m g sinθ with kg.','تدرّب على متوسط θ، و μs = tanθ (وضع DEG)، و fs = m g sinθ بالـ kg.'],R_final:['Revise what μs depends on, the unit of fs, and the three error types.','راجع على إيش يعتمد μs، ووحدة fs، وأنواع الأخطاء الثلاثة.'],
+lcount:['Card {0} of {1}','بطاقة {0} من {1}'],lback:['◀ Back','السابق ▶'],lnext:['Next ▶','التالي ◀'],ldemo:['Watch the demonstration','شاهد العرض التوضيحي'],lguided:['Start guided practice','ابدأ التدريب الموجّه'],reveal:['Show next line','أظهر السطر اللي بعده'],qcheck:['Quick check','سؤال سريع'],tryagain:['Not this one — try again.','مو هذي — جرّب مرة ثانية.']
+};
+function t(k,...a){const e=TX[k];let s=e?(LANG==='ar'?e[1]:e[0]):k;s=s.replace(/\{(\d)\}/g,(m,i)=>a[i]);if(LANG==='ar')s=s.replace(/(−?-?\d+(?:\.\d+)?\s?°)/g,'\u2066$1\u2069');return s}
+const L2=a=>LANG==='ar'?a[1]:a[0];
+const M_=m=>Array.isArray(m)?t(...m):m;
+
+const PIC={
+block:`<svg viewBox="0 0 120 70"><path d="M30 30L44 18H94L80 30Z" fill="#e0b27a" stroke="#7a4f24"/><path d="M80 30L94 18V44L80 56Z" fill="#a8703a" stroke="#7a4f24"/><rect x="30" y="30" width="50" height="26" fill="url(#wd)" stroke="#7a4f24"/></svg>`,
+board:`<svg viewBox="0 0 120 70"><path d="M6 50L104 22L114 28L16 56Z" fill="url(#wd)" stroke="#7a4f24"/><path d="M16 56L114 28V32L16 60Z" fill="#8a5a2b"/></svg>`,
+balance:`<svg viewBox="0 0 120 70"><rect x="20" y="40" width="80" height="22" rx="4" fill="#dfe3e6" stroke="#59636b"/><rect x="32" y="46" width="34" height="10" fill="#1d2b1d"/><text x="49" y="54" font-size="8" fill="#7f7" text-anchor="middle">0.0 g</text><rect x="30" y="34" width="60" height="6" rx="2" fill="#9aa2a9"/></svg>`,
+prot:`<svg viewBox="0 0 120 70"><path d="M16 58A44 44 0 0 1 104 58Z" fill="rgba(140,190,240,.35)" stroke="#4d7fae"/>${Array.from({length:19},(_,i)=>{const a=Math.PI*i/18;return `<line x1="${60-44*Math.cos(a)}" y1="${58-44*Math.sin(a)}" x2="${60-38*Math.cos(a)}" y2="${58-38*Math.sin(a)}" stroke="#4d7fae"/>`}).join('')}</svg>`,
+watch:`<svg viewBox="0 0 120 70"><rect x="56" y="4" width="8" height="8" rx="1" fill="#59636b"/><circle cx="60" cy="38" r="24" fill="#fff" stroke="#3b4248" stroke-width="4"/><line x1="60" y1="38" x2="60" y2="22" stroke="#c42d1e" stroke-width="2"/></svg>`,
+spring:`<svg viewBox="0 0 120 70"><rect x="50" y="4" width="20" height="50" rx="3" fill="#d9dde0" stroke="#59636b"/>${[12,20,28,36,44].map(y=>`<line x1="52" y1="${y}" x2="58" y2="${y}" stroke="#333"/>`).join('')}</svg>`,
+pulley:`<svg viewBox="0 0 120 70"><rect x="22" y="40" width="44" height="10" rx="2" fill="#59636b"/><circle cx="80" cy="26" r="15" fill="#c3c9ce" stroke="#59636b" stroke-width="3"/><circle cx="80" cy="26" r="3" fill="#333"/></svg>`,
+vern:`<svg viewBox="0 0 120 70"><rect x="6" y="16" width="108" height="9" rx="1" fill="url(#st)" stroke="#6b737a"/><path d="M10 25h8v36h-3l-5-22z" fill="url(#st)" stroke="#6b737a"/><rect x="44" y="12" width="28" height="17" rx="2" fill="#a9b1b8" stroke="#59636b"/></svg>`,
+hanger:`<svg viewBox="0 0 120 70"><path d="M60 4v8a5 5 0 1 0 5 5" fill="none" stroke="#59636b" stroke-width="2.5"/><line x1="60" y1="22" x2="60" y2="58" stroke="#59636b" stroke-width="3"/><rect x="38" y="56" width="44" height="7" rx="2" fill="#8d959c"/></svg>`};
+const APP=[{id:'block',name:'Wooden block',need:1},{id:'board',name:'Flat board (ramp)',need:1},{id:'balance',name:'Balance',need:1},{id:'prot',name:'Protractor',need:1},{id:'watch',name:'Stopwatch',need:0},{id:'spring',name:'Spring balance',need:0},{id:'pulley',name:'Pulley',need:0},{id:'vern',name:'Vernier caliper',need:0},{id:'hanger',name:'Mass hanger',need:0}];
+const IDS={block:'Wooden block',board:'Flat board',balance:'Balance',prot:'Protractor'};
+const AIMS=[{t:'To measure the static coefficient of friction (μs) between a wooden block and a wooden surface by measuring its inclination.',ok:1},{t:'To measure the kinetic coefficient of friction using a pulley and hanging masses.',ok:0},{t:'To measure the acceleration due to gravity on an inclined plane.',ok:0},{t:'To verify Newton’s second law on a ramp.',ok:0}];
+const FAC=[[['The materials of the two surfaces (wood on wood)','نوع مادة السطحين (خشب على خشب)'],1],[['The condition of the surfaces: rough, smooth, clean, dry, wet','حالة السطحين: خشن، ناعم، نظيف، جاف، رطب'],1],[['The mass (weight) of the block','كتلة (وزن) القالب'],0],[['The area of contact between the block and the board','مساحة التلامس بين القالب واللوح'],0],[['The angle you raise the board to','الزاوية اللي ترفع لها اللوح'],0],[['The speed of the block','سرعة القالب'],0]];
+const ERRS=[
+{c:'P',s:['Parallax','Parallax'],t:['Reading the protractor with your eye not straight in front of it','قراءة المنقلة وعينك مو مقابلها مباشرة'],w:['A reading mistake by the person.','خطأ قراءة من الشخص.']},
+{c:'P',s:['Raising too fast','الرفع بسرعة'],t:['Raising the board too quickly, so you pass the slipping angle','رفع اللوح بسرعة، فتتعدّى زاوية الانزلاق'],w:['A careless procedure mistake by the person.','خطأ إهمال في الإجراء من الشخص.']},
+{c:'P',s:['Touching the block','لمس القالب'],t:['Touching or pushing the block while raising the board','لمس أو دفع القالب وأنت ترفع اللوح'],w:['It depends on what the person does.','يعتمد على تصرّف الشخص.']},
+{c:'P',s:['Rounding too early','التقريب بدري'],t:['Rounding θ or tanθ too early in the calculation','تقريب θ أو tanθ بدري في الحساب'],w:['The manual’s own example of personal error.','وهذا مثال الدليل نفسه على Personal error.']},
+{c:'S',s:['Protractor zero misaligned','صفر المنقلة مو مضبوط'],t:['The protractor’s 0° line is not exactly along the table','خط الصفر في المنقلة مو على الطاولة بالضبط'],w:['Every angle is shifted by the same amount.','كل زاوية تزيح بنفس المقدار.']},
+{c:'S',s:['Balance zero error','خطأ صفر الميزان'],t:['A balance that is not properly zeroed','ميزان صفره مو مضبوط'],w:['An improperly zeroed instrument — the manual’s systematic error example.','أداة صفرها مو مضبوط — مثال الدليل على Systematic error.']},
+{c:'S',s:['Table not level','الطاولة مو مستوية'],t:['The table under the board is not level','الطاولة اللي تحت اللوح مو مستوية'],w:['It shifts every angle the same way.','يزيح كل زاوية بنفس الاتجاه.']},
+{c:'R',s:['Surface not uniform','السطح مو متجانس'],t:['The block sits on slightly different spots of the board each time','القالب يجي على أماكن مختلفة شوي من اللوح كل مرة'],w:['Each trial is a little different — repeat and average.','كل محاولة تختلف شوي — كرّر وخذ المتوسط.']},
+{c:'R',s:['Vibrations','اهتزازات'],t:['Small vibrations while raising the board','اهتزازات بسيطة وأنت ترفع اللوح'],w:['Unpredictable — the manual’s example of random error.','ما تتوقعها — مثال الدليل على Random error.']},
+{c:'R',s:['Dust and moisture','غبار ورطوبة'],t:['Tiny changes of dust or moisture on the surface between trials','تغيّرات بسيطة في الغبار أو الرطوبة على السطح بين المحاولات'],w:['They change at random from trial to trial.','تتغيّر عشوائياً من محاولة لمحاولة.']}];
+const CATL={P:['Personal','Personal (شخصي)'],S:['Systematic','Systematic (منتظم)'],R:['Random','Random (عشوائي)']};
+const CATS=[['name',10],['ident',10],['select',10],['setup',15],['proc',15],['read',15],['rec',10],['calc',10],['final',5]];
+const STAGES=['aim','ident','select','weigh','ramp0','ramp1','ramp2','calc','factors','errors','submit'];
+
+let S,DEMO=[],busy=false,sliding=false;
+function newRun(mode){const mu=rd(0.36+Math.random()*0.18,3),tc=Math.atan(mu)/DEG;
+ S={mode,st:'aim',sim:{m0:rd(150+Math.random()*150,1),mu,tc:[0,1,2].map(()=>rd(tc+(Math.random()-.5)*1.6,2))},bal:{off:rd(0.2+Math.random()*0.5,1),tared:false,on:null},
+  rp:{ang:0,placed:false,placedFlat:true,slid:false,last:0,pos:1},rec:{},
+  aimOpts:shuffle(AIMS),aimPick:-1,aimDone:false,identDone:false,benchDone:false,identOrder:shuffle(['block','board','balance','prot']),errOrder:shuffle(ERRS.map((e,i)=>i)),errRes:null,bench:new Set(),checks:{},inp:{},fails:0,hint:false,why:false,hl:'',demoI:0,say:null,fb:null,facOrder:shuffle(FAC.map((f,i)=>i))};
+ $('#rep').hidden=true;if(mode==='demo'){DEMO=buildDemo();S.say=['demoIntro']}render()}
+const tri=()=>/^ramp\d$/.test(S.st)?+S.st[4]:-1;
+const ex=()=>S.mode==='exam';
+const V=k=>esc(S.inp[k]??'');
+function title(s){if(/^ramp\d$/.test(s))return t('t_ramp',+s[4]+1);return t('t_'+s)}
+
+/* ---------- scoring & feedback ---------- */
+function chk(cat,key,ok,good,bad){const c=S.checks[key];if(!c)S.checks[key]={cat,ok,credit:ok?1:0,good,bad,retry:false};else if(!ex()&&!c.ok&&ok){c.ok=true;c.credit=.5;c.retry=true}if(!ok)S.fails++;return ok}
+function ck(cat,key,ok,good,bad){chk(cat,key,ok,good,bad);return [ok,ok?good:bad]}
+function fbl(list){S.fb=ex()?{x:1}:{l:list};drawFb()}
+function info(m){S.fb={i:m};drawFb()}
+function drawFb(){const f=S&&S.fb,el=$('#fb');if(!f){el.innerHTML='';return}if(f.x){el.innerHTML=`<p class="nt"><span>✎</span>${esc(t('act'))}</p>`;return}if(f.i){el.innerHTML=`<p class="nt"><span>i</span>${esc(M_(f.i))}</p>`;return}el.innerHTML=f.l.map(([ok,m])=>`<p class="${ok?'ok':'no'}"><span>${ok?'✓':'✗'}</span>${esc(M_(m))}</p>`).join('')}
+
+
+/* ---------- drawings ---------- */
+const HX=90,HY=330,BL=540;
+function rampSVG(st){st=st||S;const r=st.rp,a=r.ang*DEG,ex2=HX+BL*Math.cos(a),ey=HY-BL*Math.sin(a);let s=`<rect x="0" y="${HY+14}" width="720" height="10" fill="#8a6a45"/>`;
+ s+=`<rect x="${ex2-8}" y="${ey+10}" width="16" height="${HY+14-ey-10}" fill="#59636b"/><rect x="${ex2-30}" y="${HY+4}" width="60" height="10" fill="#3c444b"/>`;
+ s+=`<g transform="rotate(${-r.ang} ${HX} ${HY})"><rect x="${HX}" y="${HY-14}" width="${BL}" height="14" fill="url(#wd2)" stroke="#6b4420"/>`;
+ if(r.placed){const bx=HX+40+r.pos*(BL-170);s+=`<g class="${st.hl==='block'?'hl':''}"><rect x="${bx}" y="${HY-14-56}" width="96" height="56" fill="url(#wd)" stroke="#7a4f24"/><line x1="${bx+8}" y1="${HY-14-40}" x2="${bx+88}" y2="${HY-14-40}" stroke="rgba(90,50,20,.3)"/><text x="${bx+48}" y="${HY-14-22}" font-size="16" font-weight="700" text-anchor="middle" fill="#3a2410">m</text></g>`}
+ s+=`</g><circle cx="${HX}" cy="${HY}" r="7" fill="#333"/>`;
+ s+=`<path d="M${HX+120} ${HY}A120 120 0 0 0 ${HX} ${HY-120}L${HX} ${HY}Z" fill="rgba(140,190,240,.30)" stroke="#4d7fae"/>`;
+ for(let d=0;d<=90;d++){const L=d%10===0?16:d%5===0?11:6,c=Math.cos(d*DEG),sn=Math.sin(d*DEG);s+=`<line x1="${HX+120*c}" y1="${HY-120*sn}" x2="${HX+(120-L)*c}" y2="${HY-(120-L)*sn}" stroke="#2c5a86" stroke-width="${d%10?.6:1.2}"/>`;if(d%10===0&&d<90)s+=`<text x="${HX+92*c}" y="${HY-92*sn+4}" font-size="11" text-anchor="middle" fill="#2c5a86">${d}</text>`}
+ s+=`<line x1="${HX}" y1="${HY}" x2="${HX+170*Math.cos(a)}" y2="${HY-170*Math.sin(a)}" stroke="#d0261b" stroke-width="2"/>`;
+ if(r.slid)s+=`<text x="${HX+300}" y="60" font-size="18" font-weight="700" text-anchor="middle" fill="#c42d1e">${esc(t('slid').split('!')[0])}!</text>`;
+ return s}
+function protZoom(a){const X=d=>300+(d-a)*24;let s=`<rect x="0" y="0" width="600" height="120" fill="#e7f0f9"/>`;
+ for(let q=Math.floor(a*2-26);q<=Math.ceil(a*2+26);q++){const d=q/2;if(d<0||d>90)continue;const x=X(d),h=d%10===0?46:d%5===0?32:Number.isInteger(d)?20:0;if(!h)continue;s+=`<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="#2c5a86" stroke-width="${d%10===0?2:1.3}"/>`;if(d%5===0)s+=`<text x="${x}" y="${h+18}" font-size="17" text-anchor="middle" fill="#2c5a86">${d}</text>`}
+ s+=`<line x1="${X(a)}" y1="0" x2="${X(a)}" y2="120" stroke="#d0261b" stroke-width="3"/>`;return s}
+function balanceSVG(st){st=st||S;const b=st.bal,r=(b.tared?0:b.off)+(b.on?st.sim.m0:0);let s=`<rect x="80" y="150" width="440" height="80" rx="10" fill="#dfe3e6" stroke="#59636b"/><rect x="150" y="122" width="300" height="16" rx="4" fill="#9aa2a9"/><rect x="290" y="138" width="20" height="12" fill="#6b737a"/><rect x="190" y="168" width="220" height="48" rx="4" fill="#1d2b1d"/><text x="300" y="203" font-size="30" text-anchor="middle" fill="#7cff8a" font-family="IBM Plex Mono,monospace">${rd(r,1).toFixed(1)} g</text>`;
+ if(b.on)s+=`<rect x="240" y="66" width="120" height="56" fill="url(#wd)" stroke="#7a4f24"/>`;return s}
+function fbdSVG(){return `<svg viewBox="0 0 600 330" role="img"><path d="M40 300L540 300L540 110Z" fill="#f3e4cf" stroke="#8a5a2b"/><g transform="rotate(-20.8 290 205)"><rect x="240" y="150" width="100" height="55" fill="url(#wd)" stroke="#7a4f24"/></g><circle cx="300" cy="170" r="4" fill="#111"/>
+ <line x1="300" y1="170" x2="300" y2="290" stroke="#333" stroke-width="3" marker-end="url(#ah)"/><text x="310" y="292" font-size="16" font-weight="700" class="svgt">mg</text>
+ <line x1="300" y1="170" x2="257" y2="57" stroke="#1d5fa8" stroke-width="3" marker-end="url(#ah)"/><text x="232" y="56" font-size="16" font-weight="700" fill="#1d5fa8">N</text>
+ <line x1="300" y1="170" x2="404" y2="130" stroke="#c42d1e" stroke-width="3" marker-end="url(#ah)"/><text x="410" y="126" font-size="16" font-weight="700" fill="#c42d1e">fs</text>
+ <line x1="300" y1="170" x2="215" y2="202" stroke="#0f7a55" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ah)"/><text x="150" y="222" font-size="15" font-weight="700" fill="#0f7a55">mg sinθ</text>
+ <line x1="300" y1="170" x2="342" y2="281" stroke="#7a3fb0" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ah)"/><text x="350" y="262" font-size="15" font-weight="700" fill="#7a3fb0">mg cosθ</text>
+ <path d="M90 300A50 50 0 0 0 87 283" fill="none" stroke="#333" stroke-width="2"/><text x="100" y="290" font-size="16" class="svgt">θ</text></svg>`}
+
+/* ---------- stage views ---------- */
+const nextBtn=()=>`<div class="btns"><button class="go" data-a="next">${t('cont')}</button></div>`;
+function stAim(){return `<p>${ex()?'<b dir="ltr">Experiment # 6 — Coefficient of Static Friction.</b> ':''}${esc(t('aimQ'))}</p><div class="opts">${S.aimOpts.map((o,i)=>`<button dir="ltr" class="opt ${S.aimPick===i?(ex()?'pick':(o.ok?'good':'bad')):''}" data-a="aim" data-v="${i}" ${S.aimDone?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>${S.aimDone?nextBtn():''}`}
+function stIdent(){const names=['',...Object.values(IDS),'Spring balance','Pulley'],fns=['','fn_block','fn_board','fn_balance','fn_prot'];
+ const sel=(k,o,lab)=>`<select data-k="${k}" ${S.identDone?'disabled':''}>${o.map(x=>`<option ${S.inp[k]===x?'selected':''} value="${x}">${x?(lab?esc(t(x)):x):t('choose')}</option>`).join('')}</select>`;
+ return `<p>${esc(t('identQ'))}</p><div class="idc">${S.identOrder.map((id,i)=>`<div class="card"><b>${esc(t('pic',i+1))}</b>${PIC[id]}<label class="mut">${esc(t('name'))} ${sel('id_'+id,names)}</label><label class="mut">${esc(t('fnL'))} ${sel('fn_'+id,fns,1)}</label></div>`).join('')}</div>${S.identDone?nextBtn():`<div class="btns"><button class="go" data-a="ident">${t('check')}</button></div>`}`}
+function stSel(){return `<p>${ex()?esc(t('avail')):''}${esc(t('selQ'))}</p><div class="shelf">${APP.map(a=>`<button class="pick ${S.bench.has(a.id)?'on':''}" data-a="shelf" data-v="${a.id}" ${S.benchDone?'disabled':''} aria-pressed="${S.bench.has(a.id)}"><span class="pic">${PIC[a.id]}</span>${a.name}</button>`).join('')}</div>${S.benchDone?nextBtn():`<div class="btns"><button class="go" data-a="bench">${t('bench')}</button></div>`}`}
+function stWeigh(){const b=S.bal;return `<div class="pair"><figure class="inst"><svg id="bal" viewBox="0 0 600 250" role="img" aria-label="Balance"></svg><figcaption>${esc(t('balCap'))}</figcaption></figure><div>
+ <div class="btns"><button data-a="tare">${esc(t('tareB'))}</button></div><div class="btns"><button data-a="bon" ${b.on?'disabled':''}>${esc(t('onB'))}</button><button data-a="boff" ${b.on?'':'disabled'}>${esc(t('offB'))}</button></div>
+ <div class="fields"><label class="tb">${esc(t('mL'))}<input data-k="m" inputmode="decimal" value="${V('m')}"></label><button class="go" data-a="wrec">${esc(t('recB'))}</button></div></div></div>`}
+function stRamp(){const k=tri(),r=S.rp;return `<figure class="inst"><svg id="rmp" viewBox="0 0 720 360" role="img" aria-label="Ramp"></svg><figcaption>${esc(t('rampCap'))}</figcaption></figure>
+ <figure class="inst"><svg id="pz" viewBox="0 0 600 120" role="img" aria-label="Protractor"></svg><figcaption>${esc(t('zoomCap'))}</figcaption></figure>
+ <div class="btns"><button data-a="place" ${r.placed?'disabled':''}>${esc(t('placeB'))}</button><button data-a="raise" data-v="0.5">${esc(t('up05'))}</button><button data-a="raise" data-v="2">${esc(t('up2'))}</button><button data-a="raise" data-v="-2">${esc(t('down2'))}</button><button data-a="rreset">${esc(t('resetB'))}</button></div>
+ <div class="fields"><label class="tb">${esc(t('thL',k+1))}<input data-k="th${k}" inputmode="decimal" value="${V('th'+k)}"></label><button class="go" data-a="threc">${esc(t('recB'))}</button></div>`}
+function stCalc(){const e=ex();return `<p>${esc(t('calcQ'))}</p><div class="fields"><label class="tb">${esc(t('mThL'))}<input data-k="mth" inputmode="decimal" value="${V('mth')}"></label><label class="tb"><span dir="ltr">${e?'μs':t('muL')}</span><input data-k="mu" inputmode="decimal" value="${V('mu')}"></label><label class="tb"><span dir="ltr">${e?'fs':t('fsL')}</span><input data-k="fs" inputmode="decimal" value="${V('fs')}"></label><label>${esc(t('fsU'))}<select data-k="fsu">${['','N','dyne','kg','g','m/s²'].map(u=>`<option ${S.inp.fsu===u?'selected':''} value="${u}">${u||t('choose')}</option>`).join('')}</select></label><button class="go" data-a="calc">${esc(t('check'))}</button></div>`}
+function stFac(){return `<p class="q">${esc(t('facQ'))}</p><div class="errs">${S.facOrder.map(i=>`<label><input type="checkbox" data-k="f${i}" ${S.inp['f'+i]==='1'?'checked':''}>${esc(L2(FAC[i][0]))}</label>`).join('')}</div><div class="btns"><button class="go" data-a="fac">${esc(t('check'))}</button></div>`}
+function stErr(){const e=ex(),Rr=S.errRes;return `<p class="q">${esc(t('errQ'))}</p>${e?'':`<div class="defs">${['P','S','R'].map(c=>`<p class="def">${esc(t('def_'+c))}</p>`).join('')}</div>`}
+ ${S.errOrder.map(i=>{const x=ERRS[i],pk=S.inp['e'+i],r=Rr&&!e?Rr[i]:null;return `<div class="erow ${r===true?'okr':r===false?'nor':''}" data-i="${i}"><p>${esc(L2(x.t))}</p><div class="seg3">${['P','S','R'].map(c=>`<button class="${pk===c?'on':''}" data-a="epick" data-v="${i}:${c}" aria-pressed="${pk===c}">${esc(L2(CATL[c]))}</button>`).join('')}</div>${r===false?`<p class="not" style="margin:8px 0 0">✗ ${esc(t('errWrong'))}</p>`:r===true?`<p class="okt" style="margin:8px 0 0">✓ ${esc(L2(x.w))}</p>`:''}</div>`}).join('')}
+ <div class="btns"><button class="go" data-a="errs">${esc(t(e?'submitB':'check'))}</button></div>`}
+function stSub(){return `<p>${esc(t(S.mode==='demo'?'s_demo':'s_done'))}</p>${S.mode==='demo'?'':`<div class="btns"><button class="go" data-a="submit">${esc(t('subExp'))}</button></div>`}`}
+function stageHTML(){const s=S.st,b=/^ramp\d$/.test(s)?stRamp():{aim:stAim,ident:stIdent,select:stSel,weigh:stWeigh,calc:stCalc,factors:stFac,errors:stErr,submit:stSub}[s]();return `<h2 class="st">${esc(title(s))}</h2>${b}`}
+function tablesHTML(){const r=S.rec,k=tri(),cell=(key,lab)=>`<tr><td>${lab}</td><td class="num ${S.st==='ramp'+key.slice(2)&&key.startsWith('th')?'act':''}">${esc(r[key]??'')}</td></tr>`;
+ return `<h3 style="margin-top:0">${esc(t('sumT'))}</h3><div class="scroll" dir="ltr"><table><tbody>${cell('m','m (g)')}${cell('th0','θ1 (°)')}${cell('th1','θ2 (°)')}${cell('th2','θ3 (°)')}${cell('mth','mean θ (°)')}${cell('mu','μs')}${cell('fs','fs '+(r.fsu?'('+r.fsu+')':''))}</tbody></table></div><p class="mut" style="margin-top:8px">${esc(t('simNote'))}</p>`}
+function stepsHTML(){const i=STAGES.indexOf(S.st),cs=Object.values(S.checks),mis=cs.filter(c=>!c.ok||c.retry).length;
+ return `<h3 style="margin-top:0">${esc(t(ex()?'examProg':'proc'))}</h3><ol class="sl">${STAGES.map((s,j)=>`<li class="${j<i?'d':j===i?'c':''}">${j<i?'✓ ':''}${esc(title(s))}</li>`).join('')}</ol>${S.mode==='guided'?`<p class="mut" style="margin-top:8px">${esc(t('progress',i,STAGES.length,mis))}</p>`:''}<div class="btns"><button data-a="restart">${esc(t('restartB'))}</button></div>`}
+
+/* ---------- guidance ---------- */
+function instrKey(){const s=S.st,r=S.rp,k=tri();if(s==='aim')return['i_aim'];if(s==='ident')return['i_ident'];if(s==='select')return['i_sel'];
+ if(s==='weigh')return S.bal.tared?['i_weigh']:['i_tare'];
+ if(k>=0){if(r.slid&&r.last>0.5)return['i_redo'];if(r.slid)return['i_read'];if(!r.placed)return['i_place'];return r.ang<15?['i_fast']:['i_slow']}
+ if(s==='calc')return['i_calc'];if(s==='factors')return['i_fac'];if(s==='errors')return['i_err'];return['i_sub']}
+const WHY={i_tare:'w_tare',i_weigh:'w_tare',i_slow:'w_slow',i_redo:'w_slow',i_read:'w_slow',i_calc:'w_calc'};
+function hint(){const s=S.st;if(tri()>=0)return t('h_ramp');return t({aim:'h_aim',ident:'h_ident',select:'h_sel',weigh:'h_weigh',calc:'h_calc',factors:'h_fac',errors:'h_err'}[s]||'i_sub')}
+function subsHTML(){const s=S.st,r=S.rp;let a=null;if(s==='weigh')a=[['ss_tare',S.bal.tared],['ss_weigh',!!S.bal.on||!!S.inp.m],['ss_rec',false]];
+ if(tri()>=0)a=[['ss_place',r.placed],['ss_fast',r.ang>=15||r.slid],['ss_slow',r.slid],['ss_read',false]];
+ if(!a)return'';const cur=a.findIndex(x=>!x[1]);return `<div class="chips">${a.map((x,j)=>`<span class="chip ${x[1]?'d':j===cur?'c':''}">${x[1]?'✓ ':''}${esc(t(x[0]))}</span>`).join('')}</div>`}
+function nextTarget(){const s=S.st,r=S.rp,k=tri();
+ if(s==='aim')return S.aimDone?['[data-a=next]']:['.opts'];if(s==='ident')return S.identDone?['[data-a=next]']:['select[data-k]','[data-a=ident]'];if(s==='select')return S.benchDone?['[data-a=next]']:[S.bench.size?'[data-a=bench]':'.shelf'];
+ if(s==='weigh'){if(!S.bal.tared)return['[data-a=tare]'];if(!S.bal.on&&!S.inp.m)return['[data-a=bon]'];return['#bal','[data-k=m]','[data-a=wrec]']}
+ if(k>=0){if(r.slid&&r.last>0.5)return['[data-a=rreset]'];if(r.slid)return['#pz','[data-k=th'+k+']','[data-a=threc]'];if(!r.placed)return['[data-a=place]'];return r.ang<15?['[data-a=raise][data-v="2"]']:['[data-a=raise][data-v="0.5"]']}
+ if(s==='calc')return['[data-k=mth]','[data-k=mu]','[data-k=fs]','[data-k=fsu]','[data-a=calc]'];if(s==='factors')return['.errs','[data-a=fac]'];
+ if(s==='errors'){const u=S.errOrder.find(i=>!S.inp['e'+i]||(S.errRes&&S.errRes[i]===false));return u!=null?[`.erow[data-i="${u}"] .seg3`]:['[data-a=errs]']}return['[data-a=submit]']}
+function applyGlow(){document.querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'));if(!S||S.mode!=='guided'||$('#lab').hidden)return;const root=$('#stage');
+ for(const sel of nextTarget()){let stop=false;for(let e of root.querySelectorAll(sel)){const fill=(e.tagName==='INPUT'&&e.type!=='range'&&e.type!=='checkbox')||e.tagName==='SELECT';
+  if(fill){if(!e.disabled&&!e.value){e.classList.add('glow');stop=true;break}}else{if(e.tagName.toLowerCase()==='svg')e=e.parentElement;e.classList.add('glow')}}if(stop)break}}
+function modeBar(){if(S.mode==='demo'){const n=DEMO.length,i=S.demoI;return `<div class="mb"><div class="lhead"><span class="tag">${esc(t('demoStep',i,n))}</span><div class="pbar"><i style="width:${i/n*100}%"></i></div></div>${subsHTML()}<p class="say">${esc(M_(S.say))}</p><div class="btns"><button class="go" data-a="dnext" ${i>=n||busy?'disabled':''}>${esc(t(i===0?'startDemo':i>=n?'finished':'nextStep'))}</button><button data-a="restart">${esc(t('restartDemo'))}</button></div></div>`}
+ if(ex())return `<div class="mb exam"><p class="tag">${esc(t('examTag'))}</p><p class="say">${esc(t('examTxt'))}</p></div>`;
+ const si=STAGES.indexOf(S.st),k=instrKey(),w=WHY[k[0]],h=S.hint||S.fails>=2;
+ return `<div class="mb"><div class="lhead"><span class="tag">${esc(t('stepOf',si+1,STAGES.length))}</span><div class="pbar"><i style="width:${si/STAGES.length*100}%"></i></div></div>${subsHTML()}
+ <p class="tag">${esc(t('nowDo'))}</p><p class="say">${esc(t(...k))}</p><p class="mut">${esc(t('glowNote'))}</p>
+ <div class="btns">${w?`<button class="whyb" data-a="why">${esc(t('whyQ'))}</button>`:''}${h?'':`<button class="whyb" data-a="hint">${esc(t('showHint'))}</button>`}</div>${w&&S.why?`<p class="why">${esc(t(w))}</p>`:''}${h?`<p class="hint"><b>${esc(t('hintL'))}</b> ${esc(hint())}</p>`:''}</div>`}
+function drawInst(){const g=id=>document.getElementById(id);if(g('rmp'))g('rmp').innerHTML=rampSVG();if(g('pz'))g('pz').innerHTML=protZoom(S.rp.ang);if(g('bal'))g('bal').innerHTML=balanceSVG();
+ if(S.mode==='guided'&&!$('#lab').hidden){$('#modebar').innerHTML=modeBar();applyGlow()}}
+function render(){$('#modebar').innerHTML=modeBar();$('#stage').innerHTML=stageHTML();$('#tables').innerHTML=tablesHTML();$('#steps').innerHTML=stepsHTML();drawFb();drawInst();applyGlow()}
+function slideAnim(){const r=S.rp;if(REDUCE){r.pos=0;drawInst();return}sliding=true;const t0=performance.now(),p0=r.pos;const f=tt=>{const q=Math.min(1,(tt-t0)/900);r.pos=p0*(1-q*q);drawInst();if(q<1)requestAnimationFrame(f);else{sliding=false;render()}};requestAnimationFrame(f)}
+
+/* ---------- actions ---------- */
+const A={
+lang(){LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('labLang',LANG)}catch(e){}applyLang();if(S&&!$('#lab').hidden)render();if(!$('#rep').hidden)showReport()},
+tab(v){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));const isL=v==='learn';$('#learn').hidden=!isL;$('#lab').hidden=isL;if(!isL)newRun(v);window.scrollTo({top:0})},
+restart(){newRun(S.mode)},hint(){S.hint=true;render()},why(){S.why=!S.why;$('#modebar').innerHTML=modeBar();applyGlow()},
+next(){S.st=STAGES[STAGES.indexOf(S.st)+1];S.fails=0;S.hint=false;S.why=false;S.hl='';render()},
+aim(i){i=+i;if(S.aimDone)return;S.aimPick=i;const o=S.aimOpts[i];fbl([ck('name','aim',!!o.ok,['aimOk'],['aimBad'])]);if(o.ok||ex())S.aimDone=true;render()},
+ident(){const r=[];S.identOrder.forEach((id,i)=>{r.push(ck('ident','id_'+id,S.inp['id_'+id]===IDS[id],['idOk',i+1,IDS[id]],['idBad',i+1,t('hn_'+id)]));r.push(ck('ident','fn_'+id,S.inp['fn_'+id]==='fn_'+id,['fOk',i+1],['fBad',i+1]))});fbl(r);if(r.every(x=>x[0])||ex())S.identDone=true;render()},
+shelf(id){if(S.benchDone)return;S.bench.has(id)?S.bench.delete(id):S.bench.add(id);render()},
+bench(){const miss=APP.filter(a=>a.need&&!S.bench.has(a.id)).length,extra=APP.filter(a=>!a.need&&S.bench.has(a.id)).map(a=>a.name),ok=!miss&&!extra.length;
+ fbl([ck('select','bench',ok,['benchOk'],[miss?t('benchMiss',miss):'',extra.length?t('benchExtra',extra.join(', ')):''].join(' ').trim())]);if(ok||ex())S.benchDone=true;render()},
+tare(){if(S.bal.on){info(['tareOff']);return}S.bal.tared=true;render()},
+bon(){const b=S.bal;if(!b.tared){fbl([ck('setup','tare',false,['tare_ok'],['tare_bad'])]);if(!ex()){info(['notTared',b.off]);return}}else chk('setup','tare',true,['tare_ok'],'');b.on=true;render()},
+boff(){S.bal.on=false;render()},
+wrec(){const m=num(S.inp.m);if(!Number.isFinite(m)){info(['fill1']);return}const sim=S.sim,off=S.bal.off;const r=[ck('read','m',near(m,sim.m0,0.05),['m_ok',sim.m0.toFixed(1)],near(m,sim.m0+off,0.05)?['m_off',off]:['m_bad'])];
+ fbl(r);if(r[0][0]||ex()){S.rec.m=S.inp.m;S.bal.on=false;A.next()}else render()},
+place(){const r=S.rp;if(r.placed)return;r.placed=true;r.pos=1;r.slid=false;r.placedFlat=r.ang===0;r.last=0;render()},
+raise(v){const r=S.rp,k=tri();v=+v;if(sliding)return;if(v>0&&r.slid){info(['slidAlready']);return}
+ r.ang=clamp(rd(r.ang+v,1),0,60);r.last=v;
+ if(v>0&&r.placed&&!r.slid&&r.ang>=S.sim.tc[k]){r.slid=true;info(['slid']);slideAnim();return}drawInst()},
+rreset(){const r=S.rp;r.ang=0;r.placed=false;r.slid=false;r.last=0;r.pos=1;render()},
+threc(){const k=tri(),r=S.rp,x=num(S.inp['th'+k]);if(!Number.isFinite(x)){info(['fill1']);return}if(!r.slid){info(['notSlid']);return}
+ const res=[ck('setup','flat'+k,r.placedFlat,['flat_ok'],['flat_bad']),ck('proc','slow'+k,r.last<=0.5,['slow_ok'],['slow_bad']),ck('read','th'+k,near(x,r.ang,0.6),['th_ok',r.ang],['th_bad'])];
+ if(!ex()&&r.last>0.5){fbl(res);render();return}
+ fbl(res);if(res[2][0]||ex()){S.rec['th'+k]=S.inp['th'+k];S.rp={ang:0,placed:false,placedFlat:true,slid:false,last:0,pos:1};A.next()}else render()},
+calc(){const v=['mth','mu','fs'].map(k=>num(S.inp[k])),u=S.inp.fsu||'';if(v.some(x=>!Number.isFinite(x))||!u){info(['fillC']);return}const [mth,mu,fs]=v,th=[0,1,2].map(i=>num(S.rec['th'+i])),m=num(S.rec.m)||S.sim.m0;
+ const mt=avg(th),okT=near(mth,mt,0.06),T=(okT?mth:mt)*DEG,okM=rel(mu,Math.tan(T),0.006,0.002);
+ const eN=m/1000*9.8*Math.sin(T),eD=m*980*Math.sin(T),okF=(u==='N'&&rel(fs,eN,0.015))||(u==='dyne'&&rel(fs,eD,0.015));
+ const fsBad=(u==='N'&&rel(fs,m*9.8*Math.sin(T),0.015))?['fs_g']:(rel(fs,eN/Math.tan(T),0.015)||rel(fs,eD/Math.tan(T),0.015))?['fs_cos']:['fs_bad'];
+ const r=[ck('calc','mth',okT,['mt_ok'],['mt_bad']),ck('calc','mu',okM,['mu_ok'],rel(mu,Math.tan(okT?mth:mt),0.01)?['mu_rad']:rel(mu,Math.sin(T),0.01)?['mu_sin']:['mu_bad']),ck('calc','fs',okF,['fs_ok'],fsBad),ck('final','fsu',u==='N'||u==='dyne',['fu_ok'],['fu_bad'])];
+ r.push(ck('final','muq',Math.abs(mu-S.sim.mu)<=0.04,['muq_ok'],['muq_bad']));fbl(r);if(r.slice(0,4).every(z=>z[0])||ex()){Object.assign(S.rec,{mth:S.inp.mth,mu:S.inp.mu,fs:S.inp.fs,fsu:u});A.next()}else render()},
+fac(){const sel=FAC.map((f,i)=>S.inp['f'+i]==='1'),ok=FAC.every((f,i)=>!!f[1]===sel[i]);fbl([ck('final','fac',ok,['fac_ok'],['fac_bad'])]);if(ok||ex())A.next();else render()},
+epick(v){const [i,c]=v.split(':');S.inp['e'+i]=c;if(S.errRes)S.errRes[i]=null;render()},
+errs(){const n=ERRS.length;if(S.errOrder.some(i=>!S.inp['e'+i])){info(['errAll']);return}const res={};let right=0;ERRS.forEach((x,i)=>{res[i]=S.inp['e'+i]===x.c;if(res[i])right++});const all=right===n,c=S.checks.sources;
+ if(!c)S.checks.sources={cat:'final',ok:all,credit:right/n,good:['er_ok3'],bad:['er_rep',n-right,n],retry:false};else if(!ex()&&!c.ok&&all){c.ok=true;c.credit=Math.max(c.credit,.5);c.retry=true}
+ if(!all)S.fails++;S.errRes=res;fbl([[all,all?['er_ok3']:['er_some',n-right]]]);if(all||ex())A.next();else render()},
+submit(){showReport()},close(){$('#rep').hidden=true},
+async dnext(){if(busy||S.demoI>=DEMO.length)return;busy=true;const d=DEMO[S.demoI];S.say=d.say;render();try{await d.run()}catch(err){console.error(err)}S.demoI++;busy=false;render()}
+};
+
+/* ---------- report ---------- */
+function showReport(){const cs=Object.values(S.checks);const cats=CATS.map(([k,w])=>{const c=cs.filter(x=>x.cat===k),f=c.length?avg(c.map(x=>x.credit)):0;return {k,w,f,s:rd(w*f,1)}});
+ const tot=Math.round(cats.reduce((a,c)=>a+c.s,0)),group=a=>{const m=new Map;a.forEach(x=>m.set(x,(m.get(x)||0)+1));return [...m].map(([x,n])=>`<li>${esc(x)}${n>1?` (×${n})`:''}</li>`).join('')};
+ const good=group(cs.filter(c=>c.ok&&!c.retry&&c.good).map(c=>M_(c.good))),bad=group(cs.filter(c=>(!c.ok||c.retry)&&c.bad).map(c=>(c.retry?t('retry'):'')+M_(c.bad)));
+ const weak=cats.filter(c=>c.f<0.8),ready=tot>=85&&cats.every(c=>c.f>=0.6),verdict=t(ready?'ready':tot>=70?'almost':'notready');
+ $('#rep').innerHTML=`<div class="rc" role="dialog" aria-label="Report"><p class="tag">${esc(t(ex()?'r_exam':'r_guided'))} · <span dir="ltr">Experiment # 6 Static Friction</span> · ${esc(t('r_sim'))}</p><div class="score">${tot}<span style="font-size:.4em"> / 100</span></div>
+ <p class="verdict" style="background:${ready?'color-mix(in srgb,var(--ok) 18%,var(--bg))':'color-mix(in srgb,var(--hi) 40%,var(--bg))'}">${esc(verdict)}</p>
+ ${cats.map(c=>`<div class="bar"><div>${esc(t('c_'+c.k))}<div class="t"><i style="width:${c.f*100}%"></i></div></div><b>${c.s} / ${c.w}</b></div>`).join('')}
+ <h3>${esc(t('r_good'))}</h3><ul class="good-l">${good||`<li>${esc(t('r_none'))}</li>`}</ul><h3>${esc(t('r_bad'))}</h3><ul class="bad-l">${bad||`<li>${esc(t('r_nobad'))}</li>`}</ul>
+ <h3>${esc(t('r_rep'))}</h3><ul>${weak.length?weak.map(c=>`<li>${esc(t('R_'+c.k))}</li>`).join(''):`<li>${esc(t('r_norep'))}</li>`}</ul>
+ <div class="btns"><button class="go" data-a="restart">${esc(t('restartB'))}</button>${!ex()?`<button data-a="tab" data-v="exam">${esc(t('r_take'))}</button>`:''}<button data-a="close">${esc(t('r_close'))}</button></div></div>`;$('#rep').hidden=false}
+
+
+/* ---------- demo ---------- */
+Object.assign(TX,{
+d1:['Purpose: measure the static coefficient of friction μs between a wooden block and a wooden surface by measuring the angle of inclination.','الهدف: قياس معامل الاحتكاك السكوني μs بين قالب خشب وسطح خشب بقياس زاوية الميل.'],
+d2:['Identify: wooden block (it slides), flat board (the ramp), balance (mass), protractor (angle).','تعرّف: القالب الخشبي (ينزلق)، اللوح (المنحدر)، الميزان (الكتلة)، المنقلة (الزاوية).'],
+d3:['Select the 4 items from 6.3. No stopwatch, spring balance or pulley here.','اختر الأدوات الأربع من 6.3. ما نحتاج ساعة إيقاف ولا ميزان نابضي ولا بكرة.'],
+d4:['Step a: the empty balance shows {0} g — press TARE. Then weigh the block: m = {1} g.','خطوة a: الميزان فاضي يقرأ {0} g — اضغط TARE. بعدين وزّن القالب: m = {1} g.'],
+d5:['Trial 1: put the block on the board while it is flat. Raise the right end — 2° steps are fine at the start.','المحاولة 1: حط القالب واللوح أفقي. ارفع الطرف اليمين — خطوات 2° تمام في البداية.'],
+d6:['Near the slipping angle, raise SLOWLY in 0.5° steps. The block suddenly slides — stop and read the protractor: θ1 = {0}°.','قرب زاوية الانزلاق، ارفع ببطء 0.5°. فجأة ينزلق القالب — وقّف واقرأ المنقلة: θ1 = {0}°.'],
+d7:['Trial {0}: lower the board, put the block back, and repeat slowly: θ{0} = {1}°.','المحاولة {0}: نزّل اللوح، رجّع القالب، وعيد ببطء: θ{0} = {1}°.'],
+d8:['Mean θ = {0}°. μs = tan {0}° = {1} (no unit). fs = m g sinθ = {2} kg × 9.8 × sin {0}° = {3} N.','متوسط θ = {0}°. μs = tan {0}° = {1} (بلا وحدة). fs = m g sinθ = {2} kg × 9.8 × sin {0}° = {3} N.'],
+d9:['Question 4: μs depends on the materials of the two surfaces and their condition (rough, smooth, wet, dry) — not on the mass, the area, the angle or the speed.','سؤال 4: μs يعتمد على مادة السطحين وحالتهم (خشن، ناعم، رطب، جاف) — مو على الكتلة ولا المساحة ولا الزاوية ولا السرعة.'],
+d10:['Sources of error in 3 groups. Personal: parallax, raising too fast, touching the block, rounding early. Systematic: protractor zero, balance zero, table not level. Random: surface not uniform, vibrations, dust/moisture.','مصادر الخطأ 3 مجموعات. Personal: Parallax، الرفع بسرعة، لمس القالب، التقريب بدري. Systematic: صفر المنقلة، صفر الميزان، الطاولة مو مستوية. Random: السطح مو متجانس، اهتزازات، غبار/رطوبة.'],
+d11:['Demonstration complete. Your turn: open Guided practice — the next thing to touch will glow yellow.','انتهى العرض. دورك الحين: افتح التدريب الموجّه — الشي اللي تلمسه بعدين راح يلمع بالأصفر.']});
+function buildDemo(){const D=[],P=(say,run)=>D.push({say,run}),go=s=>{S.st=s;S.hl='';render()},sim=S.sim,wait=ms=>new Promise(r=>setTimeout(r,REDUCE?0:ms));
+ const raiseTo=async(k)=>{A.place();while(S.rp.ang<sim.tc[k]-2.5){A.raise(2);await wait(160)}while(!S.rp.slid){A.raise(0.5);await wait(220)}await wait(950)};
+ const ang=k=>{let a=0;while(a<sim.tc[k]-2.5)a=rd(a+2,1);while(a<sim.tc[k])a=rd(a+0.5,1);return a};
+ P(['d1'],()=>{go('aim');A.aim(S.aimOpts.findIndex(o=>o.ok))});
+ P(['d2'],()=>{go('ident');S.identOrder.forEach(id=>{S.inp['id_'+id]=IDS[id];S.inp['fn_'+id]='fn_'+id});A.ident()});
+ P(['d3'],()=>{go('select');APP.forEach(a=>{if(a.need)S.bench.add(a.id)});A.bench()});
+ P(['d4',S.bal.off,sim.m0.toFixed(1)],async()=>{go('weigh');await wait(500);A.tare();A.bon();S.inp.m=sim.m0.toFixed(1);render();await wait(600);A.wrec()});
+ P(['d5'],async()=>{A.place();S.hl='block';for(let i=0;i<6;i++){A.raise(2);await wait(180)}});
+ P(['d6',ang(0)],async()=>{await raiseTo(0);S.inp.th0=String(S.rp.ang);A.threc()});
+ for(let k=1;k<3;k++)P(['d7',k+1,ang(k)],async()=>{await raiseTo(k);S.inp['th'+k]=String(S.rp.ang);A.threc()});
+ const mt=()=>rd(avg([0,1,2].map(ang)),2);
+ P(['d8',mt(),rd(Math.tan(mt()*DEG),3),rd(sim.m0/1000,4),rd(sim.m0/1000*9.8*Math.sin(mt()*DEG),3)],()=>{const m=mt();Object.assign(S.inp,{mth:String(m),mu:String(rd(Math.tan(m*DEG),3)),fs:String(rd(sim.m0/1000*9.8*Math.sin(m*DEG),3)),fsu:'N'});A.calc()});
+ P(['d9'],()=>{FAC.forEach((f,i)=>S.inp['f'+i]=f[1]?'1':'');A.fac()});
+ P(['d10'],()=>{ERRS.forEach((e,i)=>S.inp['e'+i]=e.c);A.errs()});
+ P(['d11'],()=>{});return D}
+
+/* ---------- lesson ---------- */
+const LS={i:0,q:{},r:{},ck:{}};
+try{const s=JSON.parse(localStorage.getItem('exp6lesson')||'null');if(s){LS.i=s.i||0;LS.ck=s.ck||{}}}catch(e){}
+function saveLS(){try{localStorage.setItem('exp6lesson',JSON.stringify({i:LS.i,ck:LS.ck}))}catch(e){}}
+const RS=(ang,placed,pos,slid)=>({rp:{ang,placed,pos,slid},hl:''});
+const LES=[
+{h:['Today: one angle tells you the friction','اليوم: زاوية وحدة تعطيك الاحتكاك'],b:[`<ol class="big"><li>Put a wooden block on a wooden board.</li><li>Tilt the board <b>slowly</b> until the block <b>just</b> starts to slide.</li><li>Read that angle θ → <b>μs = tan θ</b>.</li></ol>`,`<ol class="big"><li>حط قالب خشب على لوح خشب.</li><li>ميّل اللوح <b>شوي شوي</b> لين القالب <b>بالكاد</b> يبدأ ينزلق.</li><li>اقرأ هالزاوية θ ← <b>μs = tan θ</b>.</li></ol>`],v:()=>`<figure class="inst"><svg viewBox="0 0 720 360">${rampSVG(RS(24,true,1,false))}</svg></figure>`},
+{h:['What is static friction?','وش هو الاحتكاك السكوني؟'],b:[`<ul class="big"><li>Friction <b>resists</b> sliding.</li><li><b>Static</b> = while the block is still not moving.</li><li>It grows until a maximum: <b>fs = μs N</b>.</li><li>μs has <b>no unit</b>.</li></ul>`,`<ul class="big"><li>الاحتكاك <b>يقاوم</b> الانزلاق.</li><li><b>السكوني</b> = والقالب لسّه ما تحرّك.</li><li>يكبر لين يوصل حدّه الأقصى: <b>fs = μs N</b>.</li><li>μs <b>ما لها وحدة</b>.</li></ul>`]},
+{h:['The forces on the ramp','القوى على المنحدر'],b:[`<ul class="big"><li>Weight <b>mg</b> splits into two parts:</li><li><b>mg sinθ</b> pulls the block down the ramp.</li><li><b>mg cosθ</b> presses into the board → <b>N = mg cosθ</b>.</li><li>Friction <b>fs</b> holds it up the ramp.</li></ul>`,`<ul class="big"><li>الوزن <b>mg</b> ينقسم جزئين:</li><li><b>mg sinθ</b> يسحب القالب لتحت المنحدر.</li><li><b>mg cosθ</b> يضغط على اللوح ← <b>N = mg cosθ</b>.</li><li>الاحتكاك <b>fs</b> يمسكه لفوق.</li></ul>`],v:fbdSVG},
+{h:['Why μs = tan θ','ليش μs = tan θ'],b:[`<p class="big">At the moment it starts to slide, friction is at its <b>maximum</b>. Press the button for each line:</p>`,`<p class="big">لحظة ما يبدأ ينزلق، الاحتكاك يكون في <b>أقصاه</b>. اضغط الزر لكل سطر:</p>`],
+ rv:[['fs = mg sinθ (eq. 6.2-a)',F('fs = mg sinθ')+' (6.2-a)'],['fs = μs N = μs mg cosθ (eq. 6.3)',F('fs = μs mg cosθ')+' (6.3)'],['μs mg cosθ = mg sinθ',F('μs mg cosθ = mg sinθ')],['μs = sinθ ÷ cosθ = tanθ (eq. 6.4) ✓',F('μs = sinθ ÷ cosθ = tanθ')+' (6.4) ✓']],
+ quiz:{q:['Does the mass of the block change θ?','هل كتلة القالب تغيّر θ؟'],o:['Yes','No'],ok:1,why:['m cancels on both sides — only μs decides θ.','m تنحذف من الطرفين — μs بس هو اللي يحدد θ.']}},
+{h:['The apparatus','الأدوات'],b:[`<ul class="big"><li><b>Wooden block</b> — the thing that slides.</li><li><b>Flat board</b> — the ramp.</li><li><b>Balance</b> — mass m.</li><li><b>Protractor</b> — angle θ.</li></ul>`,`<ul class="big"><li><b>Wooden block</b> — اللي ينزلق.</li><li><b>Flat board</b> — المنحدر.</li><li><b>Balance</b> — الكتلة m.</li><li><b>Protractor</b> — الزاوية θ.</li></ul>`],
+ v:()=>`<div class="mission">${['block','board','balance','prot'].map(id=>`<div class="mi">${PIC[id]}<div style="font-size:14px">${APP.find(a=>a.id===id).name}</div></div>`).join('')}</div>`,
+ quiz:{q:['Which tool measures θ?','أي أداة تقيس θ؟'],o:['Balance','Protractor','Board'],ok:1,why:['The protractor measures angles.','المنقلة تقيس الزوايا.']}},
+{h:['Step a: weigh the block','خطوة a: وزّن القالب'],b:[`<ol class="big"><li>Empty balance → <b>TARE</b> → 0.0 g.</li><li>Block on the balance → read <b>m</b>.</li></ol>`,`<ol class="big"><li>الميزان فاضي ← <b>TARE</b> ← 0.0 g.</li><li>القالب على الميزان ← اقرأ <b>m</b>.</li></ol>`],v:()=>`<figure class="inst"><svg viewBox="0 0 600 250">${balanceSVG({bal:{tared:true,off:0,on:true},sim:{m0:212.4}})}</svg></figure>`},
+{h:['Step b: raise it SLOWLY','خطوة b: ارفعه ببطء'],b:[`<ul class="big"><li>Block on the board while it is <b>flat</b>.</li><li>Raise quickly to about 15°, then <b>slowly</b>.</li><li>Stop the moment it starts to slide.</li></ul><p class="warn">⚠ Too fast = you pass the angle and read a number that is too big.</p>`,`<ul class="big"><li>حط القالب واللوح <b>أفقي</b>.</li><li>ارفع بسرعة لحوالي 15°، بعدين <b>ببطء</b>.</li><li>وقّف أول ما يبدأ ينزلق.</li></ul><p class="warn">⚠ بسرعة = تتعدّى الزاوية وتقرأ رقم أكبر من الصح.</p>`],
+ v:()=>`<div class="pair"><figure class="inst"><svg viewBox="0 0 720 360">${rampSVG(RS(0,true,1,false))}</svg><figcaption>θ = 0°</figcaption></figure><figure class="inst"><svg viewBox="0 0 720 360">${rampSVG(RS(24.5,true,0,true))}</svg><figcaption>θ = 24.5°</figcaption></figure></div>`},
+{h:['Step c: read θ, repeat 3 times','خطوة c: اقرأ θ، وكرّر 3 مرات'],b:[`<ul class="big"><li>Read the protractor where the board crosses it.</li><li>Lower the board, block back, repeat → <b>θ1, θ2, θ3</b>.</li></ul>`,`<ul class="big"><li>اقرأ المنقلة عند خط اللوح.</li><li>نزّل اللوح، رجّع القالب، وعيد ← <b>θ1, θ2, θ3</b>.</li></ul>`],v:()=>`<figure class="inst"><svg viewBox="0 0 600 120">${protZoom(24.5)}</svg><figcaption>24.5°</figcaption></figure>`},
+{h:['Step d: the maths','خطوة d: الحساب'],b:[`<p class="big">Calculator in <b>DEG</b>. One line at a time:</p>`,`<p class="big">الآلة الحاسبة على <b>DEG</b>. سطر سطر:</p>`],
+ rv:[['Mean θ = (24.5 + 25.0 + 24.0) ÷ 3 = 24.5°',F('mean θ = (24.5 + 25.0 + 24.0) ÷ 3 = 24.5°')],['μs = tan 24.5° = 0.456 (no unit)',F('μs = tan 24.5° = 0.456')+' (بلا وحدة)'],['m = 212.4 g = 0.2124 kg',F('m = 212.4 g = 0.2124 kg')],['fs = m g sinθ = 0.2124 × 9.8 × sin 24.5° = 0.86 N',F('fs = 0.2124 × 9.8 × sin 24.5° = 0.86 N')]],
+ quiz:{q:['What is the unit of fs?','وش وحدة fs؟'],o:['N','kg','no unit'],ok:0,why:['fs is a force → newton (N). μs has no unit.','fs قوة ← نيوتن (N). و μs بلا وحدة.']}},
+{h:['What does μs depend on? (Q4)','μs يعتمد على إيش؟ (سؤال 4)'],b:[`<ul class="big"><li>✓ The <b>materials</b> of the two surfaces.</li><li>✓ Their <b>condition</b>: rough/smooth, clean, wet/dry.</li><li>✗ NOT the mass, the area, the angle or the speed.</li></ul>`,`<ul class="big"><li>✓ <b>مادة</b> السطحين.</li><li>✓ <b>حالتهم</b>: خشن/ناعم، نظيف، رطب/جاف.</li><li>✗ مو الكتلة ولا المساحة ولا الزاوية ولا السرعة.</li></ul>`],
+ quiz:{q:['You put a heavier block of the same wood. μs…','حطيت قالب أثقل من نفس الخشب. μs…'],o:['increases','stays the same','decreases'],ok:1,why:['Same surfaces → same μs.','نفس السطوح ← نفس μs.']}},
+{h:['Sources of error — 3 types','مصادر الخطأ — 3 أنواع'],b:[`<ul class="big"><li><b>Personal</b> = from <b>you</b>: careless reading, recording, calculating.</li><li><b>Systematic</b> = from the <b>instrument or method</b>: always the same way.</li><li><b>Random</b> = <b>unpredictable</b>: sometimes up, sometimes down.</li></ul>`,`<ul class="big"><li><b>Personal</b> (شخصي) = <b>منك</b>: قراءة أو تسجيل أو حساب بإهمال.</li><li><b>Systematic</b> (منتظم) = من <b>الأداة أو الطريقة</b>: دائماً بنفس الاتجاه.</li><li><b>Random</b> (عشوائي) = <b>ما تتوقعه</b>: مرة فوق ومرة تحت.</li></ul>`],
+ v:()=>`<div class="tri">${['P','S','R'].map(c=>`<div class="mi"><div>${esc(L2(CATL[c]))}</div><ul>${ERRS.filter(x=>x.c===c).map(x=>`<li>${esc(L2(x.s))}</li>`).join('')}</ul></div>`).join('')}</div>`,
+ quiz:{q:['Raising the board too fast is which type?','رفع اللوح بسرعة من أي نوع؟'],o:['Personal','Systematic','Random'],ok:0,why:['It is how the person does the step.','هو طريقة الشخص في الخطوة.']}},
+{h:['Your exam checklist','قائمة الامتحان حقّتك'],b:[`<p class="big">Tick each one when you can do it without looking.</p>`,`<p class="big">علّم على كل وحدة لما تقدر تسويها بدون ما تشوف.</p>`],
+ ck:[['Write the purpose','اكتب الهدف (Purpose)'],['Pick the 4 items','اختر الأدوات الأربع'],['TARE, weigh the block, write m','صفّر، وزّن القالب، اكتب m'],['Block on the flat board','القالب على اللوح وهو أفقي'],['Raise slowly near the end; stop when it slides','ارفع ببطء في الأخير؛ ووقّف لما ينزلق'],['Read θ; repeat 3 times','اقرأ θ؛ وكرّر 3 مرات'],['Mean θ; μs = tanθ (DEG mode, no unit)','متوسط θ؛ μs = tanθ (وضع DEG، بلا وحدة)'],['fs = m g sinθ with m in kg → N','fs = m g sinθ و m بالـ kg ← N'],['μs depends on materials + surface condition','μs يعتمد على المادة + حالة السطح'],['Sort sources of error: Personal / Systematic / Random','صنّف مصادر الخطأ: Personal / Systematic / Random']]}];
+function lessonHTML(){const n=LES.length,i=LS.i,c=LES[i];let side='',txt=L2(c.b);if(c.v)side+=c.v();
+ if(c.rv){const k=LS.r[i]||0;side+=`<ol class="rv">${c.rv.slice(0,k).map(l=>`<li>${L2(l)}</li>`).join('')}</ol>${k<c.rv.length?`<div class="btns"><button class="go" data-a="lreveal">${esc(t('reveal'))} (${k+1}/${c.rv.length})</button></div>`:''}`}
+ if(c.quiz){const q=c.quiz,pk=LS.q[i];txt+=`<div class="quiz"><p class="tag">${esc(t('qcheck'))}</p><p class="q">${esc(L2(q.q))}</p><div class="btns" dir="ltr">${q.o.map((o,j)=>`<button class="${pk===j?(j===q.ok?'okb':'nob'):''}" data-a="lq" data-v="${j}">${o}</button>`).join('')}</div>${pk!=null?(pk===q.ok?`<p class="okt">✓ ${esc(L2(q.why))}</p>`:`<p class="not">✗ ${esc(t('tryagain'))}</p>`):''}</div>`}
+ if(c.ck)txt+=`<div class="errs">${c.ck.map((x,j)=>`<label><input type="checkbox" data-k="lk${j}" ${LS.ck['lk'+j]?'checked':''}>${esc(L2(x))}</label>`).join('')}</div>`;
+ const last=i===n-1;return `<div class="lhead"><span class="tag">${esc(t('lcount',i+1,n))}</span><div class="pbar"><i style="width:${(i+1)/n*100}%"></i></div></div><div class="ldots">${LES.map((x,j)=>`<button class="dot ${j===i?'on':j<i?'d':''}" data-a="lgo" data-v="${j}" aria-label="${j+1}"></button>`).join('')}</div>
+ <article class="lcard"><h2>${esc(L2(c.h))}</h2><div class="l2"><div class="ltext">${txt}</div><div class="lvis">${side}</div></div></article>
+ <div class="btns lnav"><button data-a="lprev" ${i===0?'disabled':''}>${esc(t('lback'))}</button>${last?`<button class="go" data-a="tab" data-v="demo">${esc(t('ldemo'))}</button><button class="go" data-a="tab" data-v="guided">${esc(t('lguided'))}</button>`:`<button class="go" data-a="lnext">${esc(t('lnext'))}</button>`}</div>`}
+function renderLesson(){LS.i=clamp(LS.i,0,LES.length-1);$('#lesson').innerHTML=lessonHTML();saveLS()}
+function lgoto(i){LS.i=i;renderLesson();$('#lesson').scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'})}
+Object.assign(A,{lnext(){if(LS.i<LES.length-1)lgoto(LS.i+1)},lprev(){if(LS.i>0)lgoto(LS.i-1)},lgo(v){lgoto(+v)},lq(v){LS.q[LS.i]=+v;renderLesson()},lreveal(){LS.r[LS.i]=(LS.r[LS.i]||0)+1;renderLesson()}});
+
+/* ---------- language & events ---------- */
+function applyLang(){const h=document.documentElement;h.lang=LANG;h.dir=LANG==='ar'?'rtl':'ltr';renderLesson()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(!f)return;if(S&&S.mode==='demo'&&!['tab','restart','dnext','close','lang'].includes(b.dataset.a)&&!$('#lab').hidden){info(['demoGuard']);return}f(b.dataset.v,b)});
+const onInput=e=>{const el=e.target,k=el.dataset&&el.dataset.k;if(k&&k.startsWith('lk')){LS.ck[k]=el.checked;saveLS();return}if(!k||!S)return;S.inp[k]=el.type==='checkbox'?(el.checked?'1':''):el.value;applyGlow()};
+document.addEventListener('input',onInput);document.addEventListener('change',onInput);
+document.addEventListener('keydown',e=>{if($('#learn').hidden||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;const r=LANG==='ar';if(e.key===(r?'ArrowLeft':'ArrowRight'))A.lnext();else if(e.key===(r?'ArrowRight':'ArrowLeft'))A.lprev()});
+applyLang();newRun('guided');
+}
+</script>
+</body>
+</html>

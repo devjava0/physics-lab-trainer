@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exp 1 Measurements Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient lab instructor — plain words, practical, encouraging, exact about numbers
+   IDEA: the student's own lab manual, highlighted in yellow, lying open on a black epoxy lab bench
+   PICTURE: the working instruments themselves — vernier caliper, micrometer, ruler, wooden disk — large, with magnified scales
+   COLOUR and TYPE: white paper, bench black #1b1f22, highlighter yellow #ffe14a, brushed steel; Source Sans 3 / IBM Plex Sans Arabic + IBM Plex Mono for readings
+   LAYOUT: bench band with mode tabs; instrument stage + data tables/procedure side column; stacks below 960px; full RTL in Arabic */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15181b,#e8eaec);--mut:light-dark(#596068,#9ba3ab);--line:light-dark(#dde1e5,#2c3136);--card:light-dark(#f3f4f5,#1a1d20);--bench:#1b1f22;--hi:#ffe14a;--ok:light-dark(#137a43,#57c98c);--no:light-dark(#c42d1e,#ff8070)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html[lang=ar] [data-l=en],html:not([lang=ar]) [data-l=ar]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Sans 3","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--bench);color:#eef0f2;padding:clamp(22px,3.5vw,44px) max(5vw,16px) 0}
+.top .in{max-width:1320px;margin:0 auto}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.kick{font-size:14px;color:#aab2b9;margin:0}
+.langb{background:var(--hi);color:#15181b;border:0;font-weight:700;border-radius:999px;padding:8px 18px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h1 mark{background:linear-gradient(transparent 14%,var(--hi) 14%,var(--hi) 90%,transparent 90%);color:#15181b;padding:0 .12em}
+.aim{max-width:68ch;color:#cdd3d8;margin:0 0 12px;font-size:17px}
+.badge{display:inline-block;font-size:13px;border:1px solid #4a5258;border-radius:999px;padding:3px 12px;color:#dde2e6}
+.tabs{display:flex;gap:4px;margin-top:22px;overflow-x:auto}
+.tabs button{background:transparent;color:#cfd5da;border:0;border-radius:12px 12px 0 0;padding:12px 18px;font-weight:700;font-size:16px;min-height:46px;cursor:pointer;flex:none}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+main{padding:clamp(18px,3vw,36px) max(5vw,16px) 64px;max-width:1320px;margin:0 auto}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:28px 0 10px;text-wrap:balance}
+h2.st{margin-top:6px}
+h3{font-size:19px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--mut)}
+button:disabled{opacity:.45;cursor:default}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+input,select{font:16px "IBM Plex Mono",monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+input[inputmode]{direction:ltr;text-align:left}
+input[type=range]{direction:ltr;padding:0}
+select{font-family:"Source Sans 3","IBM Plex Sans Arabic",sans-serif}
+input:disabled{background:var(--card)}
+svg{direction:ltr}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;margin:12px 0}
+.fields label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.fields label.tb input{background:color-mix(in srgb,var(--hi) 35%,var(--bg))}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+@media(max-width:960px){.lab{grid-template-columns:minmax(0,1fr)}}
+.side{display:grid;gap:18px}
+@media(min-width:961px){.side{position:sticky;top:12px}}
+.mb{background:var(--card);border-radius:14px;padding:14px 16px;border-inline-start:6px solid var(--hi)}
+.mb.exam{border-inline-start-color:var(--ink)}
+.tag{font-size:13px;font-weight:700;color:var(--mut);margin:0 0 4px}
+.say{font-size:17px;margin:0}
+.hint{margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--hi) 28%,var(--bg))}
+#fb{margin:12px 0;min-height:10px}
+#fb p{display:flex;gap:10px;align-items:flex-start;margin:0 0 6px;padding:8px 12px;border-radius:10px;background:var(--card)}
+#fb p span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+#fb p.ok span{background:var(--ok)}#fb p.no span{background:var(--no)}#fb p.nt span{background:var(--mut)}
+#fb p.no{outline:1px solid color-mix(in srgb,var(--no) 45%,transparent)}
+figure.inst{margin:0 0 10px;background:var(--card);border-radius:14px;padding:10px}
+figure.inst svg{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+svg.drag{touch-action:none}
+.svgt{fill:var(--ink);font-family:"Source Sans 3","IBM Plex Sans Arabic",sans-serif}
+.hl{filter:drop-shadow(0 0 5px #ffe14a) drop-shadow(0 0 2px #ffe14a)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{text-align:start;padding:12px 14px}
+.opt.good{border:2px solid var(--ok)}.opt.bad{border:2px solid var(--no)}.opt.pick{border:2px solid var(--ink)}
+.choice,.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.pick{display:grid;gap:4px;justify-items:center;text-align:center;font-weight:600;padding:10px}
+.pick .pic svg{width:120px;height:70px}
+.pick.on{border:2px solid var(--ink);background:color-mix(in srgb,var(--hi) 40%,var(--card))}
+.idc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.idc .card{background:var(--card);border-radius:14px;padding:12px;display:grid;gap:8px}
+.idc svg{width:100%;height:90px}
+.errs label{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--card);margin-bottom:6px;min-height:44px;cursor:pointer}
+.errs input{width:22px;height:22px;min-height:0;flex:none}
+.sl{margin:0;padding-inline-start:22px;font-size:14px}
+.sl li{padding:2px 0;color:var(--mut)}
+.sl li.d{color:var(--ok)}
+.sl li.c{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--hi) 45%,transparent);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:start;font-weight:700;margin-bottom:6px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:start}
+th{background:var(--card);font-size:14px}
+td.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap;direction:ltr}
+td.act{background:var(--hi);color:#15181b}
+tr.off td{opacity:.35}
+tr.mean td{font-weight:700}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.q{font-weight:700;font-size:17px}
+.rec{font-weight:600}
+#rep{position:fixed;inset:0;background:rgba(10,12,14,.62);display:grid;place-items:center;padding:16px;z-index:9}
+#rep[hidden]{display:none}
+.rc{background:var(--bg);border-radius:18px;max-width:820px;width:100%;max-height:92vh;overflow:auto;padding:clamp(18px,3vw,32px)}
+.score{font:800 clamp(52px,9vw,84px)/1 "Source Sans 3",sans-serif;direction:ltr;text-align:start}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.bar .t{height:10px;background:var(--card);border-radius:5px;overflow:hidden;margin-top:3px}
+.bar .t i{display:block;height:100%;background:var(--ink)}
+.bar b{text-align:end;font-family:"IBM Plex Mono",monospace;font-size:14px;direction:ltr}
+.verdict{padding:12px 14px;border-radius:12px;font-weight:700;margin:14px 0}
+.good-l li{color:var(--ok)}.bad-l li{color:var(--no)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lgrid .card{background:var(--card);border-radius:14px;padding:12px}
+.lgrid svg{width:100%;height:100px}
+.lgrid h4{margin:6px 0 2px;font-size:17px}
+.f{font-family:"IBM Plex Mono",monospace;font-size:15px;direction:ltr;unicode-bidi:isolate}
+.note{border-inline-start:6px solid var(--hi);background:var(--card);padding:12px 14px;border-radius:10px;margin:12px 0}
+.walk{padding-inline-start:22px}.walk li{margin-bottom:8px}
+.scroll{overflow-x:auto}
+.defs{display:grid;gap:6px;margin:0 0 12px}.def{margin:0;padding:8px 12px;border-radius:10px;background:var(--card);font-size:15px}
+.erow{background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px;border:2px solid transparent}.erow p{margin:0 0 8px}.erow.okr{border-color:var(--ok)}.erow.nor{border-color:var(--no)}
+.seg3{display:flex;flex-wrap:wrap;gap:6px}.seg3 button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tri .mi{font-size:16px;text-align:start}.tri ul{margin:6px 0 0;padding-inline-start:18px;font-weight:400;font-size:15px}
+
+#lesson{max-width:1120px}
+.lhead{display:flex;align-items:center;gap:12px;margin-bottom:8px}.lhead .tag{margin:0;white-space:nowrap}
+.pbar{flex:1;height:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--hi);transition:width .3s}
+#lesson .pbar{background:var(--card)}
+.ldots{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.dot{width:22px;height:22px;min-height:0;padding:0;border-radius:50%;background:var(--line);border:0}.dot.d{background:var(--ok)}.dot.on{background:var(--hi);outline:2px solid var(--ink)}
+.lcard{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,32px);border-inline-start:8px solid var(--hi)}
+.lcard h2{margin-top:0}
+.l2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:start}
+@media(max-width:820px){.l2{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:19px;line-height:1.85}.big li{margin-bottom:8px}
+.key{font:600 19px/1.5 "IBM Plex Mono",monospace;background:color-mix(in srgb,var(--hi) 45%,var(--bg));color:var(--ink);display:table;padding:6px 14px;border-radius:10px;margin:6px 0;unicode-bidi:plaintext}
+.warn{background:color-mix(in srgb,var(--no) 14%,var(--bg));padding:10px 14px;border-radius:10px;font-weight:600}
+.lvis svg{width:100%;height:auto;display:block}
+.lvis figure.inst,.lvis .mi{background:var(--bg)}
+.mission{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.mi{border-radius:14px;padding:12px;text-align:center;font-size:20px;font-weight:700}.mi svg{height:80px}
+.cl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.okc{color:var(--ok);font-weight:700;text-align:center}.noc{color:var(--no);font-weight:700;text-align:center}
+.rv{font:17px/1.9 "IBM Plex Mono",monospace;padding-inline-start:24px}.rv li{unicode-bidi:plaintext;margin-bottom:4px}
+.quiz,.prac{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.okb{border:2px solid var(--ok)!important}.nob{border:2px solid var(--no)!important}
+.okt{color:var(--ok);font-weight:700}.not{color:var(--no);font-weight:700}
+.ref{margin-top:40px;border-top:1px solid var(--line);padding-top:8px}
+.ref summary{font-weight:700;font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.lnav{margin-top:16px}.lnav button{min-width:130px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:14px;padding:4px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.chip.d{color:var(--ok);border-color:var(--ok)}.chip.c{background:var(--hi);color:#15181b;border-color:var(--hi);font-weight:700}
+.mb .say{font-size:19px;font-weight:600}
+.whyb{background:transparent;border:1px dashed var(--mut);min-height:36px;padding:4px 12px;font-size:14px}
+.why{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--bg)}
+.glow{outline:3px solid var(--hi)!important;outline-offset:3px;box-shadow:0 0 0 8px color-mix(in srgb,var(--hi) 35%,transparent)!important;border-radius:10px}
+@media(prefers-reduced-motion:no-preference){.glow{animation:glw 1.3s ease-in-out infinite}@keyframes glw{50%{box-shadow:0 0 0 2px color-mix(in srgb,var(--hi) 20%,transparent)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset=".55" stop-color="#c3c9ce"/><stop offset="1" stop-color="#9aa2a9"/></linearGradient>
+<linearGradient id="th" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f979e"/><stop offset=".45" stop-color="#e6e9ec"/><stop offset="1" stop-color="#8a9299"/></linearGradient>
+<radialGradient id="wood" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#e2b07a"/><stop offset="1" stop-color="#a86d38"/></radialGradient>
+<radialGradient id="ball" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#c8ced3"/><stop offset="1" stop-color="#5e666d"/></radialGradient>
+</defs></svg>
+
+<header class="top"><div class="in">
+<div class="toprow"><p class="kick">Experimental Lab Physics 281 · <span data-l="en">Practical exam trainer</span><span data-l="ar">مدرّب الامتحان العملي</span></p>
+<button class="langb" data-a="lang" lang="ar"><span data-l="en">العربية</span><span data-l="ar">English</span></button></div>
+<h1 dir="ltr" style="text-align:start">Experiment # 1 · <mark>Measurements</mark></h1>
+<p class="aim"><b><span data-l="en">Aim:</span><span data-l="ar">الهدف (Aim):</span></b> <span dir="ltr">to use the measurement tools like vernier caliper and micrometer to measure π and the volume of a small sphere.</span></p>
+<span class="badge"><span data-l="en">All readings here are simulated — they are not real laboratory readings</span><span data-l="ar">جميع القراءات هنا محاكاة — وليست قراءات مختبر حقيقية</span></span>
+<nav class="tabs" role="tablist">
+<button role="tab" data-a="tab" data-v="learn" aria-selected="true"><span data-l="en">1 · Start here</span><span data-l="ar">1 · ابدأ هنا (الشرح)</span></button>
+<button role="tab" data-a="tab" data-v="demo" aria-selected="false"><span data-l="en">2 · Demonstration</span><span data-l="ar">2 · عرض توضيحي</span></button>
+<button role="tab" data-a="tab" data-v="guided" aria-selected="false"><span data-l="en">3 · Guided practice</span><span data-l="ar">3 · تدريب موجّه</span></button>
+<button role="tab" data-a="tab" data-v="exam" aria-selected="false"><span data-l="en">4 · Practical exam</span><span data-l="ar">4 · الامتحان العملي</span></button>
+</nav></div></header>
+
+<main>
+<section id="learn">
+<div id="lesson"></div>
+<details class="ref"><summary><span data-l="en">Full reference — everything on one page</span><span data-l="ar">المرجع الكامل — كل شيء في صفحة وحدة</span></summary>
+<h2><span data-l="en">What you need, what it does, and how to read it</span><span data-l="ar">ما تحتاجه، ووظيفة كل أداة، وكيف تقرؤها</span></h2>
+<div class="lgrid" id="appcards"></div>
+<p class="mut"><span data-l="en">The manual does not print least counts. The values shown are the standard ones for these instruments — check the numbers engraved on your lab's own instruments.</span><span data-l="ar">الدليل لا يذكر أصغر قراءة (Least count) للأدوات. القيم المعروضة هي القيم المعتادة لهذه الأدوات — تأكّد من الأرقام المحفورة على أدوات مختبرك.</span></p>
+
+<h2><span data-l="en">The two instruments you must be able to read</span><span data-l="ar">الأداتان اللتان يجب أن تتقن قراءتهما</span></h2>
+<div class="pair">
+<figure class="inst"><svg id="lv" viewBox="0 0 640 310"></svg><figcaption><span data-l="en">Vernier caliper: the disk goes between the lower (outside) jaws. Loosen the lock screw to slide the jaw.</span><span data-l="ar">Vernier caliper: يوضع القرص بين الفكّين السفليين (الخارجيين). فُكّ برغي القفل (Lock screw) لتحريك الفك.</span></figcaption></figure>
+<figure class="inst"><svg id="lm" viewBox="0 0 640 260"></svg><figcaption><span data-l="en">Micrometer: the sphere goes between anvil and spindle. Always make the final contact with the ratchet.</span><span data-l="ar">Micrometer: توضع الكرة بين الـ Anvil والـ Spindle. اجعل التلامس النهائي دائماً بالـ Ratchet.</span></figcaption></figure>
+</div>
+<div class="pair">
+<div><figure class="inst"><svg id="lz1" viewBox="0 0 600 170"></svg><figcaption><span data-l="en">Example vernier reading</span><span data-l="ar">مثال على قراءة الورنية</span></figcaption></figure>
+<p data-l="en"><b>Main scale reading (MSR)</b> = last mm line to the left of the vernier 0 = 72 mm = <b>7.2 cm</b>. <b>Coinciding division</b>: vernier line <b>3</b> makes a straight line with a main-scale line. <span class="f">d = MSR + n × 0.01 cm = 7.2 + 3 × 0.01 = 7.23 cm</span></p>
+<p data-l="ar"><b>قراءة المقياس الرئيسي (MSR)</b> = آخر خط mm يسار صفر الورنية = 72 mm = <b>7.2 cm</b>. <b>القسم المنطبق</b>: خط الورنية رقم <b>3</b> ينطبق تماماً على خط من المقياس الرئيسي. <span class="f">d = MSR + n × 0.01 cm = 7.2 + 3 × 0.01 = 7.23 cm</span></p></div>
+<div><figure class="inst"><svg id="lz2" viewBox="0 0 600 180"></svg><figcaption><span data-l="en">Example micrometer reading</span><span data-l="ar">مثال على قراءة الميكرومتر</span></figcaption></figure>
+<p data-l="en"><b>Sleeve</b>: last mm line above the line is 15, and a half-mm line below is visible after it → <b>15.5 mm</b>. <b>Thimble</b>: division <b>37</b> sits on the line. <span class="f">d = 15.5 + 37 × 0.01 = 15.87 mm = 1.587 cm</span></p>
+<p data-l="ar"><b>الـ Sleeve</b>: آخر خط mm فوق الخط هو 15، ويظهر بعده خط نصف ملّيمتر تحت الخط ← <b>15.5 mm</b>. <b>الـ Thimble</b>: القسم <b>37</b> يقع على الخط. <span class="f">d = 15.5 + 37 × 0.01 = 15.87 mm = 1.587 cm</span></p></div>
+</div>
+
+<h2><span data-l="en">Formulas, symbols and units</span><span data-l="ar">القوانين والرموز والوحدات</span></h2>
+<div class="scroll"><table>
+<thead><tr><th><span data-l="en">Quantity</span><span data-l="ar">الكمية</span></th><th><span data-l="en">Formula</span><span data-l="ar">القانون</span></th><th><span data-l="en">Unit</span><span data-l="ar">الوحدة</span></th></tr></thead>
+<tbody>
+<tr><td><span data-l="en">Circumference of disk (eq. 1.1)</span><span data-l="ar">محيط القرص (معادلة 1.1)</span></td><td class="f">C = π d</td><td>cm</td></tr>
+<tr><td><span data-l="en">π from the disk (eq. 1.2) — C is the tape length L</span><span data-l="ar">π من القرص (معادلة 1.2) — C هو طول الشريط L</span></td><td class="f">π = C / d = L̄ / d̄</td><td><span data-l="en">no unit</span><span data-l="ar">بلا وحدة</span></td></tr>
+<tr><td><span data-l="en">Mean value</span><span data-l="ar">المتوسط (Mean value)</span></td><td class="f">x̄ = (x₁ + x₂ + … + x_N) / N</td><td><span data-l="en">same as x</span><span data-l="ar">نفس وحدة x</span></td></tr>
+<tr><td><span data-l="en">Absolute error (accepted π = 3.14)</span><span data-l="ar">الخطأ المطلق (القيمة المقبولة π = 3.14)</span></td><td class="f">E = |x̄ − A|</td><td><span data-l="en">no unit for π</span><span data-l="ar">بلا وحدة لـ π</span></td></tr>
+<tr><td><span data-l="en">Fractional error</span><span data-l="ar">الخطأ النسبي (Fractional error)</span></td><td class="f">E / A</td><td><span data-l="en">no unit</span><span data-l="ar">بلا وحدة</span></td></tr>
+<tr><td><span data-l="en">Percentage error</span><span data-l="ar">الخطأ المئوي (Percentage error)</span></td><td class="f">(E / A) × 100 %</td><td>%</td></tr>
+<tr><td><span data-l="en">Volume of sphere (eq. 1.3)</span><span data-l="ar">حجم الكرة (معادلة 1.3)</span></td><td class="f">V = (4/3) π (d/2)³ = (2/3) π d³</td><td>cm³</td></tr>
+</tbody></table></div>
+
+<h2><span data-l="en">Step by step: how you do it in the real lab</span><span data-l="ar">خطوة بخطوة: كيف تجريها في المختبر الحقيقي</span></h2>
+<ol class="walk" data-l="en">
+<li><b>Instruments you need:</b> vernier caliper, micrometer, ruler, wooden disk, a small sphere and paper tape.</li>
+<li><b>Identify them:</b> the vernier caliper has a long steel beam with a cm scale and a sliding jaw that carries a short 10-division scale. The micrometer has a C-shaped frame, a barrel (sleeve) with a line on it, a rotating thimble with 50 divisions and a small ratchet knob at the end. The ruler is a flat 30 cm scale with mm lines.</li>
+<li><b>Arrange the apparatus:</b> disk flat on the bench, tape next to it, ruler flat with its 0 end free. Keep the caliper and micrometer closed until you need them.</li>
+<li><b>Adjust the instruments:</b> there is nothing to connect or switch on in this experiment. Before measuring, check the <b>zero error</b>: close the caliper jaws (vernier 0 must sit on main 0) and close the micrometer with the ratchet (thimble 0 must sit on the sleeve line).</li>
+<li><b>Start:</b> hold the start of the tape on the edge of the disk and wrap it <b>once</b>, tight and flat, until the end meets the start. Make a pen mark there.</li>
+<li><b>Measure:</b> lay the tape straight on the ruler with its start on 0 and read the mark with your eye directly above it (no parallax). Put the disk between the caliper's outside jaws across its widest part, close gently, lock, read. Rotate the disk and repeat 3 times. For the sphere: open the micrometer, place the sphere, turn the thimble until almost touching, finish with the ratchet until it clicks, lock, read. Repeat 3 times.</li>
+<li><b>Record:</b> Table 1: L (cm) and d (cm) for each trial. Table 2: sphere d in <b>cm</b> (micrometer gives mm → divide by 10).</li>
+<li><b>Apply the formulas:</b> work out the means, then π = L̄ / d̄; E = |π − 3.14|; fractional error = E / 3.14; percentage = × 100 %. Then V = (2/3) π d̄³ (eq. 1.3).</li>
+<li><b>Final result, worked example:</b> L̄ = 22.0 cm, d̄ = 7.01 cm → π = 3.138. E = 0.002, fractional = 0.0006, percentage = 0.06 %. Sphere d̄ = 1.588 cm → V = (2/3) × 3.14 × 1.588³ ≈ 8.38 cm³.</li>
+<li><b>Units:</b> L and d in cm · π has no unit · fractional error has no unit · percentage error in % · V in cm³.</li>
+</ol>
+<ol class="walk" data-l="ar">
+<li><b>الأدوات التي تحتاجها:</b> Vernier caliper و Micrometer و Ruler و Wooden disk و Small sphere و Paper tape.</li>
+<li><b>كيف تتعرّف عليها:</b> الـ Vernier caliper له ساق فولاذية طويلة عليها مقياس بالـ cm، وفك منزلق يحمل مقياساً قصيراً من 10 أقسام. الـ Micrometer له إطار على شكل حرف C، وأسطوانة (Sleeve) عليها خط، و Thimble دوّار عليه 50 قسماً، ومقبض صغير في النهاية هو الـ Ratchet. الـ Ruler مقياس مسطّح طوله 30 cm عليه خطوط mm.</li>
+<li><b>ترتيب الأدوات:</b> القرص مسطّح على الطاولة، والشريط بجانبه، والمسطرة مسطّحة وطرف الصفر فيها حرّ. أبقِ الـ Vernier والـ Micrometer مغلقين حتى تحتاجهما.</li>
+<li><b>ضبط الأدوات:</b> لا يوجد في هذه التجربة شيء يُوصَل أو يُشغَّل. قبل القياس افحص <b>الخطأ الصفري (Zero error)</b>: أغلق فكّي الـ Vernier (يجب أن ينطبق صفر الورنية على الصفر الرئيسي)، وأغلق الـ Micrometer بالـ Ratchet (يجب أن يقع صفر الـ Thimble على خط الـ Sleeve).</li>
+<li><b>البدء:</b> ثبّت بداية الشريط على حافة القرص ولُفّه <b>مرة واحدة</b> مشدوداً ومستوياً حتى تلتقي نهايته ببدايته. ضع علامة بالقلم هناك.</li>
+<li><b>القياس:</b> ضع الشريط مستقيماً على المسطرة وبدايته على الصفر، واقرأ العلامة وعينك فوقها مباشرة (دون اختلاف منظر Parallax). ضع القرص بين الفكّين الخارجيين للـ Vernier عبر أعرض جزء منه، وأغلق بلطف، واقفل، واقرأ. أدِر القرص وكرّر 3 مرات. للكرة: افتح الـ Micrometer، وضع الكرة، وأدِر الـ Thimble حتى يكاد يلمسها، ثم أكمل بالـ Ratchet حتى يطقطق، واقفل، واقرأ. كرّر 3 مرات.</li>
+<li><b>التسجيل:</b> Table 1: قيم L (cm) و d (cm) لكل محاولة. Table 2: قطر الكرة d بالـ <b>cm</b> (الميكرومتر يعطي mm ← اقسم على 10).</li>
+<li><b>تطبيق القوانين:</b> احسب المتوسطات، ثم <span class="f">π = L̄ / d̄</span>، و <span class="f">E = |π − 3.14|</span>، والخطأ النسبي <span class="f">= E / 3.14</span>، والخطأ المئوي <span class="f">= × 100 %</span>. ثم <span class="f">V = (2/3) π d̄³</span> (معادلة 1.3).</li>
+<li><b>النتيجة النهائية، مثال محلول:</b> <span class="f">L̄ = 22.0 cm, d̄ = 7.01 cm → π = 3.138</span>. <span class="f">E = 0.002</span>، الخطأ النسبي <span class="f">0.0006</span>، الخطأ المئوي <span class="f">0.06 %</span>. قطر الكرة <span class="f">d̄ = 1.588 cm → V = (2/3) × 3.14 × 1.588³ ≈ 8.38 cm³</span>.</li>
+<li><b>الوحدات:</b> L و d بالـ cm · π بلا وحدة · الخطأ النسبي بلا وحدة · الخطأ المئوي بالـ % · V بالـ cm³.</li>
+</ol>
+<div class="btns"><button class="go" data-a="tab" data-v="demo"><span data-l="en">Watch the demonstration ▶</span><span data-l="ar">شاهد العرض التوضيحي ◀</span></button><button data-a="tab" data-v="guided"><span data-l="en">Go to guided practice</span><span data-l="ar">انتقل إلى التدريب الموجّه</span></button></div>
+</details>
+</section>
+
+<section id="lab" hidden>
+<div class="lab">
+<div>
+<div id="modebar"></div>
+<div id="fb" aria-live="polite"></div>
+<div id="stage" class="panel"></div>
+</div>
+<aside class="side">
+<div id="tables" class="panel"></div>
+<div id="steps" class="panel"></div>
+</aside>
+</div>
+</section>
+</main>
+<div id="rep" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rd=(x,n)=>Math.round(x*10**n)/10**n;
+const num=v=>{v=String(v??'').trim().replace(',','.').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));return v===''?NaN:Number(v)};
+const near=(a,b,t)=>Number.isFinite(a)&&Math.abs(a-b)<=t+1e-9;
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VX0=90,VK=3.3,RX0=30,RK=20,MA=170,MK=6;
+const F=s=>'⁦'+s+'⁩';
+let LANG='en';
+try{if(localStorage.getItem('exp1lang')==='ar')LANG='ar'}catch(e){}
+
+/* ---------- text: [English, Arabic] ---------- */
+const TX={
+act:['Action recorded.','تم تسجيل الإجراء.'],cont:['Continue ▶','متابعة ◀'],choose:['— choose —','— اختر —'],check:['Check','تحقّق'],
+demoGuard:['This is the demonstration — press “Next step” to watch. Use Guided practice to do it yourself.','هذا عرض توضيحي — اضغط «الخطوة التالية» للمشاهدة. استخدم التدريب الموجّه لتنفّذها بنفسك.'],
+demoIntro:['Press “Start demonstration”. Each press performs one real step of the experiment on the instruments and explains it.','اضغط «ابدأ العرض». كل ضغطة تنفّذ خطوة حقيقية من التجربة على الأدوات وتشرحها.'],
+t_aim:['Objective','الهدف (Objective)'],t_ident:['Identify the instruments','تعرّف على الأدوات'],t_select:['Select the apparatus','اختر الأدوات'],t_calc1:['Part one · Calculations','الجزء الأول · الحسابات'],t_calc2:['Part two · Volume of the sphere','الجزء الثاني · حجم الكرة'],t_errors:['Sources of error','مصادر الخطأ'],t_submit:['Submit','التسليم'],
+t_L:['Part one · Trial {0} · Circumference','الجزء الأول · المحاولة {0} · المحيط'],t_D:['Part one · Trial {0} · Disk diameter','الجزء الأول · المحاولة {0} · قطر القرص'],t_S:['Part two · Trial {0} · Sphere diameter','الجزء الثاني · المحاولة {0} · قطر الكرة'],
+start:['start','البداية'],penmark:['pen mark','علامة القلم'],startmark:['start mark','علامة البداية'],
+chL:['Which instrument will you use to measure the length of the marked tape?','أي أداة ستستخدم لقياس طول الشريط المُعلَّم؟'],
+chD:['Which instrument will you use to measure the diameter of the wooden disk?','أي أداة ستستخدم لقياس قطر القرص الخشبي (Wooden disk)؟'],
+chS:['Which instrument will you use to measure the diameter of the small sphere?','أي أداة ستستخدم لقياس قطر الكرة الصغيرة (Small sphere)؟'],
+aimQ:['What is the objective (aim) of this experiment?','ما هو هدف (Aim) هذه التجربة؟'],
+identQ:['Name each instrument and choose its least count.','اختر اسم كل أداة وأصغر قراءة لها (Least count).'],
+pic:['Picture {0}','الصورة {0}'],name:['Name','الاسم'],lc:['Least count','أصغر قراءة (Least count)'],
+selQ:['Click every item this experiment needs, then put them on the bench.','اضغط على كل أداة تحتاجها هذه التجربة، ثم ضعها على طاولة المختبر.'],avail:['Available apparatus. ','الأدوات المتوفرة. '],bench:['Put on bench','ضعها على الطاولة'],
+wrCap:['Wooden disk from above. Black line = start of the tape.','القرص الخشبي من الأعلى. الخط الأسود = بداية الشريط.'],
+wzCap:['Close-up where the tape end comes back to the start mark','صورة مكبّرة لمكان التقاء نهاية الشريط بعلامة البداية'],
+wrapLbl:['Wrap the tape around the disk','لُفّ الشريط حول القرص'],unwrapL:['◀ Unwrap a little','فُكّ قليلاً'],wrapL:['Wrap a little ▶','لُفّ قليلاً'],
+markBtn:['✎ Make pen mark','✎ ضع علامة بالقلم'],layBtn:['Unwrap the tape and lay it on the ruler','فُكّ الشريط وضعه على المسطرة (Ruler)'],
+ruCap:['Ruler (cm). Drag the tape left or right, or use the buttons.','المسطرة (cm). اسحب الشريط يميناً أو يساراً، أو استخدم الأزرار.'],
+z1Cap:['Close-up: start of the tape','تكبير: بداية الشريط'],z2Cap:['Close-up: red pen mark','تكبير: علامة القلم الحمراء'],
+Lfield:['Table 1 · trial {0} · L (cm)','Table 1 · المحاولة {0} · L (cm)'],recL:['Record L','سجّل L'],
+cvCap:['Drag the sliding jaw (or use the buttons). It cannot move while the lock screw is tight.','اسحب الفك المنزلق (Sliding jaw) أو استخدم الأزرار. لا يتحرك ما دام برغي القفل (Lock screw) مشدوداً.'],
+czCap:['Magnified: main scale on top (mm lines, numbers in cm) · vernier scale below (10 divisions)','تكبير: المقياس الرئيسي (Main scale) في الأعلى (خطوط mm والأرقام بالـ cm) · مقياس الورنية (Vernier scale) في الأسفل (10 أقسام)'],
+closeMm:['◀ close {0} mm','◀ أغلق {0} mm'],openMm:['open {0} mm ▶','افتح {0} mm ▶'],
+rmDisk:['Remove disk','أخرج القرص'],placeDisk:['Place disk between jaws','ضع القرص بين الفكّين'],loosen:['Loosen lock screw','فُكّ برغي القفل'],tighten:['Tighten lock screw','اشدد برغي القفل'],
+zeroCm:['Zero error (cm)','الخطأ الصفري Zero error (cm)'],zeroMm:['Zero error (mm)','الخطأ الصفري Zero error (mm)'],recZero:['Record zero error','سجّل الخطأ الصفري'],
+msrL:['Main scale reading (cm)','قراءة المقياس الرئيسي MSR (cm)'],vnL:['Coinciding vernier division n','قسم الورنية المنطبق n'],dField:['Table 1 · trial {0} · d (cm)','Table 1 · المحاولة {0} · d (cm)'],sField:['Table 2 · trial {0} · d (cm)','Table 2 · المحاولة {0} · d (cm)'],recRead:['Record reading','سجّل القراءة'],
+mvCap:['Micrometer. Each full thimble turn moves the spindle 0.5 mm.','الميكرومتر (Micrometer). كل دورة كاملة للـ Thimble تحرّك الـ Spindle مسافة 0.5 mm.'],
+mzCap:['Magnified: sleeve (mm lines above the line, half-mm lines below) · thimble (50 divisions)','تكبير: الـ Sleeve (خطوط mm فوق الخط، وأنصاف mm تحته) · الـ Thimble (50 قسماً)'],
+th5o:['Thimble: open 5 turns','Thimble: افتح 5 دورات'],th1o:['open 1 turn','افتح دورة'],thqo:['open ¼ turn','افتح ¼ دورة'],thqc:['close ¼ turn','أغلق ¼ دورة'],th1c:['close 1 turn','أغلق دورة'],th5c:['close 5 turns','أغلق 5 دورات'],ratBtn:['Ratchet: turn to close','Ratchet: أدِر للإغلاق'],
+rmSph:['Remove sphere','أخرج الكرة'],placeSphB:['Place sphere against anvil','ضع الكرة على الـ Anvil'],relLock:['Release lock','حرّر القفل'],appLock:['Apply lock','فعّل القفل'],
+slL:['Sleeve reading (mm)','قراءة الـ Sleeve (mm)'],thL:['Thimble division','قسم الـ Thimble'],
+c1g:['Fill the mean row of Table 1, then calculate π and its errors (accepted value π = 3.14).','املأ صف المتوسط في Table 1، ثم احسب π وأخطاءها (القيمة المقبولة π = 3.14).'],c1e:['Complete Table 1 and the results for part one.','أكمل Table 1 ونتائج الجزء الأول.'],
+meanL:['Mean L','متوسط L'],meanD:['Mean d','متوسط d'],piM:['Measured π','π المقاسة'],Eabs:['Absolute error E','الخطأ المطلق E'],frL:['Fractional error','الخطأ النسبي (Fractional error)'],pcL:['Percentage error','الخطأ المئوي (Percentage error)'],frF:['Fractional error = E ÷ 3.14','الخطأ النسبي = E ÷ 3.14'],
+sub1:['Submit part one','سلّم الجزء الأول'],chkCalc:['Check calculations','تحقّق من الحسابات'],add4B:['Add a 4th trial first (Table 1 has 4 rows)','أضف محاولة رابعة أولاً (في Table 1 أربعة صفوف)'],
+c2g:['Write the π you use, the mean diameter, then V = (2/3) π d̄³ with its unit.',`اكتب قيمة π التي تستخدمها ومتوسط القطر، ثم ${F('V = (2/3) π d̄³')} مع وحدتها.`],c2e:['Complete Table 2 and find the volume of the sphere.','أكمل Table 2 وأوجد حجم الكرة.'],
+volV:['Volume V','الحجم V'],unitV:['Unit of V','وحدة V'],sub2:['Submit part two','سلّم الجزء الثاني'],
+errQ:['Tick every real source of error in this experiment.','ضع علامة على كل مصدر خطأ حقيقي في هذه التجربة.'],submitB:['Submit','تسليم'],
+s_demo:['The demonstration is complete. Open Guided practice to do it yourself.','انتهى العرض التوضيحي. افتح «التدريب الموجّه» لتنفّذها بنفسك.'],s_done:['You have finished every part. Submit to get your score out of 100 and a full report.','أنهيت جميع الأجزاء. سلّم لتحصل على درجتك من 100 وتقرير كامل.'],subExp:['Submit experiment','سلّم التجربة'],
+simNote:['Simulated readings — they change every time you restart.','قراءات محاكاة — تتغير في كل مرة تعيد فيها التجربة.'],
+examProg:['Exam progress','تقدّم الامتحان'],proc:['Procedure','خطوات العمل'],progress:['Progress {0}/{1} · mistakes so far: {2}','التقدّم {0}/{1} · الأخطاء حتى الآن: {2}'],restartB:['Restart experiment','أعد التجربة من البداية'],
+i_aim:['Choose the correct objective of this experiment.','اختر الهدف الصحيح لهذه التجربة.'],
+i_ident:['Name each instrument and choose its least count, then press Check.','اختر اسم كل أداة وأصغر قراءة لها، ثم اضغط «تحقّق».'],
+i_sel:['Click the six pieces of apparatus this experiment needs, then press “Put on bench”.','اضغط على الأدوات الست التي تحتاجها التجربة، ثم اضغط «ضعها على الطاولة».'],
+i_c1:['Fill the mean row of Table 1, then π = L̄ ÷ d̄, E = |π − 3.14|, fractional error = E ÷ 3.14, and percentage error.',`املأ صف المتوسط في Table 1، ثم احسب ${F('π = L̄ ÷ d̄')} و ${F('E = |π − 3.14|')} والخطأ النسبي ${F('= E ÷ 3.14')} والخطأ المئوي.`],
+i_c2:['Write π, the mean sphere diameter (cm), then V = (2/3) π d̄³ and choose its unit.',`اكتب π ومتوسط قطر الكرة (cm)، ثم احسب ${F('V = (2/3) π d̄³')} واختر وحدتها.`],
+i_err:['Tick every real source of error.','ضع علامة على كل مصدر خطأ حقيقي.'],i_sub:['Submit to get your score and report.','سلّم التجربة لتحصل على درجتك وتقريرك.'],
+i_L1:['Wrap the tape once around the disk. Watch the close-up: stop when the tape end just meets the black start mark — no gap, no overlap. Then make a pen mark.','لُفّ الشريط مرة واحدة حول القرص. راقب الصورة المكبّرة: توقّف عندما تلتقي نهاية الشريط بعلامة البداية السوداء تماماً — بلا فراغ وبلا تداخل. ثم ضع علامة بالقلم.'],
+i_L2:['Choose the instrument for measuring the length of the marked tape.','اختر الأداة لقياس طول الشريط المُعلَّم.'],i_L3:['Unwrap the tape and lay it on the ruler.','فُكّ الشريط وضعه على المسطرة.'],
+i_L4:['Slide the tape so its start sits on 0 (or note where it starts), read the red pen mark, type L in cm and press Record L.','حرّك الشريط حتى تكون بدايته على الصفر (أو سجّل مكان بدايته)، ثم اقرأ علامة القلم الحمراء، واكتب L بالـ cm واضغط «سجّل L».'],
+i_D1:['Choose the instrument for the diameter of the disk.','اختر الأداة لقياس قطر القرص.'],
+i_D2:['First check the zero error: close the jaws completely with nothing between them, read the scales and record the zero error.','افحص الخطأ الصفري أولاً: أغلق الفكّين تماماً دون أي شيء بينهما، واقرأ المقياسين وسجّل الخطأ الصفري.'],
+i_D3:['Open the jaws wider than the disk (drag the sliding jaw to the right).','افتح الفكّين أوسع من القرص (اسحب الفك المنزلق نحو اليمين).'],i_D4:['Place the disk between the lower (outside) jaws.','ضع القرص بين الفكّين السفليين (الخارجيين).'],
+i_D5:['Loosen the lock screw — the jaws are not touching the disk.','فُكّ برغي القفل — الفكّان لا يلمسان القرص.'],i_D6:['Close the sliding jaw gently until both jaws touch the disk.','أغلق الفك المنزلق بلطف حتى يلمس الفكّان القرص.'],
+i_D7:['Tighten the lock screw so the jaw cannot move.','اشدد برغي القفل حتى لا يتحرك الفك.'],
+i_D8:['Read the main scale (cm) and the vernier division that lines up exactly. Write d (cm) and press Record reading.','اقرأ المقياس الرئيسي (cm) وقسم الورنية المنطبق تماماً. اكتب d (cm) واضغط «سجّل القراءة».'],
+i_S1:['Choose the instrument for the diameter of the small sphere.','اختر الأداة لقياس قطر الكرة الصغيرة.'],
+i_S2:['First check the zero error: with nothing inside, close the spindle onto the anvil — finish with the ratchet — and record the zero error.','افحص الخطأ الصفري أولاً: دون أي شيء بالداخل، أغلق الـ Spindle على الـ Anvil — وأنهِ الإغلاق بالـ Ratchet — ثم سجّل الخطأ الصفري.'],
+i_S3:['Open the thimble so the gap is wider than the sphere.','افتح الـ Thimble حتى تصبح الفتحة أوسع من الكرة.'],i_S4:['Place the sphere against the anvil.','ضع الكرة على الـ Anvil.'],
+i_S5:['You forced it with the thimble. Open ¼ turn, then close again using the ratchet.','لقد ضغطت بالـ Thimble. افتح ¼ دورة، ثم أغلق مجدداً باستخدام الـ Ratchet.'],
+i_S6:['Close with the thimble until the spindle is close, then use the ratchet until it clicks.','أغلق بالـ Thimble حتى يقترب الـ Spindle، ثم استخدم الـ Ratchet حتى يُصدر طقطقة.'],
+i_S7:['Apply the lock so the spindle cannot turn.','فعّل القفل حتى لا يدور الـ Spindle.'],
+i_S8:['Read the sleeve (mm, remember half-mm lines) and the thimble division. Write d in cm and press Record reading.','اقرأ الـ Sleeve (mm، ولا تنسَ خطوط نصف الملّيمتر) وقسم الـ Thimble. اكتب d بالـ cm واضغط «سجّل القراءة».'],
+h_aim:['Look at the apparatus list: vernier caliper and micrometer, a disk and a sphere. Which two quantities can you find from them?','انظر إلى قائمة الأدوات: Vernier caliper و Micrometer، وقرص وكرة. ما الكميتان اللتان يمكنك إيجادهما بها؟'],
+h_ident:['Vernier: 10 divisions over 9 mm → 0.1 mm = 0.01 cm. Micrometer: one turn = 0.5 mm split into 50 → 0.01 mm = 0.001 cm. Ruler: 1 mm = 0.1 cm.',`الورنية: 10 أقسام على 9 mm ← ${F('0.1 mm = 0.01 cm')}. الميكرومتر: الدورة = 0.5 mm مقسّمة إلى 50 ← ${F('0.01 mm = 0.001 cm')}. المسطرة: ${F('1 mm = 0.1 cm')}.`],
+h_sel:['Check the manual’s list in 1.3 Equipments: six items. Nothing in this experiment involves time, force, angles or liquids.','راجع قائمة 1.3 Equipments في الدليل: ست أدوات. لا شيء في هذه التجربة يتعلق بالزمن أو القوة أو الزوايا أو السوائل.'],
+h_L:['In the close-up, the moving tape end must touch the black start mark exactly. On the ruler, count whole cm to the left of the red mark, then the small mm lines (each 0.1 cm).','في الصورة المكبّرة يجب أن تلمس نهاية الشريط علامة البداية السوداء تماماً. على المسطرة، عُدّ السنتيمترات الكاملة قبل العلامة الحمراء، ثم خطوط الملّيمتر الصغيرة (كل خط = 0.1 cm).'],
+h_D:['Vernier reading: (1) MSR = last mm line on the TOP scale to the LEFT of the vernier 0, written in cm (72 mm = 7.2 cm). (2) n = the ONE vernier line that makes a perfectly straight line with a top line. (3) d = MSR + n × 0.01 cm.',`قراءة الورنية: (1) MSR = آخر خط mm على المقياس العلوي يقع يسار صفر الورنية، مكتوباً بالـ cm (${F('72 mm = 7.2 cm')}). (2) n = خط الورنية الوحيد الذي ينطبق تماماً على خط من المقياس العلوي. (3) ${F('d = MSR + n × 0.01 cm')}.`],
+h_S:['Micrometer reading: (1) sleeve = last visible mm line above the line, + 0.5 mm if a half-mm line below the line is visible after it. (2) thimble division on the line. (3) d = Sleeve + Thimble × 0.01 mm, then ÷ 10 for cm (3 decimals).',`قراءة الميكرومتر: (1) الـ Sleeve = آخر خط mm ظاهر فوق الخط، + 0.5 mm إذا ظهر بعده خط نصف ملّيمتر تحت الخط. (2) قسم الـ Thimble الواقع على الخط. (3) ${F('d = Sleeve + Thimble × 0.01 mm')}، ثم اقسم على 10 للتحويل إلى cm (3 منازل عشرية).`],
+h_c1:['Mean = sum ÷ number of trials. π has no unit. Fractional error = E ÷ 3.14 (no ×100). Percentage = fractional × 100.','المتوسط = المجموع ÷ عدد المحاولات. π بلا وحدة. الخطأ النسبي = E ÷ 3.14 (دون ×100). الخطأ المئوي = الخطأ النسبي × 100.'],
+h_c2:['Use eq. 1.3 from the manual: V = (2/3)πd³. Cube the mean diameter in cm, × π, then × 2 ÷ 3 → cm³.',`استخدم معادلة 1.3 من الدليل: ${F('V = (2/3)πd³')}. كعّب متوسط القطر بالـ cm، × π، بعدين × 2 ÷ 3 ← cm³.`],
+h_err:['Think about how you read the scales (eye position), how the tape was wrapped, and whether the instruments read zero when closed.','فكّر في طريقة قراءتك للمقاييس (موضع العين)، وطريقة لفّ الشريط، وهل تقرأ الأدوات صفراً عند إغلاقها.'],
+demoStep:['Demonstration · step {0} of {1}','العرض التوضيحي · الخطوة {0} من {1}'],startDemo:['Start demonstration ▶','ابدأ العرض ◀'],finished:['Finished','انتهى'],nextStep:['Next step ▶','الخطوة التالية ◀'],restartDemo:['Restart demo','أعد العرض'],
+examTag:['Practical exam','الامتحان العملي'],examTxt:['Work on your own: no hints and no right/wrong marks until you submit. Every action is recorded.','اعمل بمفردك: لا تلميحات ولا علامات صح/خطأ حتى تسلّم. كل إجراء يُسجَّل.'],
+guidedTag:['Guided practice · what to do next','تدريب موجّه · ماذا تفعل الآن'],hintL:['Hint:','تلميح:'],showHint:['Show a hint','أظهر تلميحاً'],
+aimOk:['Correct: the aim is to use the vernier caliper and micrometer to measure π and the volume of a small sphere.','صحيح: الهدف هو استخدام Vernier caliper و Micrometer لقياس π وحجم كرة صغيرة.'],
+aimBad:['Not this one. Think about which instruments are used and which two quantities you find with them.','ليس هذا. فكّر في الأدوات المستخدمة والكميتين اللتين تجدهما بها.'],
+hn_vern:['It has a long beam scale and a sliding jaw that carries a short extra scale.','لها ساق طويلة عليها مقياس، وفك منزلق يحمل مقياساً قصيراً إضافياً.'],hl_vern:['10 small divisions cover 9 mm, so it reads to 0.1 mm = 0.01 cm.','عشرة أقسام صغيرة تغطي 9 mm، لذا تقرأ حتى 0.1 mm = 0.01 cm.'],
+hn_micro:['It has a C-shaped frame, a sleeve and a rotating thimble with a ratchet.','له إطار على شكل حرف C، و Sleeve، و Thimble دوّار مع Ratchet.'],hl_micro:['One thimble turn = 0.5 mm split into 50 divisions → 0.01 mm = 0.001 cm.','دورة الـ Thimble = 0.5 mm مقسّمة إلى 50 قسماً ← 0.01 mm = 0.001 cm.'],
+hn_ruler:['It is a flat scale with only cm numbers and mm lines.','مقياس مسطّح عليه أرقام cm وخطوط mm فقط.'],hl_ruler:['Its smallest division is 1 mm = 0.1 cm.','أصغر قسم فيها 1 mm = 0.1 cm.'],
+idOk:['Picture {0}: {1} ✓','الصورة {0}: {1} ✓'],idBad:['Picture {0} is not a {1}. {2}','الصورة {0} ليست {1}. {2}'],idNone:['Choose a name for picture {0}. {1}','اختر اسماً للصورة {0}. {1}'],
+lcOk:['Picture {0}: least count {1} ✓','الصورة {0}: أصغر قراءة {1} ✓'],lcBad:['Picture {0}: wrong least count. {1}','الصورة {0}: أصغر قراءة غير صحيحة. {1}'],
+benchOk:['All six items are correct: vernier caliper, micrometer, ruler, wooden disk, small sphere and paper tape.','الأدوات الست كلها صحيحة: Vernier caliper و Micrometer و Ruler و Wooden disk و Small sphere و Paper tape.'],
+benchMiss:['You are missing {0} item(s).','ينقصك {0} من الأدوات.'],benchExtra:['Not used in this experiment: {0}.','غير مستخدمة في هذه التجربة: {0}.'],
+cL_good:['Right — the ruler measures the tape length to 0.1 cm.','صحيح — المسطرة (Ruler) تقيس طول الشريط حتى 0.1 cm.'],cL_vern:['The tape is about 20–27 cm long. A vernier caliper only opens to about 15 cm.','طول الشريط نحو 20–27 cm، والـ Vernier caliper لا ينفتح لأكثر من نحو 15 cm.'],cL_micro:['A micrometer only opens to 25 mm — far too small for the tape.','الـ Micrometer لا ينفتح لأكثر من 25 mm — صغير جداً على الشريط.'],
+cD_good:['Right — the outside jaws of the vernier caliper fit across the disk and read to 0.01 cm.','صحيح — الفكّان الخارجيان للـ Vernier caliper يحيطان بالقرص ويقرآن حتى 0.01 cm.'],cD_ruler:['A ruler only reads to 0.1 cm and you cannot find the exact diameter by eye. You need 0.01 cm precision here.','المسطرة تقرأ حتى 0.1 cm فقط ولا يمكنك تحديد القطر بالضبط بالعين. تحتاج هنا دقة 0.01 cm.'],cD_micro:['The disk (about 6–8 cm) is far too wide for a micrometer (max 2.5 cm).','القرص (نحو 6–8 cm) أعرض بكثير من فتحة الـ Micrometer (أقصاها 2.5 cm).'],
+cS_good:['Right — the micrometer reads to 0.01 mm = 0.001 cm, the most precise tool here.','صحيح — الـ Micrometer يقرأ حتى 0.01 mm = 0.001 cm، وهو أدق أداة هنا.'],cS_ruler:['Far too imprecise for a 1–2 cm ball.','غير دقيقة إطلاقاً لكرة قطرها 1–2 cm.'],cS_vern:['A vernier could grip it, but the manual uses the more precise instrument (0.001 cm) for the sphere.','يمكن للـ Vernier أن يمسكها، لكن الدليل يستخدم الأداة الأدق (0.001 cm) للكرة.'],
+wNot:['The tape has not gone around the disk yet — keep wrapping until the end reaches the start mark.','لم يلتفّ الشريط حول القرص بعد — تابع اللف حتى تصل النهاية إلى علامة البداية.'],
+wOk:['Good wrap: the tape end meets the start mark exactly, so the tape length equals the circumference C.','لفّ جيد: نهاية الشريط تلتقي بعلامة البداية تماماً، لذا طول الشريط = المحيط C.'],
+wGap:['There is still a gap between the tape end and the start mark — your C would be too short. Wrap a little more.','ما زال هناك فراغ بين نهاية الشريط وعلامة البداية — سيكون C أقصر من الحقيقي. لُفّ قليلاً بعد.'],
+wOver:['The tape end goes past the start mark (overlap) — your C would be too long. Unwrap a little.','نهاية الشريط تجاوزت علامة البداية (تداخل) — سيكون C أطول من الحقيقي. فُكّ قليلاً.'],
+laid:['The tape is lying along the ruler.','الشريط موضوع على طول المسطرة.'],
+typeL:['Type your reading of L (cm) first.','اكتب قراءتك لـ L (cm) أولاً.'],
+Loff:['You read the position of the mark, but the tape starts at {0} cm, not 0. Slide the start to 0, or subtract: L = mark − start.',`قرأت موضع العلامة، لكن الشريط يبدأ عند {0} cm وليس عند 0. حرّك البداية إلى 0، أو اطرح: ${F('L = mark − start')}.`],
+Lmm:['That number is in mm. Table 1 uses cm — divide by 10.','هذا الرقم بالـ mm. الجدول Table 1 بالـ cm — اقسم على 10.'],
+Lbad:['Not correct. Read where the red pen mark falls: whole cm, then count the small mm lines (1 mm = 0.1 cm).','غير صحيح. اقرأ موضع علامة القلم الحمراء: السنتيمترات الكاملة، ثم عُدّ خطوط الملّيمتر الصغيرة (1 mm = 0.1 cm).'],
+Lok:['L = {0} cm ✓ — read correctly at the pen mark.','L = {0} cm ✓ — قراءة صحيحة عند علامة القلم.'],
+alSub:['You subtracted the start reading — a valid alternative to aligning with 0.','طرحت قراءة البداية — وهذه طريقة صحيحة بديلة عن المحاذاة مع الصفر.'],alOk:['Tape start lined up with 0 ✓','بداية الشريط على الصفر ✓'],alBad:['Tape start was not on 0 and was not subtracted.','بداية الشريط لم تكن على الصفر ولم تُطرح.'],
+cLocked:['The lock screw is tight. Loosen it before moving the jaw.','برغي القفل مشدود. فُكّه قبل تحريك الفك.'],touching:['Both jaws are now touching the disk.','الفكّان يلمسان القرص الآن.'],loosenFirst:['Loosen the lock screw first.','فُكّ برغي القفل أولاً.'],diskRemoved:['Disk removed.','تم إخراج القرص.'],
+narrow:['The jaws are too narrow for the disk. Open the sliding jaw wider first.','الفتحة بين الفكّين أضيق من القرص. افتح الفك المنزلق أوسع أولاً.'],
+zfV_ok:['You checked the vernier zero error before measuring ✓','فحصت الخطأ الصفري للورنية قبل القياس ✓'],zfV_bad:['Check the zero error BEFORE measuring: close the empty jaws and see if the vernier 0 sits exactly on the main 0.','افحص الخطأ الصفري قبل القياس: أغلق الفكّين وهما فارغان وتأكّد أن صفر الورنية ينطبق تماماً على صفر المقياس الرئيسي.'],
+placed:['Disk placed between the outside (lower) jaws, across its widest part — the diameter.','وُضع القرص بين الفكّين الخارجيين (السفليين) عبر أعرض جزء منه — أي القطر.'],
+unlocked:['Lock screw loosened — the jaw can move.','تم فكّ برغي القفل — يمكن للفك أن يتحرك.'],notTouch:['The jaws are not touching the disk yet. Close the sliding jaw gently until both jaws touch, then lock.','الفكّان لا يلمسان القرص بعد. أغلق الفك المنزلق بلطف حتى يلمسا القرص، ثم اقفل.'],
+lockedOk:['Lock screw tight — the jaw cannot slip while you read.','برغي القفل مشدود — لن ينزلق الفك أثناء القراءة.'],zNeedV:['To read the zero error, remove the disk and close the jaws completely.','لقراءة الخطأ الصفري، أخرج القرص وأغلق الفكّين تماماً.'],typeZv:['Type the zero error (cm) first.','اكتب الخطأ الصفري (cm) أولاً.'],
+zV_ok:['Zero error = 0.00 cm ✓ — the vernier 0 sits exactly on the main 0, so no correction is needed.','الخطأ الصفري = 0.00 cm ✓ — صفر الورنية ينطبق تماماً على الصفر الرئيسي، فلا حاجة لتصحيح.'],
+zV_bad:['Look again: with the jaws closed, the vernier 0 sits exactly on the main 0 (and vernier 10 on the 9 mm line). That means the zero error is 0.00 cm.','انظر مجدداً: والفكّان مغلقان، ينطبق صفر الورنية تماماً على الصفر الرئيسي (والقسم 10 على خط 9 mm). أي أن الخطأ الصفري = 0.00 cm.'],
+placeFirst:['Place the disk between the jaws first.','ضع القرص بين الفكّين أولاً.'],lockBefore:['Tighten the lock screw before reading, so the jaw cannot move.','اشدد برغي القفل قبل القراءة حتى لا يتحرك الفك.'],notTouchD:['The jaws are not touching the disk.','الفكّان لا يلمسان القرص.'],
+fillV:['Fill in the main scale reading, the vernier division and d first.','املأ قراءة المقياس الرئيسي وقسم الورنية و d أولاً.'],
+lock_ok:['Locked before reading ✓','تم القفل قبل القراءة ✓'],lockV_bad:['You read without tightening the lock screw — the jaw can slip.','قرأت دون شدّ برغي القفل — قد ينزلق الفك.'],
+contV_ok:['Jaws touching the disk ✓','الفكّان يلمسان القرص ✓'],contV_bad:['The jaws were not touching the disk when you read.','لم يكن الفكّان يلمسان القرص عند القراءة.'],
+msr_ok:['Main scale reading {0} cm ✓','قراءة المقياس الرئيسي {0} cm ✓'],msr_mm:['You wrote the main scale reading in mm. Write it in cm (divide by 10).','كتبت قراءة المقياس الرئيسي بالـ mm. اكتبها بالـ cm (اقسم على 10).'],
+msr_bad:['Main scale reading: the last mm line on the TOP scale just LEFT of the vernier 0, written in cm.','قراءة المقياس الرئيسي: آخر خط mm على المقياس العلوي يقع مباشرة يسار صفر الورنية، مكتوباً بالـ cm.'],
+vn_ok:['Coinciding division n = {0} ✓','القسم المنطبق n = {0} ✓'],vn_bad:['Wrong vernier division. Find the ONE bottom line that makes a perfectly straight line with a top line.','قسم الورنية غير صحيح. ابحث عن الخط السفلي الوحيد الذي يشكّل خطاً مستقيماً تماماً مع خط علوي.'],
+d_ok:['d = {0} cm recorded ✓','تم تسجيل d = {0} cm ✓'],d_mm:['That is in mm. Table 1 uses cm.','هذا بالـ mm. الجدول Table 1 بالـ cm.'],
+d_lc:['Each vernier division is worth 0.01 cm, not 0.1 cm. d = MSR + n × 0.01 cm.',`كل قسم ورنية يساوي 0.01 cm وليس 0.1 cm. ${F('d = MSR + n × 0.01 cm')}.`],
+d_bad:['Record d = main scale reading + n × 0.01 cm, with two decimal places.',`سجّل ${F('d = MSR + n × 0.01 cm')} بمنزلتين عشريتين.`],
+zV_never:['The zero error of the vernier caliper was never checked.','لم يُفحص الخطأ الصفري للـ Vernier caliper إطلاقاً.'],
+mLocked:['The lock is on. Release it before turning the thimble.','القفل مُفعّل. حرّره قبل تدوير الـ Thimble.'],rat_ok:['Final contact made with the ratchet ✓','تم التلامس النهائي بالـ Ratchet ✓'],
+forced:['You forced the spindle onto the sphere with the thimble. This squeezes it and the reading comes out too small. Open a little and make the final contact with the RATCHET.','ضغطت الـ Spindle على الكرة بالـ Thimble. هذا يضغطها فتصبح القراءة أصغر من الحقيقية. افتح قليلاً واجعل التلامس النهائي بالـ Ratchet.'],
+forcedZ:['Do not close onto the anvil with the thimble — use the ratchet for the final contact so the pressure is always the same.','لا تغلق على الـ Anvil بالـ Thimble — استخدم الـ Ratchet للتلامس النهائي ليكون الضغط ثابتاً دائماً.'],
+mLocked2:['The lock is on. Release it first.','القفل مُفعّل. حرّره أولاً.'],squeezed:['It is already squeezed tight. Open ¼ turn first, then use the ratchet.','الكرة مضغوطة بالفعل. افتح ¼ دورة أولاً، ثم استخدم الـ Ratchet.'],
+clickAlready:['Click-click — the ratchet slips. The spindle is already touching with the correct pressure.','طق طق — الـ Ratchet ينزلق. الـ Spindle يلامس بالفعل بالضغط الصحيح.'],
+ratTurn:['The ratchet turns the spindle slowly (no click yet).','الـ Ratchet يدير الـ Spindle ببطء (لا طقطقة بعد).'],
+click:['Click-click: the ratchet slips — the spindle now touches with the correct, gentle pressure.','طق طق: الـ Ratchet ينزلق — الـ Spindle يلامس الآن بالضغط الصحيح اللطيف.'],
+releaseFirst:['Release the lock first.','حرّر القفل أولاً.'],sphRemoved:['Sphere removed.','تم إخراج الكرة.'],gapSmall:['The gap between anvil and spindle is smaller than the sphere. Open the thimble first.','الفتحة بين الـ Anvil والـ Spindle أصغر من الكرة. افتح الـ Thimble أولاً.'],
+zfM_ok:['You checked the micrometer zero before measuring ✓','فحصت صفر الميكرومتر قبل القياس ✓'],zfM_bad:['Check the micrometer zero error BEFORE measuring: close it with the ratchet (nothing inside) and read it.','افحص الخطأ الصفري للميكرومتر قبل القياس: أغلقه بالـ Ratchet (دون شيء بداخله) واقرأه.'],
+sphPlaced:['Sphere placed between the anvil and the spindle.','وُضعت الكرة بين الـ Anvil والـ Spindle.'],mUnlocked:['Lock released.','تم تحرير القفل.'],
+mNotTouch:['The spindle is not touching the sphere yet. Close it (finish with the ratchet), then lock.','الـ Spindle لا يلمس الكرة بعد. أغلقه (وأنهِ بالـ Ratchet)، ثم اقفل.'],mLockedOk:['Lock on — the spindle cannot turn while you read.','القفل مُفعّل — لن يدور الـ Spindle أثناء القراءة.'],
+zNeedM:['To read the zero error, remove the sphere and close the spindle onto the anvil (finish with the ratchet).','لقراءة الخطأ الصفري، أخرج الكرة وأغلق الـ Spindle على الـ Anvil (وأنهِ بالـ Ratchet).'],typeZm:['Type the zero error (mm) first.','اكتب الخطأ الصفري (mm) أولاً.'],
+zM_ok:['Zero error = 0.00 mm ✓ — the thimble 0 sits on the sleeve line.','الخطأ الصفري = 0.00 mm ✓ — صفر الـ Thimble على خط الـ Sleeve.'],
+zM_bad:['Look again: the thimble 0 line sits exactly on the sleeve’s horizontal line and no sleeve line is showing, so the zero error is 0.00 mm.','انظر مجدداً: خط الصفر على الـ Thimble ينطبق تماماً على الخط الأفقي للـ Sleeve ولا يظهر أي خط على الـ Sleeve، إذن الخطأ الصفري = 0.00 mm.'],
+placeSph:['Place the sphere first.','ضع الكرة أولاً.'],sqz:['The sphere is squeezed. Open ¼ turn and close again with the ratchet.','الكرة مضغوطة. افتح ¼ دورة وأغلق مجدداً بالـ Ratchet.'],
+mNotTouch2:['The spindle is not touching the sphere.','الـ Spindle لا يلمس الكرة.'],applyLock:['Apply the lock before reading.','فعّل القفل قبل القراءة.'],
+fillM:['Fill in the sleeve reading, the thimble division and d first.','املأ قراءة الـ Sleeve وقسم الـ Thimble و d أولاً.'],
+lockM_bad:['You read without the lock — the spindle can turn.','قرأت دون قفل — قد يدور الـ Spindle.'],contM_ok:['Spindle touching the sphere ✓','الـ Spindle يلمس الكرة ✓'],contM_bad:['The spindle was not touching the sphere when you read.','لم يكن الـ Spindle يلمس الكرة عند القراءة.'],
+ratM_bad:['The sphere was squeezed with the thimble.','ضُغطت الكرة بالـ Thimble.'],
+sl_ok:['Sleeve reading {0} mm ✓','قراءة الـ Sleeve = {0} mm ✓'],sl_half:['You missed the half-millimetre line below the horizontal line — add 0.5 mm.','فاتك خط نصف الملّيمتر تحت الخط الأفقي — أضف 0.5 mm.'],
+sl_bad:['Sleeve: the last visible line (mm lines above the horizontal line, half-mm lines below).','الـ Sleeve: آخر خط ظاهر (خطوط mm فوق الخط الأفقي، وأنصاف mm تحته).'],
+th_ok:['Thimble division {0} ✓','قسم الـ Thimble = {0} ✓'],th_bad:['Wrong thimble division. Read the thimble line that sits exactly on the sleeve’s horizontal line.','قسم الـ Thimble غير صحيح. اقرأ خط الـ Thimble الواقع تماماً على الخط الأفقي للـ Sleeve.'],
+s_mm:['That is in mm — Table 2 uses cm: divide by 10.','هذا بالـ mm — الجدول Table 2 بالـ cm: اقسم على 10.'],s_dec:['Keep three decimal places — the micrometer reads to 0.001 cm.','احتفظ بثلاث منازل عشرية — الميكرومتر يقرأ حتى 0.001 cm.'],
+s_bad:['Record d = (Sleeve + Thimble × 0.01 mm) ÷ 10, in cm.',`سجّل ${F('d = (Sleeve + Thimble × 0.01 mm) ÷ 10')} بالـ cm.`],
+zM_never:['The zero error of the micrometer was never checked.','لم يُفحص الخطأ الصفري للميكرومتر إطلاقاً.'],add4:['Trial 4 added — wrap and measure once more.','أُضيفت المحاولة 4 — لُفّ وقِس مرة أخرى.'],
+fill6:['Fill in all six boxes first.','املأ الخانات الست كلها أولاً.'],
+mL_ok:['Mean L ✓','متوسط L ✓'],mL_bad:['Mean L is wrong: add all the L values and divide by the number of trials.','متوسط L خاطئ: اجمع كل قيم L واقسم على عدد المحاولات.'],
+mD_ok:['Mean d ✓','متوسط d ✓'],mD_bad:['Mean d is wrong: add all the d values and divide by the number of trials.','متوسط d خاطئ: اجمع كل قيم d واقسم على عدد المحاولات.'],
+pi_ok:['π = L̄ ÷ d̄ ✓',`${F('π = L̄ ÷ d̄')} ✓`],pi_inv:['You divided the wrong way round: π = C ÷ d = L̄ ÷ d̄.',`قسمت بالعكس: ${F('π = C ÷ d = L̄ ÷ d̄')}.`],pi_bad:['π = L̄ ÷ d̄ (circumference ÷ diameter). Check your division.',`${F('π = L̄ ÷ d̄')} (المحيط ÷ القطر). تحقّق من القسمة.`],
+E_ok:['Absolute error E ✓','الخطأ المطلق E ✓'],E_bad:['E = |your π − 3.14| (always positive).',`${F('E = |π − 3.14|')} (موجب دائماً).`],
+fr_ok:['Fractional error ✓','الخطأ النسبي ✓'],fr_pc:['That is the percentage. Fractional error = E ÷ 3.14 (no × 100).','هذه هي النسبة المئوية. الخطأ النسبي = E ÷ 3.14 (دون × 100).'],fr_bad:['Fractional error = E ÷ 3.14 (the accepted value).','الخطأ النسبي = E ÷ 3.14 (القيمة المقبولة).'],
+pc_ok:['Percentage error ✓','الخطأ المئوي ✓'],pc_bad:['Percentage error = fractional error × 100 %.','الخطأ المئوي = الخطأ النسبي × 100 %.'],
+piq_ok:['Your π is within 2 % of 3.14 — good technique ✓','قيمة π لديك ضمن 2 % من 3.14 — أسلوب جيد ✓'],piq_bad:['Your π is more than 2 % away from 3.14. Check the tape wrapping and your scale readings.','قيمة π لديك تبعد أكثر من 2 % عن 3.14. راجع لفّ الشريط وقراءاتك للمقاييس.'],
+rep1_ok:['Measured the disk at least 3 times ✓','قست القرص 3 مرات على الأقل ✓'],rep1_bad:['Fewer than 3 trials.','أقل من 3 محاولات.'],rep2_ok:['Measured the sphere 3 times ✓','قست الكرة 3 مرات ✓'],
+fill2:['Fill in π, the mean diameter, V and its unit first.','املأ π ومتوسط القطر و V ووحدتها أولاً.'],
+V_23:['You used πd³/6. Follow the manual (eq. 1.3): V = (2/3)πd³.',`استخدمت ${F('πd³/6')}. امشِ على الدليل (معادلة 1.3): ${F('V = (2/3)πd³')}.`],
+V_r:['You used (4/3)πd³. The manual’s formula (eq. 1.3) is V = (2/3)πd³.',`استخدمت ${F('(4/3)πd³')}. قانون الدليل (معادلة 1.3) هو ${F('V = (2/3)πd³')}.`],
+V_bad:['V = (2/3) × π × d̄³. Cube the mean diameter first, then × π, then × 2 ÷ 3.',`${F('V = (2/3) × π × d̄³')}. كعّب متوسط القطر أول، بعدين × π، بعدين × 2 ÷ 3.`],
+piU_ok:['π written in Table 2 ✓','كُتبت π في Table 2 ✓'],piU_bad:['Write the value of π you use: 3.14 (or your measured π).','اكتب قيمة π التي تستخدمها: 3.14 (أو π التي قستها).'],
+mS_ok:['Mean sphere diameter ✓','متوسط قطر الكرة ✓'],mS_bad:['Mean d is wrong: add the three diameters (cm) and divide by 3.','متوسط d خاطئ: اجمع الأقطار الثلاثة (cm) واقسم على 3.'],
+V_ok:['Volume ✓','الحجم ✓'],vu_ok:['Unit cm³ ✓ — a volume is a length cubed.','الوحدة cm³ ✓ — الحجم طول مرفوع للقوة الثالثة.'],vu_bad:['Wrong unit: d is in cm, so d³ is in cm³.','وحدة خاطئة: d بالـ cm، إذن d³ بالـ cm³.'],
+er_ok:['{0} real sources of error chosen ✓','اخترت {0} مصادر خطأ حقيقية ✓'],er_bad:['{0} of your choices is not a real source of error here — does it change the tape length or the diameter readings?','{0} من اختياراتك ليس مصدر خطأ حقيقياً هنا — هل يغيّر طول الشريط أو قراءات القطر؟'],er_few:['Choose at least 3 real sources of error.','اختر 3 مصادر خطأ حقيقية على الأقل.'],
+r_exam:['Practical exam','الامتحان العملي'],r_guided:['Guided practice','التدريب الموجّه'],r_sim:['simulated readings','قراءات محاكاة'],
+ready:['Ready — you can perform this experiment independently in the real lab.','جاهز — يمكنك إجراء هذه التجربة بمفردك في المختبر الحقيقي.'],almost:['Almost ready — repeat the steps listed below, then try the exam mode again.','جاهز تقريباً — كرّر الخطوات المذكورة أدناه، ثم جرّب الامتحان مرة أخرى.'],notready:['Not ready yet — go through Guided practice again, then retake the exam.','لست جاهزاً بعد — أعد التدريب الموجّه، ثم أعد الامتحان.'],
+r_good:['What you did correctly','ما فعلته بشكل صحيح'],r_none:['Nothing correct on the first try yet.','لا شيء صحيح من المحاولة الأولى بعد.'],r_bad:['What you did incorrectly','ما فعلته بشكل خاطئ'],r_nobad:['No mistakes — excellent.','لا أخطاء — ممتاز.'],
+r_rep:['Practical steps to repeat','الخطوات العملية التي يجب تكرارها'],r_norep:['None — you are confident on every part.','لا شيء — أنت متمكّن من كل الأجزاء.'],retry:['Corrected after a retry — ','صُحّح بعد إعادة المحاولة — '],r_take:['Take the practical exam','ادخل الامتحان العملي'],r_close:['Close','إغلاق'],
+c_name:['Experiment name & objective','اسم التجربة والهدف'],c_ident:['Apparatus identification','التعرّف على الأدوات'],c_select:['Equipment selection','اختيار الأدوات'],c_setup:['Experimental setup','تجهيز التجربة'],c_proc:['Correct procedure','الإجراء الصحيح'],c_read:['Instrument readings','قراءة الأدوات'],c_rec:['Data recording','تسجيل البيانات'],c_calc:['Formulas & calculations','القوانين والحسابات'],c_final:['Final results & units','النتائج النهائية والوحدات'],
+R_name:['Learn the objective: π from the disk (tape + caliper) and the sphere volume (micrometer).','تعلّم الهدف: إيجاد π من القرص (الشريط + الـ Vernier caliper) وحجم الكرة (الـ Micrometer).'],
+R_ident:['Revise how each instrument looks and its least count (Learn tab).','راجع شكل كل أداة وأصغر قراءة لها (تبويب «تعلّم»).'],
+R_select:['Practise choosing the tool for each measurement: ruler → tape, vernier caliper → disk, micrometer → sphere.','تدرّب على اختيار الأداة لكل قياس: Ruler ← الشريط، Vernier caliper ← القرص، Micrometer ← الكرة.'],
+R_setup:['Repeat the setup skills: wrap the tape exactly once, check zero errors, close jaws/spindle until they just touch.','كرّر مهارات التجهيز: لفّ الشريط مرة واحدة بالضبط، فحص الخطأ الصفري، وإغلاق الفكّين أو الـ Spindle حتى التلامس فقط.'],
+R_proc:['Repeat the procedure order: zero check first, lock before reading, ratchet for the final contact, 3 repeats.','كرّر ترتيب الخطوات: فحص الصفر أولاً، القفل قبل القراءة، الـ Ratchet للتلامس النهائي، و3 تكرارات.'],
+R_read:['Practise reading the vernier (MSR + n × 0.01 cm) and the micrometer (sleeve + thimble × 0.01 mm), and the ruler mark.',`تدرّب على قراءة الورنية (${F('MSR + n × 0.01 cm')}) والميكرومتر (${F('sleeve + thimble × 0.01 mm')}) وعلامة المسطرة.`],
+R_rec:['Practise writing readings in the tables in cm with the right number of decimals.','تدرّب على كتابة القراءات في الجداول بالـ cm وبالعدد الصحيح من المنازل العشرية.'],
+R_calc:['Practise the calculations: means, π = L̄/d̄, E, fractional and % error, V = (2/3)πd³.',`تدرّب على الحسابات: المتوسطات، ${F('π = L̄/d̄')}، و E، والخطأ النسبي والمئوي، و ${F('V = (2/3)πd³')}.`],
+R_final:['Check final answers and units (π no unit, V in cm³) and the real sources of error.','راجع النتائج النهائية ووحداتها (π بلا وحدة، V بالـ cm³) ومصادر الخطأ الحقيقية.'],
+d1:['Objective first. In this experiment you use the vernier caliper and the micrometer to measure π and the volume of a small sphere.','الهدف أولاً. في هذه التجربة تستخدم الـ Vernier caliper والـ Micrometer لقياس π وحجم كرة صغيرة.'],
+d2:['Identify the instruments. Vernier caliper: long beam + sliding jaw with a short vernier scale (least count 0.01 cm). Micrometer: C-shaped frame, sleeve and thimble (0.001 cm). Ruler: mm lines (0.1 cm).','تعرّف على الأدوات. Vernier caliper: ساق طويلة + فك منزلق عليه مقياس ورنية قصير (أصغر قراءة 0.01 cm). Micrometer: إطار على شكل C و Sleeve و Thimble (0.001 cm). Ruler: خطوط mm (0.1 cm).'],
+d3:['Select the apparatus from the manual: vernier caliper, micrometer, ruler, wooden disk, small sphere and paper tape. The stopwatch, spring balance, protractor and beaker are not needed.','اختر الأدوات المذكورة في الدليل: Vernier caliper و Micrometer و Ruler و Wooden disk و Small sphere و Paper tape. لا حاجة لساعة الإيقاف أو الميزان النابضي أو المنقلة أو الكأس.'],
+d4:['Part one, trial 1. Hold the start of the paper tape on the start mark and wrap it ONCE around the edge of the disk — tight and flat, not slanted — until the end just meets the start.','الجزء الأول، المحاولة 1. ثبّت بداية الشريط الورقي على علامة البداية ولُفّه مرة واحدة فقط حول حافة القرص — مشدوداً ومستوياً وغير مائل — حتى تلتقي نهايته ببدايته.'],
+d5:['Make a pen mark exactly where the tape end meets the start mark. The tape length from its start to the mark is the circumference C.','ضع علامة بالقلم تماماً حيث تلتقي نهاية الشريط بعلامة البداية. طول الشريط من بدايته حتى العلامة هو المحيط C.'],
+d6:['Choose the ruler for the tape, then unwrap the tape and lay it straight along the ruler.','اختر المسطرة لقياس الشريط، ثم فُكّ الشريط وضعه مستقيماً على طول المسطرة.'],
+d7:['Slide the tape so its start sits exactly on the 0 mark of the ruler. (If you cannot, note the start reading and subtract it later.)','حرّك الشريط حتى تكون بدايته تماماً على علامة الصفر في المسطرة. (إن لم تستطع، سجّل قراءة البداية واطرحها لاحقاً.)'],
+d8:['Look straight down at the red pen mark (no parallax) and read it: about {0} cm. Write it in Table 1 as L for trial 1.','انظر من فوق علامة القلم الحمراء مباشرة (دون اختلاف منظر) واقرأها: نحو {0} cm. اكتبها في Table 1 كقيمة L للمحاولة 1.'],
+d9:['Now the disk diameter. Choose the vernier caliper — its outside jaws fit across the disk.','الآن قطر القرص. اختر الـ Vernier caliper — فكّاه الخارجيان يحيطان بالقرص.'],
+d10:['Zero check first: loosen the lock screw and close the jaws completely with nothing between them. The vernier 0 sits exactly on the main-scale 0, so the zero error is 0.00 cm.','فحص الصفر أولاً: فُكّ برغي القفل وأغلق الفكّين تماماً دون أي شيء بينهما. صفر الورنية ينطبق تماماً على صفر المقياس الرئيسي، إذن الخطأ الصفري = 0.00 cm.'],
+d11:['Open the jaws wider than the disk, then place the disk between the lower (outside) jaws, across its widest part.','افتح الفكّين أوسع من القرص، ثم ضع القرص بين الفكّين السفليين (الخارجيين) عبر أعرض جزء منه.'],
+d12:['Push the sliding jaw gently until both jaws just touch the disk — do not squeeze. Then tighten the lock screw.','ادفع الفك المنزلق بلطف حتى يلمس الفكّان القرص فقط — دون ضغط. ثم اشدد برغي القفل.'],
+d13:['Read the vernier. Main scale: the last mm line left of the vernier 0 is {0} cm. Vernier: line {1} lines up exactly with a main-scale line. d = {0} + {1} × 0.01 = {2} cm. Record it in Table 1.',`اقرأ الورنية. المقياس الرئيسي: آخر خط mm يسار صفر الورنية هو {0} cm. الورنية: الخط {1} ينطبق تماماً على خط من المقياس الرئيسي. ${F('d = {0} + {1} × 0.01 = {2} cm')}. سجّلها في Table 1.`],
+d14:['Trial {0}: wrap the tape again, mark it, lay it on the ruler with its start on 0, read the mark and record L.','المحاولة {0}: لُفّ الشريط مجدداً، وضع العلامة، ثم ضعه على المسطرة وبدايته على الصفر، واقرأ العلامة وسجّل L.'],
+d15:['Trial {0} diameter: rotate the disk a little so you measure a different diameter. Open, place, close gently, lock, read: d = {1} cm.','قطر المحاولة {0}: أدِر القرص قليلاً لتقيس قطراً مختلفاً. افتح، ضع القرص، أغلق بلطف، اقفل، واقرأ: d = {1} cm.'],
+d16:['Calculations. Mean L = {0} cm, mean d = {1} cm. π = L̄ ÷ d̄ = {2}. E = |{2} − 3.14| = {3}. Fractional error = E ÷ 3.14 = {4}. Percentage error = {5} %.',`الحسابات. متوسط L = {0} cm، ومتوسط d = {1} cm. ${F('π = L̄ ÷ d̄ = {2}')}. ${F('E = |{2} − 3.14| = {3}')}. الخطأ النسبي = E ÷ 3.14 = {4}. الخطأ المئوي = {5} %.`],
+d17:['Part two. Choose the micrometer for the sphere — it reads to 0.01 mm = 0.001 cm.','الجزء الثاني. اختر الـ Micrometer للكرة — يقرأ حتى 0.01 mm = 0.001 cm.'],
+d18:['Zero check: turn the thimble until the spindle is close to the anvil, then finish with the RATCHET until it clicks. The thimble 0 sits on the sleeve line, so the zero error is 0.00 mm.','فحص الصفر: أدِر الـ Thimble حتى يقترب الـ Spindle من الـ Anvil، ثم أكمل بالـ Ratchet حتى تسمع الطقطقة. صفر الـ Thimble على خط الـ Sleeve، إذن الخطأ الصفري = 0.00 mm.'],
+d19:['Open the thimble wider than the sphere and place the sphere against the anvil.','افتح الـ Thimble أوسع من الكرة وضع الكرة على الـ Anvil.'],
+d20:['Turn the thimble until the spindle almost touches, then turn the ratchet until it clicks 2–3 times. Then apply the lock.','أدِر الـ Thimble حتى يكاد الـ Spindle يلمس الكرة، ثم أدِر الـ Ratchet حتى يطقطق 2–3 مرات. ثم فعّل القفل.'],
+d21:['Read the micrometer. Sleeve: {0} mm (count a half-mm line below the line if one shows). Thimble: division {1} sits on the line. d = {0} + {1} × 0.01 = {2} mm = {3} cm. Record it in Table 2.',`اقرأ الميكرومتر. الـ Sleeve: {0} mm (احسب خط نصف الملّيمتر تحت الخط إن ظهر). الـ Thimble: القسم {1} على الخط. ${F('d = {0} + {1} × 0.01 = {2} mm = {3} cm')}. سجّلها في Table 2.`],
+d22:['Trial {0}: turn the sphere, measure again the same way (thimble, then ratchet, lock, read): d = {1} cm.','المحاولة {0}: أدِر الكرة وقِس بالطريقة نفسها (Thimble ثم Ratchet، اقفل، اقرأ): d = {1} cm.'],
+d23:['Volume (manual eq. 1.3): mean d = {0} cm. V = (2/3) π d̄³ = (2/3) × 3.14 × {0}³ = {1} cm³.',`الحجم (معادلة 1.3 في الدليل): متوسط d = {0} cm. ${F('V = (2/3) π d̄³ = (2/3) × 3.14 × {0}³ = {1} cm³')}.`],
+d24:['Sources of error: parallax when reading, tape not tight or slanted, zero errors, over-tightening, the disk or sphere not perfectly round, and the ruler’s limited precision.','مصادر الخطأ: اختلاف المنظر عند القراءة، الشريط غير مشدود أو مائل، الأخطاء الصفرية، الشدّ الزائد، القرص أو الكرة غير دائريين تماماً، ومحدودية دقة المسطرة.'],
+d25:['Demonstration complete. Now open Guided practice and do every step yourself — you will get a ✓ or ✗ for each action.','انتهى العرض التوضيحي. افتح الآن التدريب الموجّه ونفّذ كل خطوة بنفسك — ستحصل على ✓ أو ✗ لكل إجراء.']
+};
+Object.assign(TX,{
+lcount:['Card {0} of {1}','بطاقة {0} من {1}'],lback:['◀ Back','السابق ▶'],lnext:['Next ▶','التالي ◀'],ldemo:['Watch the demonstration','شاهد العرض التوضيحي'],lguided:['Start guided practice','ابدأ التدريب الموجّه'],
+play:['▶ Play','▶ شغّل'],replay:['↻ Play again','↻ شغّل مرة ثانية'],reveal:['Show next line','أظهر السطر اللي بعده'],qcheck:['Quick check','سؤال سريع'],tryagain:['Not this one — try again.','مو هذي — جرّب مرة ثانية.'],
+tryit:['Try it yourself','جرّب بنفسك'],another:['Another one','وحدة ثانية'],showme:['Show me','ورّني'],hideme:['Hide','إخفاء'],
+pq_r:['What is L? (cm) — the tape starts at 0','كم L؟ (cm) — الشريط يبدأ من 0'],pq_v:['What is d? (cm)','كم d؟ (cm)'],pq_m:['What is d? (mm)','كم d؟ (mm)'],
+prType:['Type your answer first.','اكتب جوابك أول.'],prOk:['Correct! ✓ ({0} in a row)','صح! ✓ ({0} ورا بعض)'],
+prBadR:['Not quite. It is {0} cm. Count the whole cm before the red mark, then the small lines.','قريب! الجواب {0} cm. عُدّ السنتيمترات الكاملة قبل العلامة الحمراء، وبعدين الخطوط الصغيرة.'],
+prBadV:['Not quite. MSR = {0} cm, n = {1} → d = {2} cm. Look at the colours now.','مو بالضبط. MSR = {0} cm و n = {1} ← d = {2} cm. شوف الألوان الحين.'],
+prMmV:['That is in mm. Write it in cm (÷ 10).','هذا بالـ mm. اكتبه بالـ cm (÷ 10).'],
+prBadM:['Not quite. Sleeve = {0} mm, thimble = {1} → {2} mm. Look at the colours now.','مو بالضبط. Sleeve = {0} mm و Thimble = {1} ← {2} mm. شوف الألوان الحين.'],
+pi_L:['Unroll it: tape length L = circumference','نفرده: طول الشريط L = المحيط'],pi_cap:['3 diameters + a bit = 3.14 = π','3 أقطار وشوي = 3.14 = π'],
+cl_gap:['Gap ✗','فراغ ✗'],cl_ok:['Exact ✓','بالضبط ✓'],cl_over:['Overlap ✗','تداخل ✗'],
+stepOf:['Step {0} of {1}','الخطوة {0} من {1}'],nowDo:['Do this now','سوِّ هذا الحين'],glowNote:['The yellow glow shows what to touch next.','اللي يلمع بالأصفر هو اللي تلمسه الحين.'],whyQ:['Why?','ليش؟'],
+ss_wrap:['Wrap + mark','لُفّ + علّم'],ss_choose:['Choose tool','اختر الأداة'],ss_lay:['Lay on ruler','افرده على المسطرة'],ss_readL:['Read L','اقرأ L'],ss_zero:['Zero check','فحص الصفر'],ss_open:['Open','افتح'],ss_place:['Place','حطّ القطعة'],ss_close:['Close gently','سكّر بلطف'],ss_closeR:['Close + ratchet','سكّر + Ratchet'],ss_lock:['Lock','اقفل'],ss_read:['Read + record','اقرأ + سجّل'],
+i_L1:['Move the slider until the tape end touches the black line exactly. Then press “Make pen mark”.','حرّك السلايدر لين تلمس نهاية الشريط الخط الأسود بالضبط. بعدين اضغط «ضع علامة بالقلم».'],
+i_L4:['Drag the tape so its start is on 0. Read the red mark. Type L (cm). Press “Record L”.','اسحب الشريط لين تصير بدايته على الصفر. اقرأ العلامة الحمراء. اكتب L بالـ cm. اضغط «سجّل L».'],
+i_D2:['Zero check: close the jaws fully (nothing inside). Do the two 0 lines match? Write the zero error.','فحص الصفر: سكّر الفكّين على الآخر (بدون شي بينهم). هل الصفرين على خط واحد؟ اكتب الخطأ الصفري.'],
+i_D3:['Open the jaws wider than the disk (“open” buttons).','افتح الفكّين أوسع من القرص (أزرار «افتح»).'],i_D4:['Press “Place disk between jaws”.','اضغط «ضع القرص بين الفكّين».'],
+i_D6:['Close slowly until both jaws touch the disk.','سكّر شوي شوي لين يلمس الفكّين القرص.'],i_D7:['Press “Tighten lock screw”.','اضغط «اشدد برغي القفل».'],
+i_D8:['Read 2 numbers: MSR (cm) and n. Then d = MSR + n × 0.01. Type all 3. Press “Record reading”.','اقرأ رقمين: MSR (cm) و n. بعدين d = MSR + n × 0.01. اكتب الثلاثة. اضغط «سجّل القراءة».'],
+i_S2:['Zero check: close with the thimble, finish with the Ratchet (click-click). Then write the zero error.','فحص الصفر: سكّر بالـ Thimble، وكمّل بالـ Ratchet (طق طق). بعدين اكتب الخطأ الصفري.'],
+i_S3:['Open the thimble until the gap is bigger than the ball.','افتح الـ Thimble لين تصير الفتحة أكبر من الكرة.'],i_S4:['Press “Place sphere against anvil”.','اضغط «ضع الكرة على الـ Anvil».'],
+i_S6:['Close with the thimble until it is close, then the Ratchet until click-click.','سكّر بالـ Thimble لين يقرّب، بعدين الـ Ratchet لين «طق طق».'],i_S7:['Press “Apply lock”.','اضغط «فعّل القفل».'],
+i_S8:['Read 2 numbers: sleeve (mm) and thimble. d = sleeve + thimble × 0.01 mm, then ÷ 10 → cm.','اقرأ رقمين: الـ Sleeve (mm) والـ Thimble. d = Sleeve + Thimble × 0.01 mm، بعدين ÷ 10 ← cm.'],
+w_L1:['If there is a gap or an overlap, the tape is not the real circumference — so π comes out wrong.','لو فيه فراغ أو تداخل، طول الشريط ما يساوي المحيط الحقيقي — فتطلع π غلط.'],
+w_L4:['Starting at 0 means the mark position IS the length. Look straight down so the reading does not shift (parallax).','لما تبدأ من الصفر، مكان العلامة هو الطول نفسه. وانظر من فوق مباشرة عشان ما تتغيّر القراءة (Parallax).'],
+w_D2:['If the empty jaws do not read 0, every reading has the same extra error. Checking first lets you correct it.','لو الفكّين وهم فاضيين ما يقرون صفر، كل قراءاتك فيها نفس الخطأ. لما تفحص أول، تقدر تصحّحه.'],
+w_D4:['The disk must sit across its widest part, so you measure the full diameter.','لازم القرص يكون بين الفكّين من أعرض جزء، عشان تقيس القطر كامل.'],
+w_D6:['Touch, do not squeeze — squeezing changes the reading.','لمس بس، بدون ضغط — الضغط يغيّر القراءة.'],w_D7:['The lock stops the jaw moving while you read and write.','القفل يمنع الفك يتحرّك وأنت تقرأ وتكتب.'],
+w_D8:['Two numbers and one sum: d = MSR + n × 0.01 cm.','رقمين وجمع وحدة: d = MSR + n × 0.01 cm.'],
+w_S2:['Same idea as the vernier: if it does not read 0 when closed, every reading is shifted.','نفس فكرة الورنية: لو ما يقرأ صفر وهو مسكّر، كل القراءات تكون مزاحة.'],
+w_S6:['The ratchet slips at the right pressure, so every measurement uses the same gentle force.','الـ Ratchet يفلت عند الضغط الصحيح، فكل قياس يكون بنفس القوة اللطيفة.'],
+w_S8:['The table is in cm, and 1 cm = 10 mm — that is why you divide by 10.','الجدول بالـ cm، و 1 cm = 10 mm — عشان كذا تقسم على 10.'],
+w_c1:['π is length ÷ length, so it has no unit.','π طول ÷ طول، فما لها وحدة.'],w_c2:['This is eq. 1.3 exactly as written in your manual.','هذي معادلة 1.3 زي ما هي مكتوبة في دليلك.']
+});
+Object.assign(TX,{
+errQ:['Put each source of error in the right group.','حط كل مصدر خطأ في مجموعته الصحيحة.'],
+def_P:['Personal error — comes from the person: careless reading, recording or calculating.','Personal error (شخصي) — سببه الشخص نفسه: قراءة أو تسجيل أو حساب بإهمال.'],
+def_S:['Systematic error — comes from the instrument or the method: it pushes every result the same way (always too big or always too small).','Systematic error (منتظم) — سببه الأداة أو الطريقة: يزيح كل النتائج بنفس الاتجاه (دائماً أكبر أو دائماً أصغر).'],
+def_R:['Random error — unpredictable: sometimes too big, sometimes too small. Repeating and averaging reduces it.','Random error (عشوائي) — ما تقدر تتوقعه: مرة أكبر ومرة أصغر. التكرار وأخذ المتوسط يقلّله.'],
+errWrong:['Not this group. Ask: is it the person? the instrument/method (always the same way)? or unpredictable?','مو هذي المجموعة. اسأل نفسك: سببه الشخص؟ ولا الأداة/الطريقة (دائماً بنفس الاتجاه)؟ ولا شي ما تتوقعه؟'],
+errAll:['Choose a group for every item first.','اختر مجموعة لكل عنصر أول.'],
+er_ok3:['All sources of error classified correctly ✓','صنّفت كل مصادر الخطأ صح ✓'],er_some:['{0} item(s) are in the wrong group — fix the red ones.','{0} في المجموعة الغلط — صحّح اللي بالأحمر.'],
+er_rep:['{0} of {1} sources of error were put in the wrong group (Personal / Systematic / Random).','{0} من {1} مصادر خطأ انحطّت في المجموعة الغلط (Personal / Systematic / Random).'],
+i_err:['Put each source of error in its group: Personal, Systematic or Random. Then press Check.','حط كل مصدر خطأ في مجموعته: Personal أو Systematic أو Random. بعدين اضغط «تحقّق».'],
+h_err:['Ask 3 questions. From the person? → Personal. From the instrument or method, always the same way? → Systematic. Unpredictable, up and down? → Random.','اسأل 3 أسئلة. سببه الشخص؟ ← Personal. سببه الأداة أو الطريقة ودائماً بنفس الاتجاه؟ ← Systematic. ما تتوقعه، مرة فوق ومرة تحت؟ ← Random.'],
+R_final:['Check final answers and units (π no unit, V in cm³), and sort sources of error into Personal / Systematic / Random.','راجع النتائج النهائية ووحداتها (π بلا وحدة، V بالـ cm³)، وصنّف مصادر الخطأ إلى Personal / Systematic / Random.'],
+d24:['Sources of error come in 3 groups (from the manual). Personal = from you: parallax, misreading, loose tape, squeezing. Systematic = from the instrument or method, always the same way: zero error, bad calibration, tape thickness. Random = unpredictable: estimating between lines, not perfectly round, vibrations.','مصادر الخطأ 3 مجموعات (من الدليل). Personal = منك: Parallax، قراءة غلط، شريط رخو، ضغط الكرة. Systematic = من الأداة أو الطريقة ودائماً بنفس الاتجاه: Zero error، معايرة خربانة، سُمك الشريط. Random = ما تتوقعه: التقدير بين الخطوط، مو دائري تماماً، اهتزازات.']
+});
+const WHY={i_L1:'w_L1',i_L4:'w_L4',i_D2:'w_D2',i_D3:'w_D4',i_D4:'w_D4',i_D6:'w_D6',i_D7:'w_D7',i_D8:'w_D8',i_S2:'w_S2',i_S5:'w_S6',i_S6:'w_S6',i_S8:'w_S8',i_c1:'w_c1',i_c2:'w_c2'};
+function t(k,...a){const e=TX[k];const s=e?(LANG==='ar'?e[1]:e[0]):k;return s.replace(/\{(\d)\}/g,(m,i)=>a[i])}
+
+const PIC={
+vern:`<svg viewBox="0 0 120 70"><rect x="6" y="16" width="108" height="9" rx="1" fill="url(#st)" stroke="#6b737a"/>${Array.from({length:22},(_,i)=>`<line x1="${16+i*4.4}" y1="16" x2="${16+i*4.4}" y2="${i%5?19:21}" stroke="#333" stroke-width=".6"/>`).join('')}<path d="M10 25h8v36h-3l-5-22z" fill="url(#st)" stroke="#6b737a"/><path d="M12 16V5h6v11z" fill="url(#st)" stroke="#6b737a"/><rect x="44" y="12" width="28" height="17" rx="2" fill="#a9b1b8" stroke="#59636b"/><path d="M44 25h8l-5 36h-3z" fill="url(#st)" stroke="#6b737a"/><rect x="58" y="6" width="7" height="6" fill="#4b545b"/></svg>`,
+micro:`<svg viewBox="0 0 120 70"><path d="M24 34H16Q8 34 8 44V52Q8 64 22 64H58Q68 64 68 54V40" fill="none" stroke="#41505f" stroke-width="7"/><rect x="18" y="31" width="10" height="7" fill="url(#st)" stroke="#6b737a"/><rect x="36" y="31" width="34" height="7" fill="url(#st)" stroke="#6b737a"/><rect x="64" y="27" width="22" height="15" fill="url(#st)" stroke="#6b737a"/><rect x="84" y="25" width="18" height="19" rx="2" fill="url(#th)" stroke="#59636b"/><rect x="102" y="29" width="9" height="11" rx="2" fill="#8d959c"/></svg>`,
+ruler:`<svg viewBox="0 0 120 70"><rect x="4" y="24" width="112" height="22" rx="2" fill="#f2efe4" stroke="#9b9585"/>${Array.from({length:21},(_,i)=>`<line x1="${8+i*5.2}" y1="24" x2="${8+i*5.2}" y2="${i%5?30:35}" stroke="#333" stroke-width=".7"/>`).join('')}</svg>`,
+disk:`<svg viewBox="0 0 120 70"><ellipse cx="60" cy="40" rx="40" ry="20" fill="#8a5a2b"/><ellipse cx="60" cy="35" rx="40" ry="20" fill="url(#wood)" stroke="#8a5a2b"/><ellipse cx="60" cy="35" rx="22" ry="11" fill="none" stroke="rgba(110,60,20,.3)"/></svg>`,
+sphere:`<svg viewBox="0 0 120 70"><ellipse cx="60" cy="56" rx="16" ry="4" fill="rgba(0,0,0,.18)"/><circle cx="60" cy="38" r="16" fill="url(#ball)"/></svg>`,
+tape:`<svg viewBox="0 0 120 70"><rect x="40" y="48" width="74" height="10" fill="#f6f2e2" stroke="#b7ad8c"/><circle cx="38" cy="36" r="22" fill="#f6f2e2" stroke="#b7ad8c"/><circle cx="38" cy="36" r="9" fill="var(--card)" stroke="#b7ad8c"/></svg>`,
+watch:`<svg viewBox="0 0 120 70"><rect x="56" y="4" width="8" height="8" rx="1" fill="#59636b"/><circle cx="60" cy="38" r="24" fill="#fff" stroke="#3b4248" stroke-width="4"/><line x1="60" y1="38" x2="60" y2="22" stroke="#c42d1e" stroke-width="2"/></svg>`,
+spring:`<svg viewBox="0 0 120 70"><rect x="50" y="4" width="20" height="50" rx="3" fill="#d9dde0" stroke="#59636b"/>${[12,20,28,36,44].map(y=>`<line x1="52" y1="${y}" x2="58" y2="${y}" stroke="#333"/>`).join('')}<path d="M60 54v6a5 5 0 1 1-5 5" fill="none" stroke="#59636b" stroke-width="2"/></svg>`,
+prot:`<svg viewBox="0 0 120 70"><path d="M16 58A44 44 0 0 1 104 58Z" fill="rgba(140,190,240,.35)" stroke="#4d7fae"/><path d="M38 58A22 22 0 0 1 82 58" fill="none" stroke="#4d7fae"/></svg>`,
+beaker:`<svg viewBox="0 0 120 70"><path d="M42 10V60Q42 64 46 64H74Q78 64 78 60V10" fill="rgba(170,210,240,.25)" stroke="#5c8fb8" stroke-width="2"/><rect x="44" y="40" width="32" height="22" fill="rgba(80,150,220,.35)"/></svg>`};
+
+const APP=[
+{id:'vern',name:'Vernier caliper',need:1,fn:['Measures the diameter of the wooden disk.','يقيس قطر القرص الخشبي.'],lc:['Least count 0.01 cm (0.1 mm) · range about 0–15 cm','أصغر قراءة 0.01 cm (0.1 mm) · المدى نحو 0–15 cm']},
+{id:'micro',name:'Micrometer',need:1,fn:['Measures the diameter of the small sphere very precisely.','يقيس قطر الكرة الصغيرة بدقة عالية.'],lc:['Least count 0.01 mm = 0.001 cm · range 0–25 mm','أصغر قراءة 0.01 mm = 0.001 cm · المدى 0–25 mm']},
+{id:'ruler',name:'Ruler',need:1,fn:['Measures the length of the marked paper tape (the circumference).','تقيس طول الشريط الورقي المُعلَّم (المحيط).'],lc:['Least count 0.1 cm (1 mm)','أصغر قراءة 0.1 cm (1 mm)']},
+{id:'disk',name:'Wooden disk',need:1,fn:['The circle: its circumference ÷ diameter gives π.','الدائرة: محيطها ÷ قطرها = π.'],lc:null},
+{id:'sphere',name:'Small sphere',need:1,fn:['The ball whose diameter gives its volume.','الكرة التي يُحسب حجمها من قطرها.'],lc:null},
+{id:'tape',name:'Paper tape',need:1,fn:['Wrapped once around the disk and marked, to get the circumference.','يُلفّ مرة واحدة حول القرص ويُعلَّم لإيجاد المحيط.'],lc:null},
+{id:'watch',name:'Stopwatch',need:0},{id:'spring',name:'Spring balance',need:0},{id:'prot',name:'Protractor',need:0},{id:'beaker',name:'Beaker',need:0}];
+const L2=a=>LANG==='ar'?a[1]:a[0];
+const AIMS=[{t:'To use the vernier caliper and micrometer to measure π and the volume of a small sphere.',ok:1},{t:'To measure the density of the wooden disk using a ruler and a balance.',ok:0},{t:'To verify Newton’s second law using the disk and the sphere.',ok:0},{t:'To find the acceleration due to gravity from the sphere rolling along the paper tape.',ok:0}];
+const ERRS=[
+{c:'P',s:['Parallax','Parallax'],t:['Parallax: reading a scale with your eye not straight above it','Parallax: تقرأ المقياس وعينك مو فوقه مباشرة'],w:['It comes from how the person looks at the scale.','سببه طريقة الشخص في النظر للمقياس.']},
+{c:'P',s:['Misreading the scale','قراءة المقياس غلط'],t:['Reading the scale wrongly (wrong vernier line, missing the half-mm line)','قراءة المقياس غلط (خط ورنية غلط، أو نسيان خط نص الملّيمتر)'],w:['A reading mistake by the person — the manual’s own example of personal error.','خطأ قراءة من الشخص — وهذا مثال الدليل نفسه على Personal error.']},
+{c:'P',s:['Loose / slanted tape','شريط رخو / مايل'],t:['Tape wrapped loosely or slanted, or the pen mark not exactly at the start','الشريط ملفوف رخو أو مايل، أو العلامة مو عند البداية بالضبط'],w:['Carelessness in doing the step — it depends on the person.','إهمال في تنفيذ الخطوة — يعتمد على الشخص.']},
+{c:'P',s:['Squeezing the ball','ضغط الكرة'],t:['Squeezing the ball with the thimble instead of using the ratchet','ضغط الكرة بالـ Thimble بدل استخدام الـ Ratchet'],w:['Wrong use of the instrument by the person.','استخدام خاطئ للأداة من الشخص.']},
+{c:'S',s:['Zero error','Zero error'],t:['Zero error: the vernier or micrometer does not read 0 when closed','Zero error: الورنية أو الميكرومتر ما يقرأ صفر وهو مسكّر'],w:['An improperly zeroed instrument shifts every reading the same way — the manual’s example of systematic error.','أداة صفرها مو مضبوط تزيح كل القراءات بنفس الاتجاه — وهذا مثال الدليل على Systematic error.']},
+{c:'S',s:['Bad calibration','معايرة خربانة'],t:['A badly calibrated ruler (for example shrunk) that always reads high','مسطرة معايرتها خربانة (مثلاً انكمشت) فتقرأ دائماً أكبر'],w:['The instrument is wrong in the same way every time.','الأداة غلط بنفس الطريقة كل مرة.']},
+{c:'S',s:['Tape thickness','سُمك الشريط'],t:['The paper tape has thickness, so L is always slightly too big','الشريط الورقي له سُمك، فيطلع L دائماً أكبر شوي'],w:['It comes from the method and always pushes L the same way (bigger).','سببه الطريقة نفسها، ودائماً يزيد L بنفس الاتجاه.']},
+{c:'R',s:['Estimating between lines','التقدير بين الخطوط'],t:['Estimating between the smallest divisions of a scale','التقدير بين أصغر أقسام المقياس'],w:['Sometimes a bit high, sometimes a bit low — unpredictable. The manual links random error to the fineness of the scale.','مرة أكبر شوي ومرة أصغر — ما تقدر تتوقعه. والدليل يربط Random error بدقة أقسام المقياس.']},
+{c:'R',s:['Not perfectly round','مو دائري تماماً'],t:['The disk or ball is not perfectly round, so d changes a little with position','القرص أو الكرة مو دائريين تماماً، فيتغيّر d شوي حسب المكان'],w:['Each trial is a bit bigger or smaller at random — repeating and averaging reduces it.','كل محاولة تطلع أكبر أو أصغر شوي بشكل عشوائي — التكرار وأخذ المتوسط يقلّله.']},
+{c:'R',s:['Vibrations','اهتزازات'],t:['Small vibrations of the bench or your hand while measuring','اهتزازات بسيطة في الطاولة أو يدك أثناء القياس'],w:['Unpredictable changes in the setup — the manual’s example of random error.','تغيّرات ما تتوقعها في التجربة — وهذا مثال الدليل على Random error.']}];
+const CATL={P:['Personal','Personal (شخصي)'],S:['Systematic','Systematic (منتظم)'],R:['Random','Random (عشوائي)']};
+const CATS=[['name',10],['ident',10],['select',10],['setup',15],['proc',15],['read',15],['rec',10],['calc',10],['final',5]];
+
+let S,DEMO=[],busy=false,drag=null;
+
+function newRun(mode){
+ const D0=Math.round(620+Math.random()*220)/10,s0=Math.round(1200+Math.random()*750)/100;
+ const jd=shuffle([0,0.1,-0.1]).concat([0.2]),js=shuffle([0,0.01,-0.01]);
+ S={mode,st:'aim',ntr1:3,ntr2:3,D:jd.map(j=>rd(D0+j,1)),Sp:js.map(j=>rd(s0+j,2)),L:[],Lread:[],dV:[],dM:[],
+  wrap:{ang:0,marked:false,laid:false,off:0},cal:{open:25,placed:false,locked:false,zero:null},
+  mic:{gap:2,placed:false,locked:false,zero:null,squeeze:false,contact:false},
+  chosen:{},bench:new Set(),aimOpts:shuffle(AIMS),aimPick:-1,aimDone:false,identDone:false,benchDone:false,
+  identOrder:shuffle(['vern','micro','ruler']),errOrder:shuffle(ERRS.map((e,i)=>i)),errRes:null,checks:{},inp:{},locked:{},fails:0,hint:false,hl:'',demoI:0,say:null,fb:null};
+ $('#rep').hidden=true;
+ if(mode==='demo'){DEMO=buildDemo();S.say=['demoIntro']}
+ render();
+}
+function stages(){const a=['aim','ident','select'];for(let i=0;i<S.ntr1;i++)a.push('L'+i,'D'+i);a.push('calc1');for(let i=0;i<S.ntr2;i++)a.push('S'+i);a.push('calc2','errors','submit');return a}
+const tr=()=>+S.st.slice(1);
+function title(s){if(TX['t_'+s])return t('t_'+s);return t('t_'+s[0],+s.slice(1)+1)}
+
+/* ---------- scoring & feedback (messages stored as [key,...args] so they follow the language) ---------- */
+const M=m=>Array.isArray(m)?t(...m):m;
+function chk(cat,key,ok,good,bad){const c=S.checks[key];
+ if(!c)S.checks[key]={cat,ok,credit:ok?1:0,good,bad,retry:false};
+ else if(S.mode!=='exam'&&!c.ok&&ok){c.ok=true;c.credit=.5;c.retry=true}
+ if(!ok)S.fails++;return ok}
+function ck(cat,key,ok,good,bad){chk(cat,key,ok,good,bad);return [ok,ok?good:bad]}
+function fbl(list){S.fb=S.mode==='exam'?{x:1}:{l:list};drawFb()}
+function info(m){S.fb={i:m};drawFb()}
+function drawFb(){const f=S&&S.fb,el=$('#fb');if(!f){el.innerHTML='';return}
+ if(f.x){el.innerHTML=`<p class="nt"><span>✎</span>${esc(t('act'))}</p>`;return}
+ if(f.i){el.innerHTML=`<p class="nt"><span>i</span>${esc(M(f.i))}</p>`;return}
+ el.innerHTML=f.l.map(([ok,m])=>`<p class="${ok?'ok':'no'}"><span>${ok?'✓':'✗'}</span>${esc(M(m))}</p>`).join('')}
+function vRead(mm){const tot=Math.round(mm*10)/10,f=Math.floor(tot+1e-6);return {tot,msr:f/10,n:Math.round((tot-f)*10),d:rd(tot/10,2)}}
+function mRead(g){const sl=Math.floor(g*2+1e-6)/2;return {sl,th:Math.round((g-sl)*100),d:rd(g/10,3)}}
+
+/* ---------- instrument drawings ---------- */
+function arc(r,a0,a1){const p=a=>{const q=(a-90)*Math.PI/180;return (150+r*Math.cos(q)).toFixed(2)+' '+(150+r*Math.sin(q)).toFixed(2)};
+ if(a1-a0>=359.9)return `M${p(a0)}A${r} ${r} 0 1 1 ${p(a0+180)}A${r} ${r} 0 1 1 ${p(a0+359.9)}`;
+ return `M${p(a0)}A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${p(a1)}`}
+function wrapSVG(){const a=S.wrap.ang;let s=`<circle cx="150" cy="150" r="104" fill="url(#wood)" stroke="#8a5a2b" stroke-width="2"/><circle cx="150" cy="150" r="70" fill="none" stroke="rgba(110,60,20,.25)"/><circle cx="150" cy="150" r="36" fill="none" stroke="rgba(110,60,20,.25)"/>`;
+ const T=d=>`<path d="${d}" fill="none" stroke="#b7ad8c" stroke-width="11"/><path d="${d}" fill="none" stroke="#f7f3e3" stroke-width="9"/>`;
+ if(a>0)s+=`<g class="${S.hl==='tape'?'hl':''}">${T(arc(110,0,Math.min(a,360)))}${a>360?T(arc(119,0,a-360)):''}</g>`;
+ s+=`<line x1="150" y1="40" x2="150" y2="22" stroke="#111" stroke-width="2.5"/><text x="150" y="15" font-size="13" text-anchor="middle" class="svgt">${esc(t('start'))}</text>`;
+ if(S.wrap.marked){const r=a>360?119:110,q=(a-90)*Math.PI/180;s+=`<line x1="${150+(r-8)*Math.cos(q)}" y1="${150+(r-8)*Math.sin(q)}" x2="${150+(r+8)*Math.cos(q)}" y2="${150+(r+8)*Math.sin(q)}" stroke="#d0261b" stroke-width="3"/>`}
+ return s}
+function wrapZoomA(a,marked){const ex=120+(a-360)*8;let s=`<rect x="0" y="58" width="240" height="32" fill="url(#wood)"/><line x1="120" y1="58" x2="120" y2="78" stroke="#111" stroke-width="3"/>`;
+ s+=`<rect x="120" y="40" width="120" height="17" fill="#f7f3e3" stroke="#b7ad8c"/>`;
+ if(a>=343&&ex>0){const y=ex>120?35:40;s+=`<rect x="-2" y="${y}" width="${ex+2}" height="17" fill="#fbf8ec" stroke="#a99f7d"/>`;if(marked)s+=`<line x1="${ex}" y1="30" x2="${ex}" y2="62" stroke="#d0261b" stroke-width="3"/>`}
+ s+=`<text x="124" y="88" font-size="12" fill="#2a1a0c">${esc(t('startmark'))}</text>`;return s}
+function wrapZoom(){return wrapZoomA(S.wrap.ang,S.wrap.marked)}
+function curL(){return S.L[tr()]||0}
+function rulerSVG(){const o=S.wrap.off,L=curL();let s=`<rect x="14" y="52" width="632" height="48" rx="3" fill="#f2efe4" stroke="#9b9585"/>`;
+ for(let m=0;m<=300;m++){const x=RX0+m*2,h=m%10===0?18:m%5===0?12:7;s+=`<line x1="${x}" y1="52" x2="${x}" y2="${52+h}" stroke="#2b2b2b" stroke-width="${m%10===0?1.1:.6}"/>`;if(m%10===0)s+=`<text x="${x}" y="88" font-size="11" text-anchor="middle" fill="#2b2b2b">${m/10}</text>`}
+ const xs=RX0+o*RK,xm=RX0+(o+L)*RK,xe=RX0+(o+L+1.4)*RK;
+ s+=`<g data-drag="tape" class="${S.hl==='tape'?'hl':''}" style="cursor:grab"><rect x="${xs}" y="33" width="${xe-xs}" height="18" fill="#f7f3e3" stroke="#b7ad8c"/><line x1="${xs}" y1="33" x2="${xs}" y2="52" stroke="#111" stroke-width="2"/><line x1="${xm}" y1="31" x2="${xm}" y2="52" stroke="#d0261b" stroke-width="2.5"/></g><text x="${xm}" y="24" font-size="12" text-anchor="middle" class="svgt">${esc(t('penmark'))}</text>`;
+ return s}
+function rulerZoomP(o,L,c){const X=v=>160+(v-c)*60;let s=`<rect x="0" y="50" width="320" height="70" fill="#f2efe4"/>`;
+ for(let m=Math.ceil((c-2.8)*10);m<=Math.floor((c+2.8)*10);m++){if(m<0||m>300)continue;const x=X(m/10),h=m%10===0?28:m%5===0?19:11;s+=`<line x1="${x}" y1="50" x2="${x}" y2="${50+h}" stroke="#222" stroke-width="${m%10===0?1.6:1}"/>`;if(m%10===0)s+=`<text x="${x}" y="98" font-size="16" text-anchor="middle" fill="#222">${m/10}</text>`}
+ s+=`<rect x="${X(o)}" y="22" width="${(L+1.4)*60}" height="26" fill="#f7f3e3" stroke="#b7ad8c"/><line x1="${X(o)}" y1="20" x2="${X(o)}" y2="50" stroke="#111" stroke-width="2.5"/><line x1="${X(o+L)}" y1="16" x2="${X(o+L)}" y2="50" stroke="#d0261b" stroke-width="2.5"/>`;
+ return s}
+function rulerZoom(c){return rulerZoomP(S.wrap.off,curL(),c)}
+function calSVG(c,D,hl){const xs=VX0+c.open*VK;let s='';
+ if(c.placed){const r=D*VK/2;s+=`<g class="${hl==='disk'?'hl':''}"><circle cx="${VX0+r}" cy="150" r="${r}" fill="url(#wood)" stroke="#8a5a2b" stroke-width="2"/><circle cx="${VX0+r}" cy="150" r="${r*.62}" fill="none" stroke="rgba(110,60,20,.25)"/><circle cx="${VX0+r}" cy="150" r="${r*.3}" fill="none" stroke="rgba(110,60,20,.25)"/></g>`}
+ s+=`<rect x="40" y="40" width="590" height="32" rx="2" fill="url(#st)" stroke="#69727a"/>`;
+ for(let m=0;m<=150;m++){const x=VX0+m*VK,h=m%10===0?14:m%5===0?10:6;s+=`<line x1="${x}" y1="40" x2="${x}" y2="${40+h}" stroke="#1d2226" stroke-width=".7"/>`;if(m%10===0)s+=`<text x="${x}" y="66" font-size="9" text-anchor="middle" fill="#1d2226">${m/10}</text>`}
+ s+=`<path d="M${VX0-34} 72H${VX0}V205H${VX0-6}L${VX0-34} 118Z" fill="url(#st)" stroke="#69727a"/><path d="M${VX0-16} 40H${VX0}V8H${VX0-5}Z" fill="url(#st)" stroke="#69727a"/>`;
+ s+=`<g data-drag="jaw" class="${hl==='jaw'?'hl':''}" style="cursor:grab"><path d="M${xs} 72H${xs+34}L${xs+6} 205H${xs}Z" fill="url(#st)" stroke="#69727a"/><path d="M${xs} 40H${xs+16}L${xs+5} 8H${xs}Z" fill="url(#st)" stroke="#69727a"/><rect x="${xs}" y="34" width="74" height="44" rx="3" fill="#b4bcc3" fill-opacity=".88" stroke="#59636b"/>`;
+ for(let i=0;i<=10;i++){const x=xs+i*.9*VK;s+=`<line x1="${x}" y1="72" x2="${x}" y2="${i%5?66:62}" stroke="#1d2226" stroke-width=".7"/>`}
+ s+=`<circle cx="${xs+22}" cy="88" r="7" fill="#7d868d" stroke="#4a5359"/></g>`;
+ s+=`<g class="${hl==='lock'?'hl':''}"><rect x="${xs+48}" y="20" width="14" height="14" rx="2" fill="${c.locked?'#2f7d4f':'#59636b'}"/><rect x="${xs+45}" y="14" width="20" height="7" rx="2" fill="#3c444b"/></g>`;
+ s+=`<text x="${VX0-8}" y="224" font-size="13" text-anchor="end" class="svgt">Fixed jaw</text><text x="${xs+8}" y="224" font-size="13" class="svgt">Sliding jaw</text><text x="${xs+70}" y="20" font-size="13" class="svgt">Lock screw${c.locked?' (tight)':''}</text><text x="628" y="92" font-size="13" text-anchor="end" class="svgt">Main scale (cm)</text>`;
+ return s}
+function calZoom(p,o={}){const Z=22,left=p-6,X=m=>14+(m-left)*Z,f=Math.floor(p+1e-6),n=Math.round((p-f)*10)%10;let s=`<rect x="0" y="0" width="600" height="86" fill="#e1e5e8"/><rect x="0" y="86" width="600" height="84" fill="#b6bec5"/>`;
+ if(o.msr)s+=`<rect x="${X(f)-8}" y="44" width="16" height="44" rx="3" fill="#ffd400"/><rect x="${X(p)-8}" y="84" width="16" height="40" rx="3" fill="#ffd400"/><text x="${X(f)}" y="18" font-size="14" font-weight="700" text-anchor="middle" fill="#15191c">MSR</text>`;
+ if(o.n){const x=X(p+n*.9);s+=`<rect x="${x-9}" y="46" width="18" height="76" rx="3" fill="#57c98c"/><text x="${x}" y="162" font-size="14" font-weight="700" text-anchor="middle" fill="#15191c">n = ${n}</text>`}
+ for(let m=Math.max(0,Math.ceil(left));m<=Math.floor(left+27);m++){const x=X(m);if(x<4||x>596)continue;const h=m%10===0?36:m%5===0?25:15;s+=`<line x1="${x}" y1="86" x2="${x}" y2="${86-h}" stroke="#15191c" stroke-width="1.4"/>`;if(m%10===0)s+=`<text x="${x}" y="40" font-size="16" text-anchor="middle" fill="#15191c">${m/10}</text>`}
+ for(let i=0;i<=10;i++){const x=X(p+i*.9),h=i%5===0?30:18;s+=`<line x1="${x}" y1="86" x2="${x}" y2="${86+h}" stroke="#15191c" stroke-width="1.4"/>`;if(i%5===0)s+=`<text x="${x}" y="136" font-size="15" text-anchor="middle" fill="#15191c">${i}</text>`}
+ return s}
+function micSVG(m,sd,g,hl){const xs=MA+g*MK,xt=372+g*MK;let s='';
+ s+=`<path d="M150 110H122Q100 110 100 134V196Q100 226 132 226H330Q356 226 356 200V128" fill="none" stroke="#41505f" stroke-width="24" stroke-linejoin="round"/>`;
+ s+=`<rect x="138" y="100" width="${MA-138}" height="20" fill="url(#st)" stroke="#69727a" class="${hl==='anvil'?'hl':''}"/>`;
+ s+=`<rect x="${xs}" y="101" width="${Math.max(0,380-xs)}" height="18" fill="url(#st)" stroke="#69727a"/>`;
+ s+=`<rect x="356" y="92" width="190" height="36" fill="url(#st)" stroke="#69727a"/><line x1="372" y1="110" x2="546" y2="110" stroke="#222"/>`;
+ for(let k=0;k<=50;k++){const x=372+k*3;s+=`<line x1="${x}" y1="110" x2="${x}" y2="${k%2?115:104}" stroke="#222" stroke-width=".7"/>`}
+ s+=`<g class="${hl==='thimble'?'hl':''}"><rect x="${xt}" y="88" width="84" height="44" rx="3" fill="url(#th)" stroke="#59636b"/>${Array.from({length:9},(_,i)=>`<line x1="${xt+44+i*4}" y1="90" x2="${xt+44+i*4}" y2="130" stroke="rgba(0,0,0,.25)"/>`).join('')}</g>`;
+ s+=`<rect x="${xt+84}" y="98" width="26" height="24" rx="3" fill="#8d959c" stroke="#59636b" class="${hl==='ratchet'?'hl':''}"/>`;
+ s+=`<rect x="340" y="70" width="28" height="11" rx="3" fill="${m.locked?'#2f7d4f':'#59636b'}" class="${hl==='lock'?'hl':''}"/>`;
+ if(m.placed)s+=`<circle cx="${MA+sd*MK/2}" cy="110" r="${sd*MK/2}" fill="url(#ball)"/>`;
+ s+=`<text x="166" y="146" font-size="13" text-anchor="end" class="svgt">Anvil</text><text x="${(xs+356)/2}" y="94" font-size="13" text-anchor="middle" class="svgt">${xs<318?'Spindle':''}</text><text x="376" y="170" font-size="13" class="svgt">Sleeve</text><text x="${xt+42}" y="150" font-size="13" text-anchor="middle" class="svgt">Thimble</text><text x="${xt+97}" y="82" font-size="13" text-anchor="middle" class="svgt">Ratchet</text><text x="354" y="62" font-size="13" text-anchor="middle" class="svgt">Lock${m.locked?' (on)':''}</text><text x="100" y="254" font-size="13" class="svgt">Frame</text>`;
+ return s}
+function micZoom(g,o={}){const Z=26,E=330,X=v=>E-(g-v)*Z,sl=Math.floor(g*2+1e-6)/2,v=rd((g-sl)*100,4);let s=`<rect x="0" y="52" width="${E}" height="76" fill="#d9dee2"/>`;
+ if(o.sl){const x=X(sl),half=sl%1!==0;s+=`<rect x="${x-8}" y="${half?86:64}" width="16" height="${half?26:30}" rx="3" fill="#ffd400"/><text x="${E-6}" y="40" font-size="14" font-weight="700" text-anchor="end" class="svgt">Sleeve = ${sl} mm</text>`}
+ s+=`<line x1="0" y1="90" x2="${E}" y2="90" stroke="#15191c" stroke-width="1.5"/>`;
+ for(let k=0;k<=Math.floor(g*2+1e-6);k++){const q=k/2,x=X(q);if(x<2)continue;if(k%2===0){s+=`<line x1="${x}" y1="90" x2="${x}" y2="70" stroke="#15191c" stroke-width="1.5"/>`;if(q%5===0)s+=`<text x="${x}" y="64" font-size="14" text-anchor="middle" fill="#15191c">${q}</text>`}else s+=`<line x1="${x}" y1="90" x2="${x}" y2="107" stroke="#15191c" stroke-width="1.5"/>`}
+ s+=`<rect x="${E}" y="22" width="250" height="136" fill="url(#th)" stroke="#59636b"/>`;
+ if(o.th)s+=`<rect x="${E+2}" y="83" width="64" height="14" rx="3" fill="#57c98c"/><text x="${E+8}" y="175" font-size="14" font-weight="700" class="svgt">Thimble = ${Math.round(v)}</text>`;
+ for(let q=-7;q<=7;q++){const d=Math.floor(v)+q,y=90-(d-v)*9.5;if(y<27||y>153)continue;const dd=((d%50)+50)%50;s+=`<line x1="${E}" y1="${y}" x2="${E+(dd%5===0?24:13)}" y2="${y}" stroke="#15191c" stroke-width="1.3"/>`;if(dd%5===0)s+=`<text x="${E+30}" y="${y+5}" font-size="13" fill="#15191c">${dd}</text>`}
+ return s}
+const cD=()=>S.D[tr()],mS=()=>S.Sp[tr()];
+function cContact(){const c=S.cal;return c.placed?c.open-cD()<1e-6:c.open<1e-6}
+function setOpen(x){const c=S.cal;c.open=rd(clamp(x,c.placed?cD():0,150),2)}
+function micShown(){const m=S.mic;return m.placed&&m.contact&&m.squeeze?rd(mS()-0.01,2):m.gap}
+function drawInst(){const g=id=>document.getElementById(id);
+ if(g('wr'))g('wr').innerHTML=wrapSVG();if(g('wz'))g('wz').innerHTML=wrapZoom();if(g('ang'))g('ang').value=S.wrap.ang;
+ if(g('ru'))g('ru').innerHTML=rulerSVG();if(g('z1'))g('z1').innerHTML=rulerZoom(S.wrap.off);if(g('z2'))g('z2').innerHTML=rulerZoom(S.wrap.off+curL());
+ if(g('cv'))g('cv').innerHTML=calSVG(S.cal,cD(),S.hl);if(g('cz'))g('cz').innerHTML=calZoom(S.cal.open);
+ if(g('mv'))g('mv').innerHTML=micSVG(S.mic,mS(),micShown(),S.hl);if(g('mz'))g('mz').innerHTML=micZoom(micShown());
+ if(S.mode==='guided'&&!$('#lab').hidden){$('#modebar').innerHTML=modeBar();applyGlow()}}
+
+/* ---------- stage views ---------- */
+const V=k=>esc(S.inp[k]??'');
+const ex=()=>S.mode==='exam';
+const nextBtn=()=>`<div class="btns"><button class="go" data-a="next">${t('cont')}</button></div>`;
+function choice(q){return `<p class="q">${esc(t(q))}</p><div class="choice">${[['ruler','Ruler'],['vern','Vernier caliper'],['micro','Micrometer']].map(([id,n])=>`<button class="pick" data-a="choose" data-v="${id}"><span class="pic">${PIC[id]}</span>${n}</button>`).join('')}</div>`}
+function stAim(){return `<p>${ex()?'<b dir="ltr">Experiment # 1 — Measurements.</b> ':''}${esc(t('aimQ'))}</p><div class="opts">${S.aimOpts.map((o,i)=>`<button dir="ltr" class="opt ${S.aimPick===i?(ex()?'pick':(o.ok?'good':'bad')):''}" data-a="aim" data-v="${i}" ${S.aimDone?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>${S.aimDone?nextBtn():''}`}
+function stIdent(){const names=['','Vernier caliper','Micrometer','Ruler','Spring balance','Protractor'],lcs=['','1 cm','0.1 cm','0.01 cm','0.001 cm'];
+ const sel=(k,o)=>`<select data-k="${k}" ${S.identDone?'disabled':''}>${o.map(x=>`<option ${S.inp[k]===x?'selected':''} value="${x}">${x||t('choose')}</option>`).join('')}</select>`;
+ return `<p>${esc(t('identQ'))}</p><div class="idc">${S.identOrder.map((id,i)=>`<div class="card"><b>${esc(t('pic',i+1))}</b>${PIC[id]}<label class="mut">${esc(t('name'))} ${sel('id_'+id,names)}</label><label class="mut">${esc(t('lc'))} ${sel('lc_'+id,lcs)}</label></div>`).join('')}</div>${S.identDone?nextBtn():`<div class="btns"><button class="go" data-a="ident">${t('check')}</button></div>`}`}
+function stSel(){return `<p>${ex()?esc(t('avail')):''}${esc(t('selQ'))}</p><div class="shelf">${APP.map(a=>`<button class="pick ${S.bench.has(a.id)?'on':''}" data-a="shelf" data-v="${a.id}" ${S.benchDone?'disabled':''} aria-pressed="${S.bench.has(a.id)}"><span class="pic">${PIC[a.id]}</span>${a.name}</button>`).join('')}</div>${S.benchDone?nextBtn():`<div class="btns"><button class="go" data-a="bench">${t('bench')}</button></div>`}`}
+function stL(i){const w=S.wrap,dis=w.marked?'disabled':'';
+ let h=`<div class="pair"><figure class="inst"><svg id="wr" viewBox="0 0 300 300" role="img" aria-label="Wooden disk with paper tape"></svg><figcaption>${esc(t('wrCap'))}</figcaption></figure><div><figure class="inst"><svg id="wz" viewBox="0 0 240 90" role="img" aria-label="Close-up of the tape ends"></svg><figcaption>${esc(t('wzCap'))}</figcaption></figure>
+ <label for="ang" class="rec">${esc(t('wrapLbl'))}</label><input id="ang" type="range" min="0" max="390" step="0.5" data-k="ang" value="${w.ang}" ${dis}>
+ <div class="btns" dir="ltr"><button data-a="wstep" data-v="-0.5" ${dis}>${esc(t('unwrapL'))}</button><button data-a="wstep" data-v="0.5" ${dis}>${esc(t('wrapL'))}</button></div><div class="btns"><button class="go" data-a="markTape" ${dis}>${esc(t('markBtn'))}</button></div></div></div>`;
+ if(w.marked){
+  if(i===0&&!S.chosen.L)h+=choice('chL');
+  else if(!w.laid)h+=`<div class="btns"><button class="go" data-a="lay">${esc(t('layBtn'))}</button></div>`;
+  else h+=`<figure class="inst"><svg id="ru" class="drag" viewBox="0 0 660 104" role="img" aria-label="Ruler with tape"></svg><figcaption>${esc(t('ruCap'))}</figcaption></figure>
+  <div class="pair" dir="ltr"><figure class="inst"><svg id="z1" viewBox="0 0 320 120"></svg><figcaption dir="auto">${esc(t('z1Cap'))}</figcaption></figure><figure class="inst"><svg id="z2" viewBox="0 0 320 120"></svg><figcaption dir="auto">${esc(t('z2Cap'))}</figcaption></figure></div>
+  <div class="btns" dir="ltr"><button data-a="nudge" data-v="-0.1">◀ 1 mm</button><button data-a="nudge" data-v="-0.05">◀ ½ mm</button><button data-a="nudge" data-v="0.05">½ mm ▶</button><button data-a="nudge" data-v="0.1">1 mm ▶</button></div>
+  <div class="fields"><label class="tb">${esc(t('Lfield',i+1))}<input data-k="L${i}" inputmode="decimal" value="${V('L'+i)}"></label><button class="go" data-a="recL">${esc(t('recL'))}</button></div>`}
+ return h}
+function stD(i){if(i===0&&!S.chosen.D)return choice('chD');
+ const c=S.cal;
+ return `<figure class="inst"><svg id="cv" class="drag" viewBox="0 0 640 300" role="img" aria-label="Vernier caliper"></svg><figcaption>${esc(t('cvCap'))}</figcaption></figure>
+ <figure class="inst"><svg id="cz" viewBox="0 0 600 170" role="img" aria-label="Magnified vernier scales"></svg><figcaption>${esc(t('czCap'))}</figcaption></figure>
+ <div class="btns" dir="ltr">${[-1,-0.1,0.1,1].map(v=>`<button data-a="cmove" data-v="${v}">${esc(t(v<0?'closeMm':'openMm',Math.abs(v)))}</button>`).join('')}</div>
+ <div class="btns"><button data-a="cplace">${esc(t(c.placed?'rmDisk':'placeDisk'))}</button><button data-a="clock">${esc(t(c.locked?'loosen':'tighten'))}</button></div>
+ ${i===0?`<div class="fields"><label>${esc(t('zeroCm'))}<input data-k="zV" inputmode="decimal" value="${V('zV')}" ${c.zero!==null?'disabled':''}></label><button data-a="czero" ${c.zero!==null?'disabled':''}>${esc(t('recZero'))}</button></div>`:''}
+ <div class="fields"><label>${esc(t('msrL'))}<input data-k="msr${i}" inputmode="decimal" value="${V('msr'+i)}"></label><label>${esc(t('vnL'))}<input data-k="vn${i}" inputmode="numeric" value="${V('vn'+i)}"></label><label class="tb">${esc(t('dField',i+1))}<input data-k="d${i}" inputmode="decimal" value="${V('d'+i)}"></label><button class="go" data-a="crec">${esc(t('recRead'))}</button></div>`}
+function stS(i){if(i===0&&!S.chosen.S)return choice('chS');
+ const m=S.mic,b=(v,l)=>`<button data-a="thim" data-v="${v}">${esc(t(l))}</button>`;
+ return `<figure class="inst"><svg id="mv" viewBox="0 0 640 260" role="img" aria-label="Micrometer"></svg><figcaption>${esc(t('mvCap'))}</figcaption></figure>
+ <figure class="inst"><svg id="mz" viewBox="0 0 600 180" role="img" aria-label="Magnified sleeve and thimble"></svg><figcaption>${esc(t('mzCap'))}</figcaption></figure>
+ <div class="btns">${b(2.5,'th5o')}${b(0.5,'th1o')}${b(0.125,'thqo')}${b(-0.125,'thqc')}${b(-0.5,'th1c')}${b(-2.5,'th5c')}<button data-a="rat">${esc(t('ratBtn'))}</button></div>
+ <div class="btns"><button data-a="mplace">${esc(t(m.placed?'rmSph':'placeSphB'))}</button><button data-a="mlock">${esc(t(m.locked?'relLock':'appLock'))}</button></div>
+ ${i===0?`<div class="fields"><label>${esc(t('zeroMm'))}<input data-k="zM" inputmode="decimal" value="${V('zM')}" ${m.zero!==null?'disabled':''}></label><button data-a="mzero" ${m.zero!==null?'disabled':''}>${esc(t('recZero'))}</button></div>`:''}
+ <div class="fields"><label>${esc(t('slL'))}<input data-k="sl${i}" inputmode="decimal" value="${V('sl'+i)}"></label><label>${esc(t('thL'))}<input data-k="th${i}" inputmode="numeric" value="${V('th'+i)}"></label><label class="tb">${esc(t('sField',i+1))}<input data-k="s${i}" inputmode="decimal" value="${V('s'+i)}"></label><button class="go" data-a="mrec">${esc(t('recRead'))}</button></div>`}
+function stC1(){const f=(k,l,u)=>`<label${k[0]==='m'?' class="tb"':''}>${l}${u?` <span class="mut">(${u})</span>`:''}<input data-k="${k}" inputmode="decimal" value="${V(k)}"></label>`,e=ex();
+ return `<p>${esc(t(e?'c1e':'c1g'))}</p>
+ <div class="fields">${f('mL',esc(t('meanL')),'cm')}${f('mD',esc(t('meanD')),'cm')}${f('pi',e?esc(t('piM')):'<span dir="ltr">π = L̄ ÷ d̄</span>','')}${f('E',e?esc(t('Eabs')):'<span dir="ltr">E = |π − 3.14|</span>','')}${f('fr',esc(t(e?'frL':'frF')),'')}${f('pc',esc(t('pcL')),'%')}</div>
+ <div class="btns"><button class="go" data-a="calc1">${esc(t(e?'sub1':'chkCalc'))}</button>${S.ntr1===3?`<button data-a="add4">${esc(t('add4B'))}</button>`:''}</div>`}
+function stC2(){const e=ex();return `<p>${esc(t(e?'c2e':'c2g'))}</p>
+ <div class="fields"><label class="tb">Table 2 · π =<input data-k="piU" inputmode="decimal" value="${V('piU')}"></label><label class="tb">${esc(t('meanD'))} <span class="mut">(cm)</span><input data-k="mS" inputmode="decimal" value="${V('mS')}"></label><label>${esc(t('volV'))}<input data-k="V" inputmode="decimal" value="${V('V')}"></label><label>${esc(t('unitV'))}<select data-k="Vu">${['','cm','cm²','cm³','mm³'].map(u=>`<option ${S.inp.Vu===u?'selected':''} value="${u}">${u||t('choose')}</option>`).join('')}</select></label></div>
+ <div class="btns"><button class="go" data-a="calc2">${esc(t(e?'sub2':'check'))}</button></div>`}
+function stErr(){const e=ex(),R=S.errRes;
+ return `<p class="q">${esc(t('errQ'))}</p>${e?'':`<div class="defs">${['P','S','R'].map(c=>`<p class="def">${esc(t('def_'+c))}</p>`).join('')}</div>`}
+ ${S.errOrder.map(i=>{const x=ERRS[i],pk=S.inp['e'+i],r=R&&!e?R[i]:null;return `<div class="erow ${r===true?'okr':r===false?'nor':''}" data-i="${i}"><p>${esc(L2(x.t))}</p><div class="seg3">${['P','S','R'].map(c=>`<button class="${pk===c?'on':''}" data-a="epick" data-v="${i}:${c}" aria-pressed="${pk===c}">${esc(L2(CATL[c]))}</button>`).join('')}</div>${r===false?`<p class="not" style="margin:8px 0 0">✗ ${esc(t('errWrong'))}</p>`:r===true?`<p class="okt" style="margin:8px 0 0">✓ ${esc(L2(x.w))}</p>`:''}</div>`}).join('')}
+ <div class="btns"><button class="go" data-a="errs">${esc(t(e?'submitB':'check'))}</button></div>`}
+function stSub(){return `<p>${esc(t(S.mode==='demo'?'s_demo':'s_done'))}</p>${S.mode==='demo'?'':`<div class="btns"><button class="go" data-a="submit">${esc(t('subExp'))}</button></div>`}`}
+function stageHTML(){const s=S.st,b=s==='aim'?stAim():s==='ident'?stIdent():s==='select'?stSel():s==='calc1'?stC1():s==='calc2'?stC2():s==='errors'?stErr():s==='submit'?stSub():{L:stL,D:stD,S:stS}[s[0]](tr());return `<h2 class="st">${esc(title(s))}</h2>${b}`}
+function activeKeys(){const s=S.st;if(s==='calc1')return['mL','mD'];if(s==='calc2')return['piU','mS'];const n=s.slice(1);return {L:['L'+n],D:['d'+n],S:['s'+n]}[s[0]]||[]}
+function tablesHTML(){const act=activeKeys(),cell=k=>{const a=act.includes(k),r=S.locked[k];return `<td class="num ${a?'act':''}">${esc(r??(a?(S.inp[k]||'…'):''))}</td>`};
+ let h='<div class="scroll" dir="ltr"><table><caption>Table 1 — Part one</caption><thead><tr><th>Number of trial</th><th>L (cm)</th><th>d (cm)</th></tr></thead><tbody>';
+ for(let i=0;i<4;i++)h+=`<tr class="${i>=S.ntr1?'off':''}"><td>${i+1}</td>${cell('L'+i)}${cell('d'+i)}</tr>`;
+ h+=`<tr class="mean"><td>Mean value</td>${cell('mL')}${cell('mD')}</tr></tbody></table></div><div class="scroll" dir="ltr" style="margin-top:14px"><table><caption>Table 2 — Part two</caption><thead><tr><th>Number of trial</th><th>d (cm)</th></tr></thead><tbody><tr><td>π =</td>${cell('piU')}</tr>`;
+ for(let i=0;i<3;i++)h+=`<tr><td>${i+1}</td>${cell('s'+i)}</tr>`;
+ return h+`<tr class="mean"><td>Mean value</td>${cell('mS')}</tr></tbody></table></div><p class="mut" style="margin-top:8px">${esc(t('simNote'))}</p>`}
+function stepsHTML(){const a=stages(),i=a.indexOf(S.st),cs=Object.values(S.checks),mis=cs.filter(c=>!c.ok||c.retry).length;
+ return `<h3 style="margin-top:0">${esc(t(ex()?'examProg':'proc'))}</h3><ol class="sl">${a.map((s,j)=>`<li class="${j<i?'d':j===i?'c':''}">${j<i?'✓ ':''}${esc(title(s))}</li>`).join('')}</ol>${S.mode==='guided'?`<p class="mut" style="margin-top:8px">${esc(t('progress',i,a.length,mis))}</p>`:''}<div class="btns"><button data-a="restart">${esc(t('restartB'))}</button></div>`}
+function instrKey(){const s=S.st,k=s[0];if(s==='aim')return 'i_aim';if(s==='ident')return 'i_ident';if(s==='select')return 'i_sel';
+ if(s==='calc1')return 'i_c1';if(s==='calc2')return 'i_c2';if(s==='errors')return 'i_err';if(s==='submit')return 'i_sub';
+ const i=tr();
+ if(k==='L'){const w=S.wrap;if(!w.marked)return 'i_L1';if(i===0&&!S.chosen.L)return 'i_L2';if(!w.laid)return 'i_L3';return 'i_L4'}
+ if(k==='D'){const c=S.cal;if(i===0&&!S.chosen.D)return 'i_D1';if(i===0&&c.zero===null)return 'i_D2';if(!c.placed)return c.open<cD()+0.5?'i_D3':'i_D4';if(!cContact())return c.locked?'i_D5':'i_D6';if(!c.locked)return 'i_D7';return 'i_D8'}
+ if(k==='S'){const m=S.mic;if(i===0&&!S.chosen.S)return 'i_S1';if(i===0&&m.zero===null)return 'i_S2';if(!m.placed)return m.gap<mS()+0.3?'i_S3':'i_S4';if(m.squeeze)return 'i_S5';if(!m.contact)return 'i_S6';if(!m.locked)return 'i_S7';return 'i_S8'}
+ return 'i_sub'}
+function subsHTML(){const s=S.st;if(!/^[LDS]\d$/.test(s))return '';const k=s[0],i=tr();let a;
+ if(k==='L'){const w=S.wrap;a=[['ss_wrap',w.marked]];if(i===0)a.push(['ss_choose',!!S.chosen.L]);a.push(['ss_lay',w.laid],['ss_readL',false])}
+ else if(k==='D'){const c=S.cal;a=[];if(i===0)a.push(['ss_choose',!!S.chosen.D],['ss_zero',c.zero!==null]);a.push(['ss_open',c.placed||c.open>=cD()+0.5],['ss_place',c.placed],['ss_close',c.placed&&cContact()],['ss_lock',c.placed&&c.locked],['ss_read',false])}
+ else{const m=S.mic;a=[];if(i===0)a.push(['ss_choose',!!S.chosen.S],['ss_zero',m.zero!==null]);a.push(['ss_open',m.placed||m.gap>=mS()+0.3],['ss_place',m.placed],['ss_closeR',m.placed&&m.contact&&!m.squeeze],['ss_lock',m.placed&&m.locked],['ss_read',false])}
+ const cur=a.findIndex(x=>!x[1]);
+ return `<div class="chips">${a.map((x,j)=>`<span class="chip ${x[1]?'d':j===cur?'c':''}">${x[1]?'✓ ':''}${esc(t(x[0]))}</span>`).join('')}</div>`}
+function nextTarget(){const s=S.st,k=s[0],i=/^[LDS]\d$/.test(s)?tr():0;
+ if(s==='aim')return S.aimDone?['[data-a=next]']:['.opts'];
+ if(s==='ident')return S.identDone?['[data-a=next]']:['select[data-k]','[data-a=ident]'];
+ if(s==='select')return S.benchDone?['[data-a=next]']:[S.bench.size?'[data-a=bench]':'.shelf'];
+ if(s==='calc1')return['[data-k=mL]','[data-k=mD]','[data-k=pi]','[data-k=E]','[data-k=fr]','[data-k=pc]','[data-a=calc1]'];
+ if(s==='calc2')return['[data-k=piU]','[data-k=mS]','[data-k=V]','[data-k=Vu]','[data-a=calc2]'];
+ if(s==='errors'){const u=S.errOrder.find(i=>!S.inp['e'+i]||(S.errRes&&S.errRes[i]===false));return u!=null?[`.erow[data-i="${u}"] .seg3`]:['[data-a=errs]']}if(s==='submit')return['[data-a=submit]'];
+ if(k==='L'){const w=S.wrap;if(!w.marked)return['#ang','[data-a=markTape]'];if(i===0&&!S.chosen.L)return['.choice'];if(!w.laid)return['[data-a=lay]'];return Math.abs(w.off)>0.04?['#ru','[data-k=L'+i+']','[data-a=recL]']:['[data-k=L'+i+']','[data-a=recL]']}
+ if(k==='D'){const c=S.cal;if(i===0&&!S.chosen.D)return['.choice'];
+  if(i===0&&c.zero===null){if(c.placed)return c.locked?['[data-a=clock]']:['[data-a=cplace]'];if(c.open>1e-6)return c.locked?['[data-a=clock]']:['[data-a=cmove][data-v="-1"]'];return['#cz','[data-k=zV]','[data-a=czero]']}
+  if(!c.placed)return c.locked?['[data-a=clock]']:c.open<cD()+0.5?['[data-a=cmove][data-v="1"]']:['[data-a=cplace]'];
+  if(!cContact())return c.locked?['[data-a=clock]']:['[data-a=cmove][data-v="-1"]','[data-a=cmove][data-v="-0.1"]'];
+  if(!c.locked)return['[data-a=clock]'];
+  return['#cz','[data-k=msr'+i+']','[data-k=vn'+i+']','[data-k=d'+i+']','[data-a=crec]']}
+ if(k==='S'){const m=S.mic,s0=mS();if(i===0&&!S.chosen.S)return['.choice'];
+  if(i===0&&m.zero===null){if(m.placed)return m.locked?['[data-a=mlock]']:['[data-a=mplace]'];if(m.locked)return['[data-a=mlock]'];if(m.contact&&m.gap<1e-9)return['#mz','[data-k=zM]','[data-a=mzero]'];return m.gap>0.5?['[data-a=thim][data-v="-0.5"]']:['[data-a=rat]']}
+  if(!m.placed){if(m.locked)return['[data-a=mlock]'];return m.gap<s0+0.3?['[data-a=thim][data-v="2.5"]']:['[data-a=mplace]']}
+  if(m.squeeze)return m.locked?['[data-a=mlock]']:['[data-a=thim][data-v="0.125"]'];
+  if(!m.contact)return m.gap-s0>0.6?['[data-a=thim][data-v="-0.5"]']:['[data-a=rat]'];
+  if(!m.locked)return['[data-a=mlock]'];
+  return['#mz','[data-k=sl'+i+']','[data-k=th'+i+']','[data-k=s'+i+']','[data-a=mrec]']}
+ return[]}
+function applyGlow(){document.querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'));if(!S||S.mode!=='guided'||$('#lab').hidden)return;const root=$('#stage');
+ for(const sel of nextTarget()){let stop=false;
+  for(let e of root.querySelectorAll(sel)){const fill=(e.tagName==='INPUT'&&e.type!=='range')||e.tagName==='SELECT';
+   if(fill){if(!e.disabled&&!e.value){e.classList.add('glow');stop=true;break}}else{if(e.tagName.toLowerCase()==='svg')e=e.parentElement;e.classList.add('glow')}}
+  if(stop)break}}
+function hint(){const k=S.st[0],s=S.st;const map={aim:'h_aim',ident:'h_ident',select:'h_sel',calc1:'h_c1',calc2:'h_c2',errors:'h_err'};if(map[s])return t(map[s]);return {L:t('h_L'),D:t('h_D'),S:t('h_S')}[k]||''}
+function modeBar(){if(S.mode==='demo'){const n=DEMO.length,i=S.demoI;return `<div class="mb"><div class="lhead"><span class="tag">${esc(t('demoStep',i,n))}</span><div class="pbar"><i style="width:${i/n*100}%"></i></div></div>${subsHTML()}<p class="say">${esc(M(S.say))}</p><div class="btns"><button class="go" data-a="dnext" ${i>=n||busy?'disabled':''}>${esc(t(i===0?'startDemo':i>=n?'finished':'nextStep'))}</button><button data-a="restart">${esc(t('restartDemo'))}</button></div></div>`}
+ if(ex())return `<div class="mb exam"><p class="tag">${esc(t('examTag'))}</p><p class="say">${esc(t('examTxt'))}</p></div>`;
+ const st=stages(),si=st.indexOf(S.st),k=instrKey(),w=WHY[k],h=S.hint||S.fails>=2;
+ return `<div class="mb"><div class="lhead"><span class="tag">${esc(t('stepOf',si+1,st.length))}</span><div class="pbar"><i style="width:${si/st.length*100}%"></i></div></div>${subsHTML()}
+ <p class="tag">${esc(t('nowDo'))}</p><p class="say">${esc(t(k))}</p><p class="mut">${esc(t('glowNote'))}</p>
+ <div class="btns">${w?`<button class="whyb" data-a="why">${esc(t('whyQ'))}</button>`:''}${h?'':`<button class="whyb" data-a="hint">${esc(t('showHint'))}</button>`}</div>
+ ${w&&S.why?`<p class="why">${esc(t(w))}</p>`:''}${h?`<p class="hint"><b>${esc(t('hintL'))}</b> ${esc(hint())}</p>`:''}</div>`}
+function render(){$('#modebar').innerHTML=modeBar();$('#stage').innerHTML=stageHTML();$('#tables').innerHTML=tablesHTML();$('#steps').innerHTML=stepsHTML();drawFb();drawInst();applyGlow()}
+
+/* ---------- actions ---------- */
+const A={
+lang(){LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('exp1lang',LANG)}catch(e){}applyLang();if(S&&!$('#lab').hidden)render();if(!$('#rep').hidden)showReport()},
+tab(v){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));const isL=v==='learn';$('#learn').hidden=!isL;$('#lab').hidden=isL;if(!isL)newRun(v);window.scrollTo({top:0})},
+restart(){newRun(S.mode)},
+hint(){S.hint=true;render()},
+why(){S.why=!S.why;$('#modebar').innerHTML=modeBar();applyGlow()},
+next(){const a=stages();S.st=a[a.indexOf(S.st)+1];S.fails=0;S.hint=false;S.why=false;S.hl='';render()},
+aim(i){i=+i;if(S.aimDone)return;S.aimPick=i;const o=S.aimOpts[i];
+ fbl([ck('name','aim',!!o.ok,['aimOk'],['aimBad'])]);
+ if(o.ok||ex())S.aimDone=true;render()},
+ident(){const D={vern:['Vernier caliper','0.01 cm'],micro:['Micrometer','0.001 cm'],ruler:['Ruler','0.1 cm']};
+ const r=[];S.identOrder.forEach((id,i)=>{const [n,lc]=D[id],got=S.inp['id_'+id];
+  r.push(ck('ident','id_'+id,got===n,['idOk',i+1,n],got?['idBad',i+1,got,t('hn_'+id)]:['idNone',i+1,t('hn_'+id)]));
+  r.push(ck('ident','lc_'+id,S.inp['lc_'+id]===lc,['lcOk',i+1,lc],['lcBad',i+1,t('hl_'+id)]))});
+ fbl(r);if(r.every(x=>x[0])||ex())S.identDone=true;render()},
+shelf(id){if(S.benchDone)return;S.bench.has(id)?S.bench.delete(id):S.bench.add(id);render()},
+bench(){const need=APP.filter(a=>a.need),miss=need.filter(a=>!S.bench.has(a.id)).length,extra=APP.filter(a=>!a.need&&S.bench.has(a.id)).map(a=>a.name);const ok=!miss&&!extra.length;
+ const bad=[miss?t('benchMiss',miss):'',extra.length?t('benchExtra',extra.join(', ')):''].join(' ').trim();
+ fbl([ck('select','bench',ok,['benchOk'],bad)]);
+ if(ok||ex())S.benchDone=true;render()},
+choose(v){const w=S.st[0],ok=v===({L:'ruler',D:'vern',S:'micro'})[w];
+ fbl([ck('select','ch'+w,ok,['c'+w+'_good'],['c'+w+'_'+v])]);if(ok||ex())S.chosen[w]=true;render()},
+wstep(v){if(S.wrap.marked)return;S.wrap.ang=clamp(rd(S.wrap.ang+ +v,1),0,390);drawInst()},
+markTape(){const w=S.wrap,i=tr();if(w.marked)return;if(w.ang<300){info(['wNot']);return}
+ const ok=Math.abs(w.ang-360)<=2.5;
+ fbl([ck('setup','wrap'+i,ok,['wOk'],[w.ang<360?'wGap':'wOver'])]);
+ if(ok||ex()){w.marked=true;S.L[i]=Math.PI*S.D[i]/10*w.ang/360}render()},
+lay(){const w=S.wrap;w.laid=true;w.off=rd(Math.round((0.6+Math.random()*2.4)/0.05)*0.05,2);info(['laid']);render()},
+nudge(v){S.wrap.off=clamp(rd(S.wrap.off+ +v,2),-0.6,29.5-curL());drawInst()},
+recL(){const i=tr(),o=S.wrap.off,L=S.L[i],x=num(S.inp['L'+i]);if(!Number.isFinite(x)){info(['typeL']);return}
+ const ok=near(x,L,0.1),off=Math.abs(o)>0.04,read0=off&&near(x,o+L,0.1);
+ const bad=read0?['Loff',rd(o,2)]:near(x,L*10,1)?['Lmm']:['Lbad'];
+ const r=[ck('read','L'+i,ok,['Lok',S.inp['L'+i]],bad)];
+ if(ok)r.push(ck('setup','align'+i,true,[off?'alSub':'alOk'],''));else if(read0)chk('setup','align'+i,false,'',['alBad']);
+ fbl(r);if(ok||ex()){S.Lread[i]=x;S.locked['L'+i]=S.inp['L'+i];S.wrap={ang:0,marked:false,laid:false,off:0};A.next()}else render()},
+cmove(v){if(S.cal.locked){info(['cLocked']);return}setOpen(S.cal.open+ +v);drawInst();if(S.cal.placed&&cContact())info(['touching'])},
+cplace(){const c=S.cal,i=tr();
+ if(c.placed){if(c.locked){info(['loosenFirst']);return}c.placed=false;info(['diskRemoved']);render();return}
+ if(c.open<cD()+0.5){info(['narrow']);return}
+ if(i===0&&c.zero===null){fbl([ck('proc','zeroFirstV',false,['zfV_ok'],['zfV_bad'])]);if(!ex())return}
+ c.placed=true;fbl([[true,['placed']]]);render()},
+clock(){const c=S.cal;if(c.locked){c.locked=false;info(['unlocked']);render();return}
+ if(c.placed&&!cContact()&&!ex()){fbl([[false,['notTouch']]]);return}
+ c.locked=true;fbl([[true,['lockedOk']]]);render()},
+czero(){const c=S.cal;if(c.placed||c.open>1e-6){info(['zNeedV']);return}
+ const z=num(S.inp.zV);if(!Number.isFinite(z)){info(['typeZv']);return}
+ const r=[ck('setup','zeroV',near(z,0,0.0005),['zV_ok'],['zV_bad'])];
+ chk('proc','zeroFirstV',true,['zfV_ok'],'');fbl(r);if(r[0][0]||ex()){c.zero=z;S.locked.zV=S.inp.zV}render()},
+crec(){const c=S.cal,i=tr(),e=ex();if(!c.placed){info(['placeFirst']);return}
+ if(!c.locked&&!e){fbl([[false,['lockBefore']]]);return}
+ if(!cContact()&&!e){fbl([[false,['notTouchD']]]);return}
+ const R=vRead(c.open),xm=num(S.inp['msr'+i]),xn=num(S.inp['vn'+i]),xd=num(S.inp['d'+i]);
+ if([xm,xn,xd].some(v=>!Number.isFinite(v))){info(['fillV']);return}
+ const r=[ck('proc','lockV'+i,c.locked,['lock_ok'],['lockV_bad']),ck('setup','contactV'+i,cContact(),['contV_ok'],['contV_bad']),
+ ck('read','msr'+i,near(xm,R.msr,0.0005),['msr_ok',R.msr.toFixed(1)],near(xm,R.msr*10,0.001)?['msr_mm']:['msr_bad']),
+ ck('read','vn'+i,xn===R.n,['vn_ok',R.n],['vn_bad']),
+ ck('rec','d'+i,near(xd,R.d,0.0005),['d_ok',R.d.toFixed(2)],near(xd,R.tot,0.006)?['d_mm']:(R.n&&near(xd,R.msr+R.n*0.1,0.0005))?['d_lc']:['d_bad'])];
+ if(i===0&&c.zero===null)chk('setup','zeroV',false,'',['zV_never']);
+ fbl(r);if(r.every(x=>x[0])||e){S.dV[i]=xd;S.locked['d'+i]=S.inp['d'+i];Object.assign(c,{open:25,placed:false,locked:false});A.next()}else render()},
+thim(v){const m=S.mic;v=+v;if(m.locked){info(['mLocked']);return}
+ if(v>0){m.gap=rd(Math.min(25,m.gap+v),3);m.contact=false;m.squeeze=false;drawInst();return}
+ const stop=m.placed?mS():0;
+ if(m.gap+v<=stop+1e-9){m.gap=stop;m.contact=true;m.squeeze=true;
+  if(m.placed)fbl([ck('proc','ratchet'+tr(),false,['rat_ok'],['forced'])]);else fbl([[false,['forcedZ']]]);
+  render();return}
+ m.gap=rd(m.gap+v,3);m.contact=false;drawInst()},
+rat(){const m=S.mic;if(m.locked){info(['mLocked2']);return}const stop=m.placed?mS():0;
+ if(m.contact){info([m.squeeze?'squeezed':'clickAlready']);return}
+ if(m.gap-0.125>stop+1e-9){m.gap=rd(m.gap-0.125,3);info(['ratTurn']);drawInst();return}
+ m.gap=stop;m.contact=true;info(['click']);render()},
+mplace(){const m=S.mic,i=tr(),s=mS();
+ if(m.placed){if(m.locked){info(['releaseFirst']);return}Object.assign(m,{placed:false,contact:false,squeeze:false});info(['sphRemoved']);render();return}
+ if(m.gap<s+0.3){info(['gapSmall']);return}
+ if(i===0&&m.zero===null){fbl([ck('proc','zeroFirstM',false,['zfM_ok'],['zfM_bad'])]);if(!ex())return}
+ m.placed=true;m.contact=false;fbl([[true,['sphPlaced']]]);render()},
+mlock(){const m=S.mic;if(m.locked){m.locked=false;info(['mUnlocked']);render();return}
+ if(m.placed&&!m.contact&&!ex()){fbl([[false,['mNotTouch']]]);return}
+ m.locked=true;fbl([[true,['mLockedOk']]]);render()},
+mzero(){const m=S.mic;if(m.placed||!m.contact||m.gap>1e-9){info(['zNeedM']);return}
+ const z=num(S.inp.zM);if(!Number.isFinite(z)){info(['typeZm']);return}
+ const r=[ck('setup','zeroM',near(z,0,0.0005),['zM_ok'],['zM_bad'])];
+ chk('proc','zeroFirstM',true,['zfM_ok'],'');fbl(r);if(r[0][0]||ex()){m.zero=z;S.locked.zM=S.inp.zM;m.contact=false}render()},
+mrec(){const m=S.mic,i=tr(),e=ex();if(!m.placed){info(['placeSph']);return}
+ if(!e){if(m.squeeze){fbl([[false,['sqz']]]);return}if(!m.contact){fbl([[false,['mNotTouch2']]]);return}if(!m.locked){fbl([[false,['applyLock']]]);return}}
+ const g=micShown(),R=mRead(g),xs=num(S.inp['sl'+i]),xt=num(S.inp['th'+i]),xd=num(S.inp['s'+i]);
+ if([xs,xt,xd].some(v=>!Number.isFinite(v))){info(['fillM']);return}
+ const r=[ck('proc','lockM'+i,m.locked,['lock_ok'],['lockM_bad']),ck('setup','contactM'+i,m.contact,['contM_ok'],['contM_bad']),ck('proc','ratchet'+i,!m.squeeze,['rat_ok'],['ratM_bad']),
+ ck('read','sl'+i,near(xs,R.sl,0.001),['sl_ok',R.sl],(R.sl%1===0.5&&near(xs,R.sl-0.5,0.001))?['sl_half']:['sl_bad']),
+ ck('read','th'+i,xt===R.th,['th_ok',R.th],['th_bad']),
+ ck('rec','s'+i,near(xd,R.d,0.0006),['d_ok',R.d.toFixed(3)],near(xd,g,0.006)?['s_mm']:near(xd,R.d,0.006)?['s_dec']:['s_bad'])];
+ if(i===0&&m.zero===null)chk('setup','zeroM',false,'',['zM_never']);
+ fbl(r);if(r.every(x=>x[0])||e){S.dM[i]=xd;S.locked['s'+i]=S.inp['s'+i];Object.assign(m,{gap:2,placed:false,locked:false,contact:false,squeeze:false});A.next()}else render()},
+add4(){S.ntr1=4;S.st='L3';S.fails=0;info(['add4']);render()},
+calc1(){const n=S.ntr1,mL=avg(S.Lread.slice(0,n)),mD=avg(S.dV.slice(0,n)),v=k=>num(S.inp[k]),[xL,xD,xp,xE,xf,xc]=['mL','mD','pi','E','fr','pc'].map(v);
+ if([xL,xD,xp,xE,xf,xc].some(q=>!Number.isFinite(q))){info(['fill6']);return}
+ const okL=near(xL,mL,0.051),okD=near(xD,mD,0.0051),pe=(okL?xL:mL)/(okD?xD:mD),fe=xE/3.14,pe2=xf*100;
+ const r=[ck('calc','mL',okL,['mL_ok'],['mL_bad']),ck('calc','mD',okD,['mD_ok'],['mD_bad']),
+ ck('calc','pi',Math.abs(xp-pe)/pe<0.003,['pi_ok'],near(xp,1/pe,0.01)?['pi_inv']:['pi_bad']),
+ ck('calc','E',near(xE,Math.abs(xp-3.14),0.0012),['E_ok'],['E_bad']),
+ ck('calc','fr',near(xf,fe,Math.max(0.0003,fe*0.05)),['fr_ok'],near(xf,fe*100,Math.max(0.03,fe*5))?['fr_pc']:['fr_bad']),
+ ck('calc','pc',near(xc,pe2,Math.max(0.03,pe2*0.05)),['pc_ok'],['pc_bad'])];
+ r.push(ck('final','piq',Math.abs(xp-3.14)/3.14<=0.02,['piq_ok'],['piq_bad']));
+ chk('proc','rep1',n>=3,['rep1_ok'],['rep1_bad']);
+ fbl(r);if(r.slice(0,6).every(x=>x[0])||ex()){['mL','mD'].forEach(k=>S.locked[k]=S.inp[k]);A.next()}else render()},
+calc2(){const md=avg(S.dM.slice(0,S.ntr2)),xP=num(S.inp.piU),xS=num(S.inp.mS),xV=num(S.inp.V),u=S.inp.Vu||'';
+ if([xP,xS,xV].some(q=>!Number.isFinite(q))||!u){info(['fill2']);return}
+ const okP=[3.14,3.142,3.1416].some(p=>near(xP,p,0.00051))||near(xP,num(S.inp.pi),0.0021),okS=near(xS,md,0.00051),Ve=2/3*(okP?xP:3.14)*(okS?xS:md)**3;
+ let okV=Math.abs(xV-Ve)/Ve<0.015,okU=u==='cm³';if(u==='mm³'&&Math.abs(xV-Ve*1000)/(Ve*1000)<0.015){okV=true;okU=true}
+ const bV=Math.abs(xV-Ve/4)/(Ve/4)<0.015?['V_23']:Math.abs(xV-2*Ve)/(2*Ve)<0.015?['V_r']:['V_bad'];
+ const r=[ck('rec','piU',okP,['piU_ok'],['piU_bad']),ck('calc','mS',okS,['mS_ok'],['mS_bad']),ck('calc','V',okV,['V_ok'],bV),ck('final','vunit',okU,['vu_ok'],['vu_bad'])];
+ chk('proc','rep2',S.ntr2>=3,['rep2_ok'],'');
+ fbl(r);if(r.every(x=>x[0])||ex()){['piU','mS'].forEach(k=>S.locked[k]=S.inp[k]);A.next()}else render()},
+epick(v){const [i,c]=v.split(':');S.inp['e'+i]=c;if(S.errRes)S.errRes[i]=null;render()},
+errs(){const n=ERRS.length;if(S.errOrder.some(i=>!S.inp['e'+i])){info(['errAll']);return}
+ const res={};let right=0;ERRS.forEach((x,i)=>{res[i]=S.inp['e'+i]===x.c;if(res[i])right++});const all=right===n,c=S.checks.sources;
+ if(!c)S.checks.sources={cat:'final',ok:all,credit:right/n,good:['er_ok3'],bad:['er_rep',n-right,n],retry:false};
+ else if(!ex()&&!c.ok&&all){c.ok=true;c.credit=Math.max(c.credit,.5);c.retry=true}
+ if(!all)S.fails++;S.errRes=res;
+ fbl([[all,all?['er_ok3']:['er_some',n-right]]]);if(all||ex())A.next();else render()},
+submit(){showReport()},
+close(){$('#rep').hidden=true},
+async dnext(){if(busy||S.demoI>=DEMO.length)return;busy=true;const d=DEMO[S.demoI];S.say=d.say;render();try{await d.run()}catch(err){console.error(err)}S.demoI++;busy=false;render()}
+};
+
+/* ---------- step-by-step lesson (Start here) ---------- */
+const LS={i:0,q:{},p:{},r:{},ck:{},v:'',played:false,streak:0};
+try{const s=JSON.parse(localStorage.getItem('exp1lesson')||'null');if(s){LS.i=Math.min(s.i||0,99);LS.ck=s.ck||{}}}catch(e){}
+function saveLS(){try{localStorage.setItem('exp1lesson',JSON.stringify({i:LS.i,ck:LS.ck}))}catch(e){}}
+function piAnim(){const on=LS.played,G=['#9FE1CB','#0F6E56'],R=['#F0997B','#993C1D'];
+ const seg=(x,w,c,i,lab)=>`<g class="seg" data-i="${i}" style="opacity:${on?1:.12};transition:opacity .35s"><rect x="${x}" y="150" width="${w}" height="16" fill="${c[0]}" stroke="${c[1]}"/>${lab}</g>`;
+ let ticks='';for(let x=245;x<=565;x+=30)ticks+=`<line x1="${x}" y1="114" x2="${x}" y2="122" stroke="#444" stroke-width=".8"/>`;
+ return `<svg viewBox="0 0 680 250" role="img" aria-label="${esc(t('pi_cap'))}">
+ <circle cx="120" cy="110" r="56" fill="none" stroke="#B7AD8C" stroke-width="8"/><circle cx="120" cy="110" r="56" fill="none" stroke="#F2EAD0" stroke-width="6"/><circle cx="120" cy="110" r="50" fill="#E2B07A" stroke="#8A5A2B"/>
+ <line x1="120" y1="44" x2="120" y2="60" stroke="#D0261B" stroke-width="2.5"/><line x1="70" y1="110" x2="170" y2="110" stroke="#0F6E56" stroke-width="3"/>
+ <text x="120" y="190" font-size="15" text-anchor="middle" class="svgt">d</text>
+ <line x1="188" y1="110" x2="222" y2="110" stroke="#888" stroke-width="2"/><path d="M222 104L231 110L222 116Z" fill="#888"/>
+ <text x="400" y="84" font-size="14" text-anchor="middle" class="svgt">${esc(t('pi_L'))}</text>
+ <rect x="235" y="96" width="314" height="16" fill="#F2EAD0" stroke="#B7AD8C"/><line x1="549" y1="92" x2="549" y2="116" stroke="#D0261B" stroke-width="2.5"/>
+ <rect x="235" y="114" width="340" height="14" fill="#EDE7D6" stroke="#9B9585" stroke-width=".5"/>${ticks}
+ ${seg(235,100,G,0,'<text x="285" y="186" font-size="15" text-anchor="middle" class="svgt">d</text>')}${seg(335,100,G,1,'<text x="385" y="186" font-size="15" text-anchor="middle" class="svgt">d</text>')}${seg(435,100,G,2,'<text x="485" y="186" font-size="15" text-anchor="middle" class="svgt">d</text>')}${seg(535,14,R,3,'<text x="556" y="163" font-size="14" class="svgt">+ 0.14 d</text>')}
+ <g class="seg" data-i="4" style="opacity:${on?1:0};transition:opacity .35s"><text x="400" y="228" font-size="18" font-weight="700" text-anchor="middle" class="svgt">${esc(t('pi_cap'))}</text></g></svg>`}
+const ex3=()=>`<div class="cl3">${[[352,'cl_gap',0],[360,'cl_ok',1],[368,'cl_over',0]].map(([a,k,ok])=>`<figure class="inst"><svg viewBox="0 0 240 90">${wrapZoomA(a,true)}</svg><figcaption class="${ok?'okc':'noc'}">${esc(t(k))}</figcaption></figure>`).join('')}</div>`;
+const tools3=()=>`<div class="mission">${[['ruler','Ruler','L'],['vern','Vernier caliper',LANG==='ar'?'d القرص':'d disk'],['micro','Micrometer',LANG==='ar'?'d الكرة':'d ball']].map(([id,n,q])=>`<div class="mi">${PIC[id]}<div style="font-size:15px">${n}</div><div>${q}</div></div>`).join('')}</div>`;
+const LES=[
+{h:['Today you have only 2 missions','عندك اليوم مهمّتين بس'],
+ b:[`<ol class="big"><li>Find the value of <b>π</b> using a wooden disk.</li><li>Find the <b>volume</b> of a small ball.</li></ol><p class="big">That is the whole experiment. Everything else is just <b>how to measure</b>.</p>`,`<ol class="big"><li>تطلع قيمة <b>π</b> باستخدام قرص خشبي.</li><li>تحسب <b>حجم</b> كرة صغيرة.</li></ol><p class="big">هذي التجربة كلها. وكل الباقي مجرد <b>طريقة القياس</b>.</p>`],
+ v:()=>`<div class="mission"><div class="mi">${PIC.disk}<div>→ π</div></div><div class="mi">${PIC.sphere}<div>→ V</div></div></div>`},
+{h:['What is π? The whole idea in one picture','وش هو π؟ الفكرة كلها في صورة وحدة'],
+ b:[`<ul class="big"><li>Wrap a tape around a circle, then unroll it.</li><li>Lay diameters on it: <b>3 fit, plus a little bit</b>.</li><li>That is <b>3.14</b> — for <b>any</b> circle, big or small.</li></ul><p class="key">π = L ÷ d</p><p class="mut">L = tape length (circumference) · d = diameter</p>`,`<ul class="big"><li>لُفّ شريط حول دائرة، وبعدين افرده.</li><li>حط عليه أقطار: <b>يدخل 3 وشوي</b>.</li><li>هذا <b>3.14</b> — لأي دائرة، كبيرة أو صغيرة.</li></ul><p class="key">${F('π = L ÷ d')}</p><p class="mut">L = طول الشريط (المحيط) · d = القطر</p>`],
+ v:piAnim,play:1},
+{h:['3 tools — each one has one job','3 أدوات — كل وحدة لها شغلة وحدة'],
+ b:[`<ul class="big"><li><b>Ruler</b> → length of the tape <b>L</b>.</li><li><b>Vernier caliper</b> → diameter of the <b>disk</b>.</li><li><b>Micrometer</b> → diameter of the <b>ball</b> (the most accurate).</li></ul>`,`<ul class="big"><li><b>Ruler</b> ← طول الشريط <b>L</b>.</li><li><b>Vernier caliper</b> ← قطر <b>القرص</b>.</li><li><b>Micrometer</b> ← قطر <b>الكرة</b> (الأدق).</li></ul>`],
+ v:tools3,quiz:{q:['Which tool measures the ball?','أي أداة تقيس قطر الكرة؟'],o:['Ruler','Vernier caliper','Micrometer'],ok:2,why:['The ball is small, so you need the most accurate tool: the micrometer (0.001 cm).','الكرة صغيرة، فتحتاج أدق أداة: الـ Micrometer (0.001 cm).']}},
+{h:['Part 1 · Step 1: wrap the tape','الجزء 1 · خطوة 1: لُفّ الشريط'],
+ b:[`<ul class="big"><li>Wrap it <b>once</b> around the edge.</li><li><b>Tight</b> and <b>flat</b> (not slanted).</li><li>Pen mark where the end <b>meets</b> the start.</li></ul>`,`<ul class="big"><li>لُفّه <b>مرة وحدة</b> حول الحافة.</li><li><b>مشدود</b> و<b>مستقيم</b> (مو مايل).</li><li>علّم بالقلم وين ما <b>تلتقي</b> النهاية بالبداية.</li></ul>`],
+ v:ex3},
+{h:['Step 2: read the tape on the ruler','خطوة 2: اقرأ الشريط على المسطرة'],
+ b:[`<ul class="big"><li>Put the tape start on <b>0</b>.</li><li>Look <b>straight down</b> at the red mark.</li><li>Whole cm + small lines (each line = <b>0.1 cm</b>).</li></ul>`,`<ul class="big"><li>حط بداية الشريط على <b>الصفر</b>.</li><li>انظر <b>من فوق مباشرة</b> على العلامة الحمراء.</li><li>السنتيمترات الكاملة + الخطوط الصغيرة (كل خط = <b>0.1 cm</b>).</li></ul>`],
+ pr:'ruler'},
+{h:['Step 3: meet the Vernier caliper','خطوة 3: تعرّف على الـ Vernier caliper'],
+ b:[`<ul class="big"><li><b>Main scale</b> = the long ruler (it does not move).</li><li><b>Vernier</b> = the short sliding scale (10 lines).</li><li>The disk goes between the <b>lower jaws</b>.</li><li><b>Lock screw</b> = tighten it before reading.</li></ul>`,`<ul class="big"><li><b>Main scale</b> = المسطرة الطويلة (ثابتة).</li><li><b>Vernier</b> = المقياس الصغير المتحرّك (10 خطوط).</li><li>القرص ينحط بين <b>الفكّين اللي تحت</b>.</li><li><b>Lock screw</b> = شدّه قبل القراءة.</li></ul>`],
+ v:()=>`<figure class="inst"><svg viewBox="0 0 640 300">${calSVG({open:72.3,placed:true,locked:true},72.3,'')}</svg></figure>`},
+{h:['Reading the vernier — number 1 (MSR)','قراءة الورنية — الرقم الأول (MSR)'],
+ b:[`<ol class="big"><li>Find the <b>0</b> of the small scale (yellow, bottom).</li><li>Go <b>left</b> to the nearest big line (yellow, top).</li></ol><p class="key">MSR = 72 mm = 7.2 cm</p>`,`<ol class="big"><li>دوّر <b>الصفر</b> حق المقياس الصغير (الأصفر تحت).</li><li>روح <b>يسار</b> لأقرب خط كبير (الأصفر فوق).</li></ol><p class="key">MSR = 72 mm = 7.2 cm</p>`],
+ v:()=>`<figure class="inst"><svg viewBox="0 0 600 170">${calZoom(72.3,{msr:1})}</svg></figure>`},
+{h:['Reading the vernier — number 2 (n)','قراءة الورنية — الرقم الثاني (n)'],
+ b:[`<ul class="big"><li>Run your eye along the small scale.</li><li><b>Only one</b> line makes a perfect straight line with a top line (green).</li><li>Its number is <b>n</b>.</li></ul><p class="key">n = 3</p>`,`<ul class="big"><li>مرّ بعينك على المقياس الصغير.</li><li><b>خط واحد بس</b> يجي على استقامة وحدة مع خط فوق (الأخضر).</li><li>رقمه هو <b>n</b>.</li></ul><p class="key">n = 3</p>`],
+ v:()=>`<figure class="inst"><svg viewBox="0 0 600 170">${calZoom(72.3,{n:1})}</svg></figure>`},
+{h:['Put them together — then practise','اجمعهم — وبعدين تدرّب'],
+ b:[`<p class="key">d = MSR + n × 0.01 cm</p><p class="key">d = 7.2 + 3 × 0.01 = 7.23 cm</p><p class="big">Now try some yourself. Stuck? Press <b>Show me</b>.</p>`,`<p class="key">${F('d = MSR + n × 0.01 cm')}</p><p class="key">${F('d = 7.2 + 3 × 0.01 = 7.23 cm')}</p><p class="big">الحين جرّب بنفسك. علقت؟ اضغط <b>ورّني</b>.</p>`],
+ pr:'vern'},
+{h:['Step 4: do it 3 times','خطوة 4: سوّها 3 مرات'],
+ b:[`<ul class="big"><li>Wrap + measure L → measure d. That is <b>1 trial</b>.</li><li>Turn the disk a little and repeat: <b>3 trials</b>.</li><li>Why? The <b>average</b> cancels small mistakes.</li></ul>`,`<ul class="big"><li>لُفّ + قِس L ← قِس d. هذي <b>محاولة وحدة</b>.</li><li>لِف القرص شوي وعيد: <b>3 محاولات</b>.</li><li>ليش؟ <b>المتوسط</b> يلغي الأخطاء الصغيرة.</li></ul>`],
+ v:()=>`<div class="scroll" dir="ltr"><table><thead><tr><th>Number of trial</th><th>L (cm)</th><th>d (cm)</th></tr></thead><tbody><tr><td>1</td><td class="num">22.0</td><td class="num">7.01</td></tr><tr><td>2</td><td class="num">22.1</td><td class="num">7.02</td></tr><tr><td>3</td><td class="num">21.9</td><td class="num">7.00</td></tr><tr class="mean"><td>Mean value</td><td class="num">22.0</td><td class="num">7.01</td></tr></tbody></table></div>`},
+{h:['Part 1 maths — one line at a time','حساب الجزء 1 — سطر سطر'],
+ b:[`<p class="big">Only a few short lines. Press the button to see the next one.</p><p class="mut">π has <b>no unit</b> — it is length ÷ length.</p>`,`<p class="big">كم سطر قصير بس. اضغط الزر عشان يطلع السطر اللي بعده.</p><p class="mut">π <b>ما لها وحدة</b> — لأنها طول ÷ طول.</p>`],
+ rv:[['Mean L̄ = (22.0 + 22.1 + 21.9) ÷ 3 = 22.0 cm','المتوسط '+F('L̄ = (22.0 + 22.1 + 21.9) ÷ 3 = 22.0 cm')],['π = L̄ ÷ d̄ = 22.0 ÷ 7.01 = 3.138',F('π = L̄ ÷ d̄ = 22.0 ÷ 7.01 = 3.138')],['E = |3.138 − 3.14| = 0.002','الخطأ المطلق '+F('E = |3.138 − 3.14| = 0.002')],['Fractional error = 0.002 ÷ 3.14 = 0.0006','الخطأ النسبي '+F('= 0.002 ÷ 3.14 = 0.0006')],['Percentage error = 0.0006 × 100 = 0.06 %','الخطأ المئوي '+F('= 0.0006 × 100 = 0.06 %')]]},
+{h:['Part 2: meet the Micrometer','الجزء 2: تعرّف على الـ Micrometer'],
+ b:[`<ul class="big"><li>The ball goes between the <b>Anvil</b> and the <b>Spindle</b>.</li><li>Turn the <b>Thimble</b> to close.</li><li>Last bit: turn the <b>Ratchet</b> until “click-click”.</li><li>Never squeeze with the thimble!</li></ul>`,`<ul class="big"><li>الكرة تنحط بين الـ <b>Anvil</b> والـ <b>Spindle</b>.</li><li>لِف الـ <b>Thimble</b> عشان تسكّر.</li><li>آخر شوي: لِف الـ <b>Ratchet</b> لين «طق طق».</li><li>لا تضغط الكرة بالـ Thimble أبداً!</li></ul>`],
+ v:()=>`<figure class="inst"><svg viewBox="0 0 640 260">${micSVG({placed:true,locked:false},15.87,15.87,'ratchet')}</svg></figure>`,
+ quiz:{q:['Which part do you use for the final touch?','أي جزء تستخدم للّمسة الأخيرة؟'],o:['Thimble','Ratchet','Lock'],ok:1,why:['The ratchet slips at the right pressure, so you never squeeze the ball.','الـ Ratchet يفلت عند الضغط الصحيح، فما تضغط الكرة أبداً.']}},
+{h:['Reading the micrometer — just 2 numbers','قراءة الميكرومتر — رقمين بس'],
+ b:[`<ol class="big"><li><b>Sleeve</b> (yellow): the last line you can see. Lines above = whole mm, lines below = half mm → <b>15.5 mm</b>.</li><li><b>Thimble</b> (green): the number on the line → <b>37</b>.</li></ol><p class="key">15.5 + 37 × 0.01 = 15.87 mm</p><p class="key">÷ 10 → 1.587 cm</p>`,`<ol class="big"><li><b>Sleeve</b> (الأصفر): آخر خط تشوفه. خطوط فوق = mm كامل، خطوط تحت = نص mm ← <b>15.5 mm</b>.</li><li><b>Thimble</b> (الأخضر): الرقم اللي على الخط ← <b>37</b>.</li></ol><p class="key">${F('15.5 + 37 × 0.01 = 15.87 mm')}</p><p class="key">${F('÷ 10 → 1.587 cm')}</p>`],
+ v:()=>`<figure class="inst"><svg viewBox="0 0 600 180">${micZoom(15.87,{sl:1,th:1})}</svg></figure>`},
+{h:['Practise the micrometer','تدرّب على الميكرومتر'],
+ b:[`<p class="big">Read it in <b>mm</b>. Two numbers: sleeve + thimble × 0.01.</p><p class="mut">Watch for the half-mm line below the line!</p>`,`<p class="big">اقرأه بالـ <b>mm</b>. رقمين: Sleeve + Thimble × 0.01.</p><p class="mut">انتبه لخط نص الملّيمتر اللي تحت الخط!</p>`],
+ pr:'mic'},
+{h:['Volume of the ball','حجم الكرة'],
+ b:[`<ul class="big"><li>Use the <b>mean</b> diameter, in <b>cm</b>.</li><li>Cube it → × π → × 2 ÷ 3.</li><li>Unit: <b>cm³</b>.</li></ul><p class="key">V = (2/3) π d³</p><p class="mut">Eq. 1.3 in your manual.</p>`,`<ul class="big"><li>استخدم <b>متوسط</b> القطر، بالـ <b>cm</b>.</li><li>كعّبه ← × π ← × 2 ÷ 3.</li><li>الوحدة: <b>cm³</b>.</li></ul><p class="key">${F('V = (2/3) π d³')}</p><p class="mut">معادلة 1.3 في دليلك.</p>`],
+ rv:[['V = (2/3) π d̄³',F('V = (2/3) π d̄³')],['d̄ = 1.588 cm → d̄³ = 4.005',F('d̄ = 1.588 cm → d̄³ = 4.005')],['4.005 × 3.14 = 12.57',F('4.005 × 3.14 = 12.57')],['12.57 × 2 ÷ 3 = 8.38 cm³ ✓',F('12.57 × 2 ÷ 3 = 8.38 cm³')+' ✓']]},
+{h:['Sources of error — 3 types','مصادر الخطأ — 3 أنواع'],
+ b:[`<ul class="big"><li><b>Personal</b> = from <b>you</b>: careless reading, recording or calculating.</li><li><b>Systematic</b> = from the <b>instrument or method</b>: always pushes the result the <b>same way</b>.</li><li><b>Random</b> = <b>unpredictable</b>: sometimes up, sometimes down. Repeat + average to reduce it.</li></ul>`,`<ul class="big"><li><b>Personal</b> (شخصي) = <b>منك أنت</b>: قراءة أو تسجيل أو حساب بإهمال.</li><li><b>Systematic</b> (منتظم) = من <b>الأداة أو الطريقة</b>: دائماً يزيح النتيجة <b>بنفس الاتجاه</b>.</li><li><b>Random</b> (عشوائي) = <b>ما تتوقعه</b>: مرة فوق ومرة تحت. كرّر وخذ المتوسط عشان يقلّ.</li></ul>`],
+ v:()=>`<div class="tri">${['P','S','R'].map(c=>`<div class="mi"><div>${esc(L2(CATL[c]))}</div><ul>${ERRS.filter(x=>x.c===c).map(x=>`<li>${esc(L2(x.s))}</li>`).join('')}</ul></div>`).join('')}</div>`,
+ quiz:{q:['Zero error of the micrometer is which type?','الـ Zero error حق الميكرومتر من أي نوع؟'],o:['Personal','Systematic','Random'],ok:1,why:['It comes from the instrument and shifts every reading the same way.','سببه الأداة، ويزيح كل القراءات بنفس الاتجاه.']}},
+{h:['Your exam checklist','قائمة الامتحان حقّتك'],
+ b:[`<p class="big">Tick each one when you can do it without looking.</p>`,`<p class="big">علّم على كل وحدة لما تقدر تسويها بدون ما تشوف.</p>`],
+ ck:[['Write the aim','اكتب الهدف (Aim)'],['Pick the 6 tools','اختر الأدوات الست'],['Wrap the tape once + pen mark','لُفّ الشريط مرة وحدة + علامة'],['Tape start on 0, read L','بداية الشريط على 0، اقرأ L'],['Vernier: zero check','Vernier: فحص الصفر'],['Disk between jaws → close gently → lock → read','القرص بين الفكّين ← سكّر بلطف ← اقفل ← اقرأ'],['Repeat 3 times, fill Table 1','كرّر 3 مرات، واملأ Table 1'],['Micrometer: zero check with the ratchet','Micrometer: فحص الصفر بالـ Ratchet'],['Ball: thimble → ratchet click → lock → read → ÷ 10','الكرة: Thimble ← طق طق بالـ Ratchet ← اقفل ← اقرأ ← ÷ 10'],['Calculate π, the errors and V (with units)','احسب π والأخطاء و V (مع الوحدات)'],['Sort sources of error: Personal / Systematic / Random','صنّف مصادر الخطأ: Personal / Systematic / Random']]}
+];
+function newPr(ty){if(ty==='ruler')return{v:rd(18+Math.random()*9,1)};if(ty==='vern')return{v:rd(20+Math.random()*80,1)};return{v:rd(5+Math.random()*19.9,2)}}
+function practiceHTML(ty){const p=LS.p[ty]||(LS.p[ty]=newPr(ty));let svg='';
+ if(ty==='ruler')svg=`<svg viewBox="0 0 320 120">${rulerZoomP(0,p.v,p.v)}</svg>`;
+ else if(ty==='vern')svg=`<svg viewBox="0 0 600 170">${calZoom(p.v,p.show?{msr:1,n:1}:{})}</svg>`;
+ else svg=`<svg viewBox="0 0 600 180">${micZoom(p.v,p.show?{sl:1,th:1}:{})}</svg>`;
+ const q={ruler:'pq_r',vern:'pq_v',mic:'pq_m'}[ty];
+ return `<div class="prac"><p class="tag">${esc(t('tryit'))}</p><figure class="inst">${svg}</figure><div class="fields"><label>${esc(t(q))}<input data-k="lp" inputmode="decimal" value="${esc(LS.v)}"></label><button class="go" data-a="lcheck" data-v="${ty}">${esc(t('check'))}</button></div><div class="btns">${ty!=='ruler'?`<button data-a="lshow" data-v="${ty}">${esc(t(p.show?'hideme':'showme'))}</button>`:''}<button data-a="lnew" data-v="${ty}">${esc(t('another'))}</button></div>${p.res?`<p class="${p.res[0]?'okt':'not'}">${esc(M(p.res[1]))}</p>`:''}</div>`}
+function lessonHTML(){const n=LES.length,i=LS.i,c=LES[i];let side='',txt=L2(c.b);
+ if(c.v)side+=c.v();
+ if(c.play)side+=`<div class="btns"><button class="go" data-a="lplay">${esc(t(LS.played?'replay':'play'))}</button></div>`;
+ if(c.pr)side+=practiceHTML(c.pr);
+ if(c.rv){const k=LS.r[i]||0;side+=`<ol class="rv">${c.rv.slice(0,k).map(l=>`<li>${L2(l)}</li>`).join('')}</ol>${k<c.rv.length?`<div class="btns"><button class="go" data-a="lreveal">${esc(t('reveal'))} (${k+1}/${c.rv.length})</button></div>`:''}`}
+ if(c.quiz){const q=c.quiz,pk=LS.q[i];txt+=`<div class="quiz"><p class="tag">${esc(t('qcheck'))}</p><p class="q">${esc(L2(q.q))}</p><div class="btns">${q.o.map((o,j)=>`<button class="${pk===j?(j===q.ok?'okb':'nob'):''}" data-a="lq" data-v="${j}">${o}</button>`).join('')}</div>${pk!=null?(pk===q.ok?`<p class="okt">✓ ${esc(L2(q.why))}</p>`:`<p class="not">✗ ${esc(t('tryagain'))}</p>`):''}</div>`}
+ if(c.ck)txt+=`<div class="errs">${c.ck.map((x,j)=>`<label><input type="checkbox" data-k="lk${j}" ${LS.ck['lk'+j]?'checked':''}>${esc(L2(x))}</label>`).join('')}</div>`;
+ const last=i===n-1;
+ return `<div class="lhead"><span class="tag">${esc(t('lcount',i+1,n))}</span><div class="pbar"><i style="width:${(i+1)/n*100}%"></i></div></div>
+ <div class="ldots">${LES.map((x,j)=>`<button class="dot ${j===i?'on':j<i?'d':''}" data-a="lgo" data-v="${j}" aria-label="${j+1}"></button>`).join('')}</div>
+ <article class="lcard"><h2>${esc(L2(c.h))}</h2><div class="l2"><div class="ltext">${txt}</div><div class="lvis">${side}</div></div></article>
+ <div class="btns lnav"><button data-a="lprev" ${i===0?'disabled':''}>${esc(t('lback'))}</button>${last?`<button class="go" data-a="tab" data-v="demo">${esc(t('ldemo'))}</button><button class="go" data-a="tab" data-v="guided">${esc(t('lguided'))}</button>`:`<button class="go" data-a="lnext">${esc(t('lnext'))}</button>`}</div>`}
+function renderLesson(){LS.i=clamp(LS.i,0,LES.length-1);$('#lesson').innerHTML=lessonHTML();saveLS()}
+function lgoto(i){LS.i=i;LS.v='';LS.played=false;renderLesson();$('#lesson').scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'})}
+Object.assign(A,{
+lnext(){if(LS.i<LES.length-1)lgoto(LS.i+1)},lprev(){if(LS.i>0)lgoto(LS.i-1)},lgo(v){lgoto(+v)},
+lq(v){LS.q[LS.i]=+v;renderLesson()},
+lreveal(){LS.r[LS.i]=(LS.r[LS.i]||0)+1;renderLesson()},
+lplay(){LS.played=false;renderLesson();if(REDUCE){LS.played=true;renderLesson();return}
+ document.querySelectorAll('#lesson .seg').forEach(g=>setTimeout(()=>{g.style.opacity=1},400+650*+g.dataset.i));setTimeout(()=>{LS.played=true;const b=$('#lesson [data-a=lplay]');if(b)b.textContent=t('replay')},400+650*5)},
+lnew(ty){LS.p[ty]=newPr(ty);LS.v='';renderLesson()},
+lshow(ty){const p=LS.p[ty];p.show=!p.show;renderLesson()},
+lcheck(ty){const p=LS.p[ty],x=num(LS.v);let ok,msg;
+ if(!Number.isFinite(x)){p.res=[false,['prType']];renderLesson();return}
+ if(ty==='ruler'){ok=near(x,p.v,0.05);msg=['prBadR',p.v.toFixed(1)]}
+ else if(ty==='vern'){const R=vRead(p.v);ok=near(x,R.d,0.0005);msg=near(x,R.tot,0.006)?['prMmV']:['prBadV',R.msr.toFixed(1),R.n,R.d.toFixed(2)];if(!ok&&msg[0]==='prBadV')p.show=true}
+ else{const R=mRead(p.v);ok=near(x,p.v,0.0005)||near(x,R.d,0.00005);msg=['prBadM',R.sl,R.th,p.v.toFixed(2)];if(!ok)p.show=true}
+ LS.streak=ok?LS.streak+1:0;p.res=[ok,ok?['prOk',LS.streak]:msg];renderLesson()}
+});
+
+/* ---------- report ---------- */
+function showReport(){const cs=Object.values(S.checks);
+ const cats=CATS.map(([k,w])=>{const c=cs.filter(x=>x.cat===k),f=c.length?avg(c.map(x=>x.credit)):0;return {k,w,f,s:rd(w*f,1)}});
+ const tot=Math.round(cats.reduce((a,c)=>a+c.s,0)),group=a=>{const m=new Map;a.forEach(x=>m.set(x,(m.get(x)||0)+1));return [...m].map(([x,n])=>`<li>${esc(x)}${n>1?` (×${n})`:''}</li>`).join('')};
+ const good=group(cs.filter(c=>c.ok&&!c.retry&&c.good).map(c=>M(c.good))),bad=group(cs.filter(c=>(!c.ok||c.retry)&&c.bad).map(c=>(c.retry?t('retry'):'')+M(c.bad)));
+ const weak=cats.filter(c=>c.f<0.8),ready=tot>=85&&cats.every(c=>c.f>=0.6);
+ const verdict=t(ready?'ready':tot>=70?'almost':'notready');
+ $('#rep').innerHTML=`<div class="rc" role="dialog" aria-label="Report"><p class="tag">${esc(t(S.mode==='exam'?'r_exam':'r_guided'))} · <span dir="ltr">Experiment # 1 Measurements</span> · ${esc(t('r_sim'))}</p><div class="score">${tot}<span style="font-size:.4em"> / 100</span></div>
+ <p class="verdict" style="background:${ready?'color-mix(in srgb,var(--ok) 18%,var(--bg))':'color-mix(in srgb,var(--hi) 40%,var(--bg))'}">${esc(verdict)}</p>
+ ${cats.map(c=>`<div class="bar"><div>${esc(t('c_'+c.k))}<div class="t"><i style="width:${c.f*100}%"></i></div></div><b>${c.s} / ${c.w}</b></div>`).join('')}
+ <h3>${esc(t('r_good'))}</h3><ul class="good-l">${good||`<li>${esc(t('r_none'))}</li>`}</ul>
+ <h3>${esc(t('r_bad'))}</h3><ul class="bad-l">${bad||`<li>${esc(t('r_nobad'))}</li>`}</ul>
+ <h3>${esc(t('r_rep'))}</h3><ul>${weak.length?weak.map(c=>`<li>${esc(t('R_'+c.k))}</li>`).join(''):`<li>${esc(t('r_norep'))}</li>`}</ul>
+ <div class="btns"><button class="go" data-a="restart">${esc(t('restartB'))}</button>${S.mode!=='exam'?`<button data-a="tab" data-v="exam">${esc(t('r_take'))}</button>`:''}<button data-a="close">${esc(t('r_close'))}</button></div></div>`;
+ $('#rep').hidden=false}
+
+/* ---------- demonstration script ---------- */
+function anim(from,to,ms,set){return new Promise(res=>{if(REDUCE||ms<=0){set(to);drawInst();res();return}const t0=performance.now();const f=tt=>{const p=Math.min(1,(tt-t0)/ms),e=p<.5?2*p*p:1-2*(1-p)**2;set(from+(to-from)*e);drawInst();p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
+function buildDemo(){const D=[],P=(say,run)=>D.push({say,run}),go=s=>{S.st=s;S.hl='';render()};
+ const NM={vern:'Vernier caliper',micro:'Micrometer',ruler:'Ruler'},LC={vern:'0.01 cm',micro:'0.001 cm',ruler:'0.1 cm'};
+ const vfill=i=>{const r=vRead(S.D[i]);S.inp['msr'+i]=r.msr.toFixed(1);S.inp['vn'+i]=String(r.n);S.inp['d'+i]=r.d.toFixed(2)};
+ const mfill=i=>{const r=mRead(S.Sp[i]);S.inp['sl'+i]=String(r.sl);S.inp['th'+i]=String(r.th);S.inp['s'+i]=r.d.toFixed(3)};
+ P(['d1'],()=>{go('aim');A.aim(S.aimOpts.findIndex(o=>o.ok))});
+ P(['d2'],()=>{go('ident');S.identOrder.forEach(id=>{S.inp['id_'+id]=NM[id];S.inp['lc_'+id]=LC[id]});A.ident()});
+ P(['d3'],()=>{go('select');APP.forEach(a=>{if(a.need)S.bench.add(a.id)});A.bench()});
+ P(['d4'],async()=>{go('L0');S.hl='tape';await anim(0,360,1500,v=>{S.wrap.ang=rd(v,1)})});
+ P(['d5'],()=>{A.markTape()});
+ P(['d6'],()=>{A.choose('ruler');A.lay()});
+ P(['d7'],async()=>{S.hl='tape';const o=S.wrap.off;await anim(o,0,900,v=>{S.wrap.off=rd(Math.round(v/0.05)*0.05,2)})});
+ const p8={say:null,run:()=>{S.inp.L0=rd(S.L[0],1).toFixed(1);A.recL()}};D.push(p8);
+ P(['d9'],()=>{A.choose('vern')});
+ P(['d10'],async()=>{S.hl='jaw';await anim(S.cal.open,0,900,v=>setOpen(v));S.inp.zV='0.00';A.czero()});
+ P(['d11'],async()=>{await anim(0,S.D[0]+12,1000,v=>setOpen(v));S.hl='disk';A.cplace()});
+ P(['d12'],async()=>{S.hl='jaw';await anim(S.cal.open,S.D[0]-1,1000,v=>setOpen(v));S.hl='lock';A.clock()});
+ const p13={say:null,run:()=>{vfill(0);A.crec()}};D.push(p13);
+ for(let i=1;i<3;i++){
+  P(['d14',i+1],async()=>{go('L'+i);S.hl='tape';await anim(0,360,800,v=>{S.wrap.ang=rd(v,1)});A.markTape();A.lay();S.wrap.off=0;drawInst();S.inp['L'+i]=rd(S.L[i],1).toFixed(1);A.recL()});
+  D.push({sayf:()=>['d15',i+1,vRead(S.D[i]).d.toFixed(2)],run:async()=>{go('D'+i);await anim(S.cal.open,S.D[i]+10,500,v=>setOpen(v));A.cplace();await anim(S.cal.open,S.D[i]-1,600,v=>setOpen(v));A.clock();vfill(i);A.crec()}})}
+ const cv=()=>{const mL=avg(S.Lread),mD=avg(S.dV),pi=rd(mL/mD,3),E=rd(Math.abs(pi-3.14),3),fr=rd(E/3.14,4);return {mL:rd(mL,2),mD:rd(mD,3),pi,E,fr,pc:rd(fr*100,2)}};
+ D.push({sayf:()=>{const c=cv();return ['d16',c.mL,c.mD,c.pi,c.E,c.fr,c.pc]},run:()=>{const c=cv();Object.assign(S.inp,{mL:String(c.mL),mD:String(c.mD),pi:String(c.pi),E:String(c.E),fr:String(c.fr),pc:String(c.pc)});A.calc1()}});
+ P(['d17'],()=>{go('S0');A.choose('micro')});
+ P(['d18'],async()=>{S.hl='thimble';await anim(S.mic.gap,0.25,900,v=>{S.mic.gap=rd(v,3)});S.hl='ratchet';A.rat();A.rat();S.inp.zM='0.00';A.mzero()});
+ P(['d19'],async()=>{S.hl='thimble';await anim(0,S.Sp[0]+1.5,1000,v=>{S.mic.gap=rd(v,3)});A.mplace()});
+ P(['d20'],async()=>{S.hl='thimble';await anim(S.mic.gap,S.Sp[0]+0.2,800,v=>{S.mic.gap=rd(v,3)});S.hl='ratchet';A.rat();A.rat();S.hl='lock';A.mlock()});
+ D.push({sayf:()=>{const r=mRead(S.Sp[0]);return ['d21',r.sl,r.th,rd(S.Sp[0],2),r.d.toFixed(3)]},run:()=>{mfill(0);A.mrec()}});
+ for(let i=1;i<3;i++)D.push({sayf:()=>['d22',i+1,mRead(S.Sp[i]).d.toFixed(3)],run:async()=>{go('S'+i);await anim(S.mic.gap,S.Sp[i]+1.5,600,v=>{S.mic.gap=rd(v,3)});A.mplace();await anim(S.mic.gap,S.Sp[i]+0.2,500,v=>{S.mic.gap=rd(v,3)});A.rat();A.rat();A.mlock();mfill(i);A.mrec()}});
+ D.push({sayf:()=>{const md=avg(S.dM);return ['d23',rd(md,4),rd(2/3*3.14*md**3,3)]},run:()=>{const md=avg(S.dM);Object.assign(S.inp,{piU:'3.14',mS:String(rd(md,4)),V:String(rd(2/3*3.14*md**3,3)),Vu:'cm³'});A.calc2()}});
+ P(['d24'],()=>{ERRS.forEach((e,i)=>S.inp['e'+i]=e.c);A.errs()});
+ P(['d25'],()=>{});
+ p8.sayf=()=>['d8',rd(S.L[0],1).toFixed(1)];
+ p13.sayf=()=>{const r=vRead(S.D[0]);return ['d13',r.msr.toFixed(1),r.n,r.d.toFixed(2)]};
+ D.forEach(d=>{if(d.sayf){const f=d.sayf;Object.defineProperty(d,'say',{get:f})}});
+ return D}
+
+/* ---------- language ---------- */
+function applyLang(){const h=document.documentElement;h.lang=LANG;h.dir=LANG==='ar'?'rtl':'ltr';if(typeof renderLesson==='function'&&$('#lesson'))renderLesson();
+ $('#appcards').innerHTML=APP.filter(a=>a.need).map(a=>`<div class="card">${PIC[a.id]}<h4 dir="ltr" style="text-align:start">${a.name}</h4><p>${esc(L2(a.fn))}</p>${a.lc?`<p class="mut">${esc(L2(a.lc))}</p>`:''}</div>`).join('')}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(!f)return;if(S&&S.mode==='demo'&&!['tab','restart','dnext','close','lang'].includes(b.dataset.a)&&!$('#lab').hidden){info(['demoGuard']);return}f(b.dataset.v,b)});
+const onInput=e=>{const el=e.target,k=el.dataset&&el.dataset.k;if(k==='lp'){LS.v=el.value;return}if(k&&k.startsWith('lk')){LS.ck[k]=el.checked;saveLS();return}if(!k||!S)return;if(k==='ang'){if(!S.wrap.marked){S.wrap.ang=+el.value;drawInst()}return}S.inp[k]=el.type==='checkbox'?(el.checked?'1':''):el.value;if(activeKeys().includes(k))$('#tables').innerHTML=tablesHTML();applyGlow()};
+document.addEventListener('keydown',e=>{if($('#learn').hidden||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;const r=LANG==='ar';if(e.key===(r?'ArrowLeft':'ArrowRight'))A.lnext();else if(e.key===(r?'ArrowRight':'ArrowLeft'))A.lprev()});
+document.addEventListener('input',onInput);document.addEventListener('change',onInput);
+function svgX(svg,e){const m=svg.getScreenCTM();if(!m)return 0;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse()).x}
+document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('[data-drag]');if(!g||!S||S.mode==='demo')return;const svg=g.ownerSVGElement,x=svgX(svg,e),k=g.dataset.drag;
+ if(k==='jaw'){if(S.cal.locked){info(['cLocked']);return}drag={k,svg,grab:x-(VX0+S.cal.open*VK)}}else drag={k,svg,grab:x-(RX0+S.wrap.off*RK)};e.preventDefault()});
+document.addEventListener('pointermove',e=>{if(!drag)return;const x=svgX(drag.svg,e);if(drag.k==='jaw')setOpen((x-drag.grab-VX0)/VK);else S.wrap.off=clamp(rd(Math.round((x-drag.grab-RX0)/RK/0.05)*0.05,2),-0.6,29.5-curL());drawInst()});
+document.addEventListener('pointerup',()=>{if(drag&&drag.k==='jaw'&&S.cal.placed&&cContact())info(['touching']);drag=null});
+
+/* ---------- start ---------- */
+applyLang();
+$('#lv').innerHTML=calSVG({open:40,placed:false,locked:false},0,'');
+$('#lm').innerHTML=micSVG({locked:false,placed:false},0,6,'');
+$('#lz1').innerHTML=calZoom(72.3);
+$('#lz2').innerHTML=micZoom(15.87);
+newRun('guided');
+}
+</script>
+</body>
+</html>
