@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics Lab Practical Exam Trainer</title>
+<meta name="description" content="Interactive trainer for the Physics 281 practical exam: 7 experiments, each with a lesson, demonstration, guided practice and a scored practice exam. Arabic and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15181b,#e8eaec);--mut:light-dark(#596068,#9ba3ab);--line:light-dark(#dde1e5,#2c3136);--card:light-dark(#f3f4f5,#1a1d20);--bench:#1b1f22;--hi:#ffe14a}
+*{box-sizing:border-box}
+html[lang=ar] [data-l=en],html:not([lang=ar]) [data-l=ar]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3","IBM Plex Sans Arabic",system-ui,sans-serif}
+header{background:var(--bench);color:#eef0f2;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.kick{margin:0;color:#aab2b9;font-size:15px}
+.lang{background:var(--hi);color:#15181b;border:0;border-radius:999px;padding:8px 18px;font:700 15px inherit;font-family:inherit;cursor:pointer;min-height:40px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:18px 0 14px;font-weight:800;text-wrap:balance}
+h1 mark{background:linear-gradient(transparent 14%,var(--hi) 14%,var(--hi) 90%,transparent 90%);color:#15181b;padding:0 .12em}
+.lead{max-width:62ch;color:#cdd3d8;font-size:19px;margin:0}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.steps li{border:1px solid #4a5258;border-radius:999px;padding:4px 14px;font-size:15px;color:#dde2e6}
+main{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px}
+h2{font-size:26px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+a.card{display:grid;gap:6px;text-decoration:none;color:inherit;background:var(--card);border-radius:16px;padding:18px 18px 16px;border-inline-start:6px solid var(--hi);transition:transform .15s}
+a.card:hover{transform:translateY(-2px)}
+a.card:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.no{font-size:14px;font-weight:700;color:var(--mut)}
+.nm{font-size:21px;font-weight:800;line-height:1.2}
+.ds{font-size:15px;color:var(--mut)}
+.note{margin-top:28px;font-size:15px;color:var(--mut);border-top:1px solid var(--line);padding-top:16px}
+@media(prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="top"><p class="kick">Physics 281 · King Abdulaziz University</p>
+<button class="lang" id="lang"><span data-l="en">العربية</span><span data-l="ar">English</span></button></div>
+<h1><span data-l="en">Physics Lab <mark>Practical Exam</mark> Trainer</span><span data-l="ar">مدرّب <mark>الامتحان العملي</mark> لمعمل الفيزياء</span></h1>
+<p class="lead"><span data-l="en">Practise every lab experiment from home before the practical exam. Each experiment takes you from the lesson to a scored practice exam, with a personal report of what to repeat.</span><span data-l="ar">تدرّب على تجارب المعمل من البيت قبل الامتحان العملي. كل تجربة تاخذك من الشرح إلى امتحان تجريبي بدرجة، مع تقرير يوضح لك وش تعيد.</span></p>
+<ul class="steps">
+<li><span data-l="en">1 · Lesson</span><span data-l="ar">1 · الشرح</span></li>
+<li><span data-l="en">2 · Demonstration</span><span data-l="ar">2 · عرض توضيحي</span></li>
+<li><span data-l="en">3 · Guided practice</span><span data-l="ar">3 · تدريب موجّه</span></li>
+<li><span data-l="en">4 · Practical exam /100</span><span data-l="ar">4 · امتحان عملي من 100</span></li>
+</ul>
+</div></header>
+<main>
+<h2><span data-l="en">Choose an experiment</span><span data-l="ar">اختر التجربة</span></h2>
+<div class="grid" id="grid"></div>
+<p class="note"><span data-l="en">All readings are simulated and change on every attempt. Built by Jana Alsulami.</span><span data-l="ar">جميع القراءات محاكاة وتتغيّر في كل محاولة. من تصميم وبناء جنى السلمي.</span></p>
+</main>
+<script>
+const EX=[
+['exp1-measurements.html',1,['Measurements','القياسات'],['Vernier caliper and micrometer: measure π and the volume of a sphere','الورنية والميكرومتر: قياس π وحجم كرة']],
+['exp2-force-table.html',2,['Force Table','طاولة القوى'],['Verify the parallelogram law of vector addition','التحقق من قانون متوازي الأضلاع لجمع المتجهات']],
+['exp5-newtons-second-law.html',5,["Newton's Second Law",'قانون نيوتن الثاني'],['Acceleration as a function of the total mass','العجلة كدالة في الكتلة الكلية']],
+['exp6-static-friction.html',6,['Static Friction','الاحتكاك السكوني'],['Find μs from the angle of an inclined plane','إيجاد μs من زاوية المستوى المائل']],
+['exp7-kinetic-friction.html',7,['Kinetic Friction','الاحتكاك الحركي'],['Find μk between a wooden block and the table','إيجاد μk بين قطعة خشب والطاولة']],
+['exp9-hookes-law.html',9,["Hooke's Law",'قانون هوك'],['Find the spring constant k','إيجاد ثابت النابض k']],
+['exp10-simple-pendulum.html',10,['Simple Pendulum','البندول البسيط'],['Find the acceleration due to gravity g','إيجاد عجلة الجاذبية g']]];
+let LANG='en';try{if(localStorage.getItem('labLang')==='ar')LANG='ar'}catch(e){}
+const L=a=>LANG==='ar'?a[1]:a[0];
+function draw(){const h=document.documentElement;h.lang=LANG;h.dir=LANG==='ar'?'rtl':'ltr';
+document.getElementById('grid').innerHTML=EX.map(([f,n,nm,ds])=>`<a class="card" href="${f}"><span class="no">${LANG==='ar'?'التجربة':'Experiment'} ${n}</span><span class="nm">${L(nm)}</span><span class="ds">${L(ds)}</span></a>`).join('')}
+document.getElementById('lang').onclick=()=>{LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('labLang',LANG)}catch(e){}draw()};
+draw();
+</script>
+</body>
+</html>
